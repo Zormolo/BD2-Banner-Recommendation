@@ -119,7 +119,6 @@ async function createBannerCards( bannerData, utils ) {
     //Basic Info
     const costumeImgAvif = bannerCard.querySelector( '[ data-costume-image-avif ]' );
     costumeImgAvif.srcset = `./public/images/avif/costumes/${ bannerChar.imgName }.avif`;
-    costumeImgAvif.onerror =  `( event ) => { ${ costumeImgAvif.remove() } }`;
     costumeImgAvif.removeAttribute( 'data-costume-image-avif' );
     /** @type { HTMLImageElement } */
     const costumeImg = bannerCard.querySelector( '[ data-costume-image ]' );
