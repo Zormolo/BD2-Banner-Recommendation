@@ -57,7 +57,7 @@ function createCostumeRecCards( costumeList, utils ) {
   for ( const costume of costumeList ) {
     const costumeCard = template.content.cloneNode( true );
 
-    const id = costume.id;
+    const id = costume.imgName;
     const rec = costume.rec;
     if ( !rec ) {
       continue;
@@ -88,12 +88,12 @@ function createCostumeRecCards( costumeList, utils ) {
 
     //Basic Info
     const costumeImgAvif = costumeCard.querySelector( '[ data-costume-image-avif ]' );
-    costumeImgAvif.srcset = `./public/images/avif/costumes/${ costume.imgName || 'nightmare_bunny' }.avif`;
+    costumeImgAvif.srcset = `./public/images/avif/costumes/${ id || 'nightmare_bunny' }.avif`;
     costumeImgAvif.removeAttribute( 'data-costume-image-avif' );
     /** @type { HTMLImageElement } */
     const costumeImg = costumeCard.querySelector( '[ data-costume-image ]' );
-    costumeImg.src = `./public/images/costumes/${ costume.imgName || 'nightmare_bunny' }.png`;
-    costumeImg.alt = costume.imgName;
+    costumeImg.src = `./public/images/costumes/${ id || 'nightmare_bunny' }.png`;
+    costumeImg.alt = id;
     costumeImg.title = costume.costumeName;
     costumeImg.fetchPriority = 'high';
     costumeImg.removeAttribute( 'data-costume-image' );
@@ -152,7 +152,7 @@ function createCostumeRecCards( costumeList, utils ) {
 
     //Modes
     const costumeModeRatings = rec.modes;
-    fillModeRatingTable( costumeCard, modeArray, modeRatings, costumeModeRatings, costume.imgName );
+    fillModeRatingTable( costumeCard, modeArray, modeRatings, costumeModeRatings, id );
 
     container.appendChild( costumeCard );
   }
