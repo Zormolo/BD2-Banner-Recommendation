@@ -6,6 +6,11 @@
       "costumeUpgrade": 1
     },
     {
+      "id": "robin_hood",
+      "displayName": "Robin Hood Zenith",
+      "costumeUpgrade": 0
+    },
+    {
       "id": "shadow_bunny",
       "displayName": "Shadow Bunny Eleaneer",
       "costumeUpgrade": 2
@@ -16,8 +21,38 @@
       "costumeUpgrade": 4
     },
     {
-      "id": "cheers_to_victory",
-      "displayName": "Cheers to Victory Venaka",
+      "id": "pure_santa",
+      "displayName": "Pure Santa Sacred Justia",
+      "costumeUpgrade": 1
+    },
+    {
+      "id": "robin_hood",
+      "displayName": "Robin Hood Zenith",
+      "costumeUpgrade": 3
+    },
+    {
+      "id": "retired_legend",
+      "displayName": "Retired Legend Olivier",
+      "costumeUpgrade": 1
+    },
+    {
+      "id": "miracle_santa",
+      "displayName": "Miracle Santa Mamonir",
+      "costumeUpgrade": 1
+    },
+    {
+      "id": "pure_santa",
+      "displayName": "Pure Santa Sacred Justia",
+      "costumeUpgrade": 3
+    },
+    {
+      "id": "reclaimed_destiny",
+      "displayName": "Reclaimed Destiny Sacred Justia",
+      "costumeUpgrade": 1
+    },
+    {
+      "id": "deal_snatcher",
+      "displayName": "Deal Snatcher Luvencia",
       "costumeUpgrade": 1
     },
     {
@@ -25,6 +60,58 @@
       "displayName": "Bittersweet Bunny Darian",
       "costumeUpgrade": 1
     },
+    {
+      "id": "comeback_idol_yuri",
+      "displayName": "Comeback Idol Yuri",
+      "costumeUpgrade": 1
+    },
+    {
+      "id": "nightmare_bunny",
+      "displayName": "Nightmare Bunny Eclipse",
+      "costumeUpgrade": 0
+    },
+    {
+      "id": "retired_legend",
+      "displayName": "Retired Legend Olivier",
+      "costumeUpgrade": 2
+    },
+
+    {
+      "id": "reclaimed_destiny",
+      "displayName": "Reclaimed Destiny Sacred Justia",
+      "costumeUpgrade": 4
+    },
+    {
+      "id": "retired_legend",
+      "displayName": "Retired Legend Olivier",
+      "costumeUpgrade": 4
+    },
+    {
+      "id": "robin_hood",
+      "displayName": "Robin Hood Zenith",
+      "costumeUpgrade": 5
+    },
+    {
+      "id": "pure_santa",
+      "displayName": "Pure Santa Sacred Justia",
+      "costumeUpgrade": 5
+    },
+    {
+      "id": "comeback_idol_yuri",
+      "displayName": "Comeback Idol Yuri",
+      "costumeUpgrade": 5
+    },
+    {
+      "id": "deal_snatcher",
+      "displayName": "Deal Snatcher Luvencia",
+      "costumeUpgrade": 5
+    },
+
+    {
+      "id": "cheers_to_victory",
+      "displayName": "Cheers to Victory Venaka",
+      "costumeUpgrade": 1
+    },    
     {
       "id": "cheers_to_victory",
       "displayName": "Cheers to Victory Venaka",
@@ -68,6 +155,11 @@
     {
       "id": "bittersweet_bunny",
       "displayName": "Bittersweet Bunny Darian",
+      "costumeUpgrade": 5
+    },
+    {
+      "id": "nightmare_bunny",
+      "displayName": "Nightmare Bunny Eclipse",
       "costumeUpgrade": 5
     }
   ],
@@ -275,200 +367,249 @@
       "charName": "Sacred Justia",
       "dmgAtt": "lp",
       "costumeName": "Pure Santa",
-      "roles": [],
+      "roles": ["Self-Buffer"],
       "imgName": "pure_santa",
       "startDate": "2026-12-03T04:30:00.000Z",
       "endDate": "2026-12-30T23:50:00.000Z",
       "breakpoints": [
-        []
+        ["1", "-1 SP"],
+        ["3", "Buff Duration Increase [ 4 &rarr; 6 Turns ]"]
       ],
-      "pullPriority": "",
-      "pullReason": "",
-      "pros": [],
+      "pullPriority": "sr",
+      "pullReason": "Pure Santa is <b>very important Costume</b> for the Sacred Justia herself, making teams with her way more flexible. The damage from this costume is by no means great, but that is not the main purpose of the Costume anyway.",
+      "pros": [
+        "Limited",
+        "Self-Buffer",
+        "Great AoE"
+      ],
       "cons": [],
       "modes": {
-        "gr": "",
-        "fh": "",
-        "ln": "",
-        "tos": "",
-        "mw": "",
-        "gc": "",
-        "gen": ""
+        "gr": "Good",
+        "fh": "Good",
+        "ln": "Bad",
+        "tos": "Niche",
+        "mw": "Bad",
+        "gc": "Niche",
+        "gen": "Good"
       }
     },
     {
       "charName": "Mamonir",
       "dmgAtt": "wam",
       "costumeName": "Miracle Santa",
-      "roles": [],
+      "roles": ["Chainer"],
       "imgName": "miracle_santa",
       "startDate": "2026-12-03T04:30:00.000Z",
       "endDate": "2026-12-16T23:50:00.000Z",
       "breakpoints": [
-        []
+        ["1", "-1 SP"]
       ],
-      "pullPriority": "",
-      "pullReason": "",
-      "pros": [],
-      "cons": [],
+      "pullPriority": "sr",
+      "pullReason": "This Costume is mostly PvP-oriented, considering Revive. However, already at +2, this Costume is on par with Night of Despair on terms of damage, and considering higher hit count from Burst, it potentially can be used during nuke turns. She is recommended to get to +1, with the following upgrades being optimal.",
+      "pros": [
+        "Good AoE",
+        "Chainer"
+      ],
+      "cons": ["More PvP-oriented"],
       "modes": {
-        "gr": "",
-        "fh": "",
-        "ln": "",
-        "tos": "",
-        "mw": "",
-        "gc": "",
-        "gen": ""
+        "gr": "Good",
+        "fh": "Good",
+        "ln": "Good",
+        "tos": "Good",
+        "mw": "Good",
+        "gc": "Meta",
+        "gen": "Good"
       }
     },
     {
       "charName": "Sacred Justia",
       "dmgAtt": "lp",
       "costumeName": "Reclaimed Destiny",
-      "roles": [],
+      "roles": ["DPS"],
       "imgName": "reclaimed_destiny_sacred_justia",
       "startDate": "2026-12-03T04:30:00.000Z",
       "endDate": "2026-12-16T23:50:00.000Z",
       "breakpoints": [
-        []
+      ["1", "-1 SP"],
+      ["4", "-2 CD"]
       ],
-      "pullPriority": "",
-      "pullReason": "",
-      "pros": [],
-      "cons": [],
+      "pullPriority": "r",
+      "pullReason": "She is great DPS with damage scaling based on enemy count, meaning she's good for almost any AoE fight. Her +4 is important breakpoint to be able to use skill each turn. Addition of Pure Santa definitely makes her stronger as a Character, so, potentially, this Costume will see more plays in Fiend Hunter and Guild Raid as well.",
+      "pros": [
+        "Great AoE",
+        "Great Damage"
+      ],
+      "cons": [
+        "Expensive Costume to use SP-wise (without second Costume)",
+        "Bad for single target fights",
+        "Slightly loses priority to other banners"
+      ],
       "modes": {
-        "gr": "",
-        "fh": "",
-        "ln": "",
-        "tos": "",
-        "mw": "",
-        "gc": "",
-        "gen": ""
+        "gr": "Good",
+        "fh": "Good",
+        "ln": "Bad",
+        "tos": "Good",
+        "mw": "Bad",
+        "gc": "Niche",
+        "gen": "Meta"
       }
     },
     {
       "charName": "Zenith",
       "dmgAtt": "wip",
       "costumeName": "Robin Hood",
-      "roles": [],
+      "roles": [
+        "Chainer",
+        "Support"
+    ],
       "imgName": "robin_hood",
       "startDate": "2026-12-03T04:30:00.000Z",
       "endDate": "2026-12-30T23:50:00.000Z",
       "breakpoints": [
-        []
+        ["3", "-1 SP"]
       ],
-      "pullPriority": "",
-      "pullReason": "",
-      "pros": [],
-      "cons": [],
+      "pullPriority": "sr",
+      "pullReason": "She is an a good support, although recently she is often replaced by other supports in Fiend Hunter and Guild Raid. Her +3 dupe gives ability to use the costume for free [ assuming Potential Liberation done ], which is important in a lot of cases. Newly added Burst might possibly change things, but unlikely.",
+      "pros": [
+        "Single Target Chainer",
+        "Good Amplifier [ Universal Vulnerability ]",
+        "Good for a lot of modes"
+      ],
+      "cons": [
+        "Recently has low usage in FH / GR"
+      ],
       "modes": {
-        "gr": "",
-        "fh": "",
-        "ln": "",
-        "tos": "",
-        "mw": "",
-        "gc": "",
-        "gen": ""
+        "gr": "Meta",
+        "fh": "Meta",
+        "ln": "Good",
+        "tos": "Niche",
+        "mw": "Meta",
+        "gc": "Good",
+        "gen": "Niche"
       }
     },
     {
       "charName": "Olivier",
       "dmgAtt": "lm",
       "costumeName": "Retired Legend",
-      "roles": [],
+      "roles": [
+        "Support",
+        "Chainer"
+      ],
       "imgName": "retired_legend",
       "startDate": "2026-12-03T04:30:00.000Z",
       "endDate": "2026-12-30T23:50:00.000Z",
       "breakpoints": [
-        []
+      ["1","-1 SP"],
+      ["2","Domain MATK Buff Increase [ 60% &rarr; 80% ]"],
+      ["4","Domain MATK Buff Increase [ 80% &rarr; 100% ]"]
       ],
-      "pullPriority": "",
-      "pullReason": "",
-      "pros": [],
-      "cons": [],
+      "pullPriority": "sr",
+      "pullReason": "She is second Costume ever to have Domain in her skill, which is useful mostly in Fiend Hunter. She is decent support similar to Shadow Bunny Eleaneer, but with just slightly less usage due to MATK only buff.",
+      "pros": [
+        "Decent Support",
+        "Decent Chainer"
+      ],
+      "cons": [
+        "Conficting Domains mean competing in usage with Eleanner off-element",
+        "No full uptime"
+      ],
       "modes": {
-        "gr": "",
-        "fh": "",
-        "ln": "",
-        "tos": "",
-        "mw": "",
-        "gc": "",
-        "gen": ""
+        "gr": "Good",
+        "fh": "Meta",
+        "ln": "Good",
+        "tos": "Niche",
+        "mw": "Niche",
+        "gc": "Niche",
+        "gen": "Niche"
       }
     },
     {
       "charName": "Luvencia",
       "dmgAtt": "dp",
       "costumeName": "Deal Snatcher",
-      "roles": [],
+      "roles": ["DPS", "Chainer"],
       "imgName": "deal_snatcher",
       "startDate": "2026-12-03T04:30:00.000Z",
       "endDate": "2026-12-30T23:50:00.000Z",
       "breakpoints": [
-        []
+        ["1", "-1 SP"]
       ],
-      "pullPriority": "",
-      "pullReason": "",
-      "pros": [],
-      "cons": [],
+      "pullPriority": "r",
+      "pullReason": "Luvencia is decent DPS and Chainer. For her to be used as main DPS, usually Ocean Vanguard (limited) is required. Otherwise she can be used as support with decent Chain amount.",
+      "pros": [
+        "Decent Damage",
+        "Decent Chainer"
+      ],
+      "cons": ["Requires limited Costume to truly perform as DPS"],
       "modes": {
-        "gr": "",
-        "fh": "",
-        "ln": "",
-        "tos": "",
-        "mw": "",
-        "gc": "",
-        "gen": ""
+        "gr": "Meta",
+        "fh": "Meta",
+        "ln": "Good",
+        "tos": "Meta",
+        "mw": "Niche",
+        "gc": "Good",
+        "gen": "Good"
       }
     },
     {
       "charName": "Yuri",
       "dmgAtt": "lp",
       "costumeName": "Comeback Idol",
-      "roles": [],
+      "roles": ["DPS","Self-Buffer"],
       "imgName": "comeback_idol_yuri",
       "startDate": "2026-12-03T04:30:00.000Z",
       "endDate": "2026-12-30T23:50:00.000Z",
       "breakpoints": [
-        []
+        ["1", "-1 SP"]
       ],
-      "pullPriority": "",
-      "pullReason": "",
-      "pros": [],
-      "cons": [],
+      "pullPriority": "r",
+      "pullReason": "Yuri is decent DPS, especially after Burst addition that makes her way easier to use. However, as almost any DPS, she needs to have other Costume to operate to the full degree.",
+      "pros": [
+        "Good DPS"
+      ],
+      "cons": [
+        "Second Costume dependancy"
+      ],
       "modes": {
-        "gr": "",
-        "fh": "",
-        "ln": "",
-        "tos": "",
-        "mw": "",
-        "gc": "",
-        "gen": ""
+        "gr": "Good",
+        "fh": "Good",
+        "ln": "Niche",
+        "tos": "Good",
+        "mw": "Niche",
+        "gc": "Good",
+        "gen": "Good"
       }
     },
     {
       "charName": "Eclipse",
       "dmgAtt": "dm",
       "costumeName": "Nightmare Bunny",
-      "roles": [],
+      "roles": ["DPS", "Support"],
       "imgName": "nightmare_bunny",
       "startDate": "2026-12-03T04:30:00.000Z",
       "endDate": "2026-12-09T23:59:59.000Z",
       "breakpoints": [
-        []
+        ["0", "As baseline for futher upgrades"]
       ],
-      "pullPriority": "",
-      "pullReason": "",
-      "pros": [],
-      "cons": [],
+      "pullPriority": "n",
+      "pullReason": "Bunny Eclipse is a relatively weak DPS in current meta, and it is incredibly rare to see her used. It is safe to get her to +0 just to be able to do certain rotations or her Fated Guest, but anything higher is just for some damage increase.",
+      "pros": [
+        "Limited",
+        "MRES Shred"
+      ],
+      "cons": [
+        "Relatively weak DPS",
+        "Somewhat bad AoE"
+      ],
       "modes": {
-        "gr": "",
-        "fh": "",
-        "ln": "",
-        "tos": "",
-        "mw": "",
-        "gc": "",
-        "gen": ""
+        "gr": "Niche",
+        "fh": "Niche",
+        "ln": "Bad",
+        "tos": "Niche",
+        "mw": "Good",
+        "gc": "Niche",
+        "gen": "Niche"
       }
     }
   ]
