@@ -54,6 +54,14 @@ const BANNER_JSON_BLANC = {
   }
 };
 
+const MULTIPART_CHAR_NAME = [
+  'Sacred Justia',
+  'High Elf Archer',
+  'Sword Maiden',
+  'Tenka Izumo',
+  'Ren Yamashiro'
+];
+
 
 ///////////////////////////////////////////////////////////////////////////////////////////////////////////////////////
 
@@ -130,7 +138,7 @@ function checkRelevanceOfNews( newsPublishDateString ) {
 ///////////////////////////////////////////////////////////////////////////////////////////////////////////////////////
 
 function extractBannerInfo( inspectionArray ) {
-  const filter = /(laid-)?(b-)?[a-z]+[\w\s]*costume\s*:[\w\s,:]*(\(utc\))?\s*[-~]+[\w\s,:]+(\(utc\))?/gmi; //v2
+  const filter = /[\w\s\-]*costume\s*:[\w\s,:]*(\(utc\))?\s*[-~]+[\w\s,:]+(\(utc\))?/gmi; //v2
   const bannerInfoArray = [];
 
   for( const inspection of inspectionArray ) {
@@ -220,9 +228,28 @@ function buildBannerObjects( bannerInfoArray ) {
 ///////////////////////////////////////////////////////////////////////////////////////////////////////////////////////
 
 function parseName( costumeString ) {
+  let multiPartName = null;
+  MULTIPART_CHAR_NAME.some( name => {
+    const isIncluded = costumeString.includes( name );
+    if( isIncluded ) {
+      multiPartName = name;
+      return true;
+    }
+    return false;
+  } );
   const costumeStringArray = costumeString.split( ' ' ).map( s => s.trim() );
-  const costumeNameArray = costumeStringArray.slice( 0, -1 );
-  const charName = costumeStringArray.at( -1 );
+  let costumeNameArray = [];
+  let charName = '';
+
+  if( !multiPartName ) {
+    costumeNameArray = costumeStringArray.slice( 0, -1 );
+    charName = costumeStringArray.at( -1 );
+  } else {
+    const nLastIndex = -1 * multiPartName.split( ' ' ).length;
+    costumeNameArray = costumeStringArray.slice( 0, nLastIndex );
+    charName = multiPartName;
+  }
+
   let costumeName = '';
   let imgName = '';
 
@@ -453,12 +480,14 @@ function main() {
         formatRecs();
         break;
       default:
-        console.log( makeStrColored( '[Error] This pc will explode in 10sec!', COLORS.RED ) );
+        console.log( makeStrColored( `[Error] Parameter "${ args[ 2 ] }" is unknown!`, COLORS.RED ) );
         return;
     }
   } else if( args.length === 2 ) {
     init_scraper();
+    return;
   }
+  console.log( makeStrColored( `[Error] Number of parameter is to high!`, COLORS.RED ) );
 }
 
 
