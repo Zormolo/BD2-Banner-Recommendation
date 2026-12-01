@@ -14,7 +14,8 @@ const COLORS = {
   GREEN: '\x1b[32m',
   RED: '\x1b[31m',
   PURPLE: '\x1b[35m',
-  YELLOW: '\x1b[33m'
+  YELLOW: '\x1b[33m',
+  MINT: '\x1b[38;5;6m'
 };
 
 const DUPLICATED_COSTUME_NAMES = [
@@ -23,8 +24,7 @@ const DUPLICATED_COSTUME_NAMES = [
   'comeback_idol',
   'b-rank_idol',
   'apostle',
-  'beach_vacation',
-  'reclaimed_destiny_sacred'
+  'beach_vacation'
 ];
 
 const BANNER_JSON_BLANC = {
@@ -66,8 +66,11 @@ const MULTIPART_CHAR_NAME = [
 ///////////////////////////////////////////////////////////////////////////////////////////////////////////////////////
 
 async function init_scraper() {
-  const start = performance.now();
+  console.log( '[INFO] Get data from browndust2.com/api' );
   const res = await fetch( 'https://webapi.browndust2.com/api/notices?locale=en-us&category=inspection' );
+  if( !res.ok ) {
+    throw Error( makeStrColored( '[ERROR] Could not get data from browndust2.com/api!', COLORS.RED ) );
+  }
   const jsonData = await res.json();
   const inspections = jsonData.items;
 
@@ -77,17 +80,17 @@ async function init_scraper() {
   }
 
   const inspectionFiltered = await filterInspection( inspections );
+  console.log( '[INFO] Got Data! Start Parsing...' );
 
   const bannerInfoArray = extractBannerInfo( inspectionFiltered );
   cleanBannerStrings( bannerInfoArray );
   const bannerArray = buildBannerObjects( bannerInfoArray );
 
-  console.log( makeStrColored( 'All Done!', COLORS.GREEN ) );
+  console.log( makeStrColored( '[INFO] Parsing complete! Write data to file...', COLORS.GREEN ) );
 
   addBannersToDataFile( bannerArray );
 
-  const end = performance.now();
-  console.log( Math.trunc( end - start ) + " ms to execute the code..." )
+  console.log( makeStrColored( '[INFO] DONE', COLORS.MINT ) );
 }
 
 
@@ -107,8 +110,10 @@ async function filterInspection( inspections ) {
     contentUrls.push( `https://webapi.browndust2.com/api/notices/${ inspection.id }?locale=en-us` );
   }
 
-  const response = await Promise.all( contentUrls.map( url => fetch( url ) ) );
-  return await Promise.all( response.map( res => res.json() ) );
+  return await Promise.all( contentUrls.map( async url => {
+    const response = await fetch( url );
+    return response.json();
+  } ) );
 }
 
 
@@ -180,12 +185,15 @@ function filterSections( inspection, regexFilter ) {
 ///////////////////////////////////////////////////////////////////////////////////////////////////////////////////////
 
 function cleanBannerStrings( bannerInfoArray ) {
-  const removeList = [ 'Costume', 'costume', 'After', 'after', 'the', 'Maintenance', 'maintenance', 'Before', 'before', '(UTC)' ];
+  const removeList = [ 'After', 'after', 'the', 'Maintenance', 'maintenance', 'Before', 'before', '(UTC)' ];
 
   for( let i = 0; i < bannerInfoArray.length; i++ ) {
     let bannerString = bannerInfoArray[ i ].bannerString;
-    bannerString = bannerString.replace( ':', '@' );
-    bannerString = bannerString.replace( '~', '-' );
+
+    if( bannerString.indexOf( '~' ) !== -1 ) {
+      // niche case: startDate ~ endDate
+      bannerString = bannerString.replace( '~', '-' );
+    }
 
     for( const removeString of removeList ) {
       bannerString = bannerString.replaceAll( removeString, '' );
@@ -201,14 +209,14 @@ function buildBannerObjects( bannerInfoArray ) {
   const bannerArray = [];
 
   for( const bannerInfo of bannerInfoArray ) {
-    const [ costumeString, dateString ] = bannerInfo.bannerString.split( '@' ).map( s => s.trim() );
+    const [ costumeString, dateString ] = bannerInfo.bannerString.split( /costume\s*:\s*/i, 2 ).map( s => s.trim() );
     const [ startDate, endDate ] = parseDateString( dateString, new Date( bannerInfo.publishDate ) );
 
     if ( new Date( endDate ).getTime() - new Date().getTime() < 0 ) {
       continue;
     }
 
-    const bannerJSONStruct = JSON.parse( JSON.stringify( BANNER_JSON_BLANC ) );
+    const bannerJSONStruct = structuredClone( BANNER_JSON_BLANC );
 
     bannerJSONStruct.startDate = startDate;
     bannerJSONStruct.endDate = endDate;
@@ -469,25 +477,48 @@ function makeStrColored( str, color ) {
 
 ///////////////////////////////////////////////////////////////////////////////////////////////////////////////////////
 
+function showHelp() {
+  let helpString = 'node .\\banner-scraper.js\n';
+  helpString += 'init the banner-scraper\n\n';
+  helpString += 'node .\\banner-scraper.js [ARGUMENT]\n';
+  helpString += 'ARGUMENT-OPTIONS:\n';
+  helpString += '\t--format-archive | --fa : Format archive_data.json\n';
+  helpString += '\t--format-recs    | --fr : Format data.json\n';
+  helpString += '\t--help           | --h  : Show help';
+  console.log( helpString );
+}
+
+
+///////////////////////////////////////////////////////////////////////////////////////////////////////////////////////
+
 function main() {
   const args = process.argv;
   if( args.length === 3 ) {
     switch( args[ 2 ] ) {
       case '--format-archive':
+      case '--fa':
         sortBannersInArchive();
         break;
       case '--format-recs':
+      case '--fr':
         formatRecs();
+        break;
+      case '--help':
+      case '--h':
+        showHelp();
         break;
       default:
         console.log( makeStrColored( `[Error] Parameter "${ args[ 2 ] }" is unknown!`, COLORS.RED ) );
+        showHelp();
         return;
     }
   } else if( args.length === 2 ) {
     init_scraper();
     return;
+  } else {
+    console.log( makeStrColored( `[Error] Number of parameter is to high!`, COLORS.RED ) );
+    showHelp();
   }
-  console.log( makeStrColored( `[Error] Number of parameter is to high!`, COLORS.RED ) );
 }
 
 
