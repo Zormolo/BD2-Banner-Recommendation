@@ -75,11 +75,15 @@
       "displayName": "Retired Legend Olivier",
       "costumeUpgrade": 2
     },
-
     {
       "id": "reclaimed_destiny",
       "displayName": "Reclaimed Destiny Sacred Justia",
       "costumeUpgrade": 4
+    },
+    {
+      "id": "pure_santa",
+      "displayName": "Pure Santa Sacred Justia",
+      "costumeUpgrade": 5
     },
     {
       "id": "retired_legend",
@@ -92,11 +96,6 @@
       "costumeUpgrade": 5
     },
     {
-      "id": "pure_santa",
-      "displayName": "Pure Santa Sacred Justia",
-      "costumeUpgrade": 5
-    },
-    {
       "id": "comeback_idol_yuri",
       "displayName": "Comeback Idol Yuri",
       "costumeUpgrade": 5
@@ -106,12 +105,11 @@
       "displayName": "Deal Snatcher Luvencia",
       "costumeUpgrade": 5
     },
-
     {
       "id": "cheers_to_victory",
       "displayName": "Cheers to Victory Venaka",
       "costumeUpgrade": 1
-    },    
+    },
     {
       "id": "cheers_to_victory",
       "displayName": "Cheers to Victory Venaka",
@@ -367,22 +365,32 @@
       "charName": "Sacred Justia",
       "dmgAtt": "lp",
       "costumeName": "Pure Santa",
-      "roles": ["Self-Buffer"],
+      "roles": [
+        "Self-Buffer",
+        "Sub-DPS"
+      ],
       "imgName": "pure_santa",
       "startDate": "2026-12-03T04:30:00.000Z",
       "endDate": "2026-12-30T23:50:00.000Z",
       "breakpoints": [
-        ["1", "-1 SP"],
-        ["3", "Buff Duration Increase [ 4 &rarr; 6 Turns ]"]
+        [
+          "1",
+          "-1 SP"
+        ],
+        [
+          "3",
+          "Buff Duration Increase [ 4 &rarr; 6 Turns ]"
+        ]
       ],
-      "pullPriority": "sr",
-      "pullReason": "Pure Santa is <b>very important Costume</b> for the Sacred Justia herself, making teams with her way more flexible. The damage from this costume is by no means great, but that is not the main purpose of the Costume anyway.",
+      "pullPriority": "ur",
+      "pullReason": "Pure Santa is a <b>very important costume</b> for the Sacred Justia herself, making teams with her way more flexible. It fixes one of Sacred Justia's biggest problems in the current meta by reducing her SP consumption and giving her a self buff. The damage from this costume is okay, but not the main purpose of the costume.",
       "pros": [
-        "Limited",
         "Self-Buffer",
         "Great AoE"
       ],
-      "cons": [],
+      "cons": [
+        "Limited Costume"
+      ],
       "modes": {
         "gr": "Good",
         "fh": "Good",
@@ -397,20 +405,28 @@
       "charName": "Mamonir",
       "dmgAtt": "wam",
       "costumeName": "Miracle Santa",
-      "roles": ["Chainer"],
+      "roles": [
+        "Chainer",
+        "Sub-DPS"
+      ],
       "imgName": "miracle_santa",
       "startDate": "2026-12-03T04:30:00.000Z",
       "endDate": "2026-12-16T23:50:00.000Z",
       "breakpoints": [
-        ["1", "-1 SP"]
+        [
+          "1",
+          "-1 SP"
+        ]
       ],
       "pullPriority": "sr",
-      "pullReason": "This Costume is mostly PvP-oriented, considering Revive. However, already at +2, this Costume is on par with Night of Despair on terms of damage, and considering higher hit count from Burst, it potentially can be used during nuke turns. She is recommended to get to +1, with the following upgrades being optimal.",
+      "pullReason": "Miracle Santa is a mostly PVP-oriented costume, considering the <b>Revive</b>. However, already at +2, this costume is on par with <b>Night of Despair Mamonir</b> in terms of damage and considering the higher hit count from the Burst, it can potentially be used during nuke turns. She is recommended to get to +1, with further upgrades being optional.",
       "pros": [
         "Good AoE",
         "Chainer"
       ],
-      "cons": ["More PvP-oriented"],
+      "cons": [
+        "More PvP-oriented"
+      ],
       "modes": {
         "gr": "Good",
         "fh": "Good",
@@ -425,16 +441,24 @@
       "charName": "Sacred Justia",
       "dmgAtt": "lp",
       "costumeName": "Reclaimed Destiny",
-      "roles": ["DPS"],
+      "roles": [
+        "DPS"
+      ],
       "imgName": "reclaimed_destiny_sacred_justia",
       "startDate": "2026-12-03T04:30:00.000Z",
       "endDate": "2026-12-16T23:50:00.000Z",
       "breakpoints": [
-      ["1", "-1 SP"],
-      ["4", "-2 CD"]
+        [
+          "1",
+          "-1 SP"
+        ],
+        [
+          "4",
+          "-2 CD"
+        ]
       ],
       "pullPriority": "r",
-      "pullReason": "She is great DPS with damage scaling based on enemy count, meaning she's good for almost any AoE fight. Her +4 is important breakpoint to be able to use skill each turn. Addition of Pure Santa definitely makes her stronger as a Character, so, potentially, this Costume will see more plays in Fiend Hunter and Guild Raid as well.",
+      "pullReason": "She is a great DPS with damage scaling based on enemy count, meaning she's good for almost any AoE fight. Her +4 is a important breakpoint, otherwise she cannot use her skill each turn.",
       "pros": [
         "Great AoE",
         "Great Damage"
@@ -461,15 +485,18 @@
       "roles": [
         "Chainer",
         "Support"
-    ],
+      ],
       "imgName": "robin_hood",
       "startDate": "2026-12-03T04:30:00.000Z",
       "endDate": "2026-12-30T23:50:00.000Z",
       "breakpoints": [
-        ["3", "-1 SP"]
+        [
+          "3",
+          "-1 SP"
+        ]
       ],
       "pullPriority": "sr",
-      "pullReason": "She is an a good support, although recently she is often replaced by other supports in Fiend Hunter and Guild Raid. Her +3 dupe gives ability to use the costume for free [ assuming Potential Liberation done ], which is important in a lot of cases. Newly added Burst might possibly change things, but unlikely.",
+      "pullReason": "She is a good support, although replaced by other supports recently in Fiend Hunter and Guild Raid. +3 gives her the ability to use this costume for free [ assuming Potential Liberation done ], which is important in a lot of cases. The newly added Burst might possibly change things, but unlikely.",
       "pros": [
         "Single Target Chainer",
         "Good Amplifier [ Universal Vulnerability ]",
@@ -500,12 +527,21 @@
       "startDate": "2026-12-03T04:30:00.000Z",
       "endDate": "2026-12-30T23:50:00.000Z",
       "breakpoints": [
-      ["1","-1 SP"],
-      ["2","Domain MATK Buff Increase [ 60% &rarr; 80% ]"],
-      ["4","Domain MATK Buff Increase [ 80% &rarr; 100% ]"]
+        [
+          "1",
+          "-1 SP"
+        ],
+        [
+          "2",
+          "Domain MATK Buff Increase [ 60% &rarr; 80% ]"
+        ],
+        [
+          "4",
+          "Domain MATK Buff Increase [ 80% &rarr; 100% ]"
+        ]
       ],
       "pullPriority": "sr",
-      "pullReason": "She is second Costume ever to have Domain in her skill, which is useful mostly in Fiend Hunter. She is decent support similar to Shadow Bunny Eleaneer, but with just slightly less usage due to MATK only buff.",
+      "pullReason": "The costume is the second ever to have <b>Domain</b> in the skill, which is useful mostly in Fiend Hunter. <b>Retired Legend Olivier</b> is a decent support similar to <b>Shadow Bunny Eleaneer</b>, but with just slightly less usage due to MATK only buff.",
       "pros": [
         "Decent Support",
         "Decent Chainer"
@@ -528,20 +564,28 @@
       "charName": "Luvencia",
       "dmgAtt": "dp",
       "costumeName": "Deal Snatcher",
-      "roles": ["DPS", "Chainer"],
+      "roles": [
+        "DPS",
+        "Chainer"
+      ],
       "imgName": "deal_snatcher",
       "startDate": "2026-12-03T04:30:00.000Z",
       "endDate": "2026-12-30T23:50:00.000Z",
       "breakpoints": [
-        ["1", "-1 SP"]
+        [
+          "1",
+          "-1 SP"
+        ]
       ],
       "pullPriority": "r",
-      "pullReason": "Luvencia is decent DPS and Chainer. For her to be used as main DPS, usually Ocean Vanguard (limited) is required. Otherwise she can be used as support with decent Chain amount.",
+      "pullReason": "<b>Deal Snatcher Luvencia</b> is a decent DPS and Chainer. For her to be used as main DPS, usually <b>Ocean Vanguard Luvencia</b> (limited) is required. Otherwise she can be used as support with decent chain amount.",
       "pros": [
         "Decent Damage",
         "Decent Chainer"
       ],
-      "cons": ["Requires limited Costume to truly perform as DPS"],
+      "cons": [
+        "Requires limited Costume to truly perform as DPS"
+      ],
       "modes": {
         "gr": "Meta",
         "fh": "Meta",
@@ -556,21 +600,25 @@
       "charName": "Yuri",
       "dmgAtt": "lp",
       "costumeName": "Comeback Idol",
-      "roles": ["DPS","Self-Buffer"],
+      "roles": [
+        "DPS",
+        "Self-Buffer"
+      ],
       "imgName": "comeback_idol_yuri",
       "startDate": "2026-12-03T04:30:00.000Z",
       "endDate": "2026-12-30T23:50:00.000Z",
       "breakpoints": [
-        ["1", "-1 SP"]
+        [
+          "1",
+          "-1 SP"
+        ]
       ],
       "pullPriority": "r",
-      "pullReason": "Yuri is decent DPS, especially after Burst addition that makes her way easier to use. However, as almost any DPS, she needs to have other Costume to operate to the full degree.",
+      "pullReason": "<b>Comeback Idol Yuri</b> is a decent DPS, especially after the Burst addition. It also gives a CDMG buff, which can stack with the Burst. However, like almost any DPS, she needs to have other costumes for an optimal rotation.",
       "pros": [
         "Good DPS"
       ],
-      "cons": [
-        "Second Costume dependancy"
-      ],
+      "cons": [],
       "modes": {
         "gr": "Good",
         "fh": "Good",
@@ -585,22 +633,28 @@
       "charName": "Eclipse",
       "dmgAtt": "dm",
       "costumeName": "Nightmare Bunny",
-      "roles": ["DPS", "Support"],
+      "roles": [
+        "Sub-DPS",
+        "Support"
+      ],
       "imgName": "nightmare_bunny",
       "startDate": "2026-12-03T04:30:00.000Z",
       "endDate": "2026-12-09T23:59:59.000Z",
       "breakpoints": [
-        ["0", "As baseline for futher upgrades"]
+        [
+          "0",
+          "As baseline for futher upgrades"
+        ]
       ],
-      "pullPriority": "n",
-      "pullReason": "Bunny Eclipse is a relatively weak DPS in current meta, and it is incredibly rare to see her used. It is safe to get her to +0 just to be able to do certain rotations or her Fated Guest, but anything higher is just for some damage increase.",
+      "pullPriority": "r",
+      "pullReason": "<b>Nightmare Bunny Eclipse</b> is a relatively Sub-DPS, which is used only as rotation filler if needed in PVE. This costume is, despite the weaker skill damage, still pretty good in PVP. It is safe to get her to +0 just to be able to do certain rotations or her Fated Guest, but anything higher is just for some damage increase.",
       "pros": [
-        "Limited",
-        "MRES Shred"
+        "MRES Shredder",
+        "SP Battery"
       ],
       "cons": [
-        "Relatively weak DPS",
-        "Somewhat bad AoE"
+        "Limited Costume",
+        "Weak AOE Pattern"
       ],
       "modes": {
         "gr": "Niche",
