@@ -1,4 +1,814 @@
 {
+  "acting_archbishop": {
+    "roles": [
+      "Sub-DPS",
+      "Self-Buffer"
+    ],
+    "burst": false,
+    "startDate": "2026-03-05T00:00:00.000Z",
+    "endDate": "2026-03-18T23:59:59.000Z",
+    "breakpoints": [
+      [
+        "1",
+        "-1 SP"
+      ],
+      [
+        "3",
+        "Crit DMG Buff Duration Increase [ 4 &rarr; 6 turns ]"
+      ],
+      [
+        "4",
+        "Crit DMG Buff Increase [ 400% &rarr; 500% ]"
+      ]
+    ],
+    "pullPriority": "r",
+    "pullReason": "While this is mostly self-buff costume, it is worthless without rest Michaela Costumes, especially Queen of Signatures one. It has great AoE but her damage ruins that benefit of hers.<br>You could invest if you build Michaela, but that's about it.<br><br> <i>Don't forget to recruit her in <b>pub [ Random Appearance ]</b> for free 10 tickets during her rerun.",
+    "pros": [
+      "Great Crit DMG self-buff"
+    ],
+    "cons": [
+      "Greatly reduces Michaela survivability due to gimmick",
+      "No DPS capabilities",
+      "Useless at her own"
+    ],
+    "modes": {
+      "gr": "Good",
+      "fh": "Good",
+      "ln": "Bad",
+      "tos": "Bad",
+      "mw": "Bad",
+      "gc": "Bad",
+      "gen": "Bad"
+    }
+  },
+  "ame-no-mitori": {
+    "roles": [
+      "DPS"
+    ],
+    "burst": true,
+    "startDate": "2026-09-10T04:30:00.000Z",
+    "endDate": "2026-10-07T23:50:00.000Z",
+    "breakpoints": [
+      [
+        "1",
+        "-1 SP"
+      ]
+    ],
+    "pullPriority": "r",
+    "pullReason": "Tenka will have big problems in PvE because she will probably never get a second costume. 3CD on a single costume character always raises red flags. But there are some use cases where she can still work. 1050% Skill Damage at +5 with a 3x3 range is more than enough to clear story content with her. FH / GR with low chain requirements could use her, especially with the bigger range of the burst. But those are rare situations. For PvP only GC would be important for her, but she gets a free bigger damager area. In the end, she will most likely be just a pretty collector's piece.",
+    "pros": [
+      "Limited Collab Character",
+      "3x3 Skill Pattern"
+    ],
+    "cons": [
+      "One Costume for a character",
+      "Lack of full rotation"
+    ],
+    "modes": {
+      "gr": "Niche",
+      "fh": "Niche",
+      "ln": "Niche",
+      "tos": "Niche",
+      "mw": "Bad",
+      "gc": "Good",
+      "gen": "Good"
+    }
+  },
+  "angel_of_destruction": {
+    "roles": [
+      "Support"
+    ],
+    "burst": false,
+    "startDate": "2026-07-30T04:30:00.000Z",
+    "endDate": "2026-08-05T23:59:59.000Z",
+    "breakpoints": [
+      [
+        "3",
+        "-1 SP"
+      ]
+    ],
+    "pullPriority": "n",
+    "pullReason": "Angel of Destruction is a rotational Costume for Teresse, offering small SP restoration and some Bleed. Knockback is niche since it does not work on bosses.<br><br><i>Make sure to recruit her from <b>pub (Story Pack 7)</b> for free 10 Draw Tickets.</i>",
+    "pros": [
+      "Rotational Costume"
+    ],
+    "cons": [
+      "Not much of a value",
+      "Mid AoE"
+    ],
+    "modes": {
+      "gr": "Niche",
+      "fh": "Good",
+      "ln": "Bad",
+      "tos": "Niche",
+      "mw": "Niche",
+      "gc": "Niche",
+      "gen": "Niche"
+    }
+  },
+  "anonymous_sage": {
+    "roles": [
+      "DPS"
+    ],
+    "burst": false,
+    "startDate": "2026-07-23T00:00:00.000Z",
+    "endDate": "2026-07-29T23:50:00.000Z",
+    "breakpoints": [
+      [
+        "2",
+        "Conditional Damage Increase [ 450% &rarr; 600% ]"
+      ],
+      [
+        "4",
+        "Conditional Damage Increase [ 650% &rarr; 800% ]"
+      ]
+    ],
+    "pullPriority": "n",
+    "pullReason": "Poor boy Nartas is left out of the competition of being a meaningful DPS, considering his bad AoE and mediocre damage, as well has no self-buffs.",
+    "pros": [],
+    "cons": [
+      "Bad AoE",
+      "No Self-Buff Costumes",
+      "Bad + Conditional Damage"
+    ],
+    "modes": {
+      "gr": "Bad",
+      "fh": "Niche",
+      "ln": "Bad",
+      "tos": "Niche",
+      "mw": "Bad",
+      "gc": "Bad",
+      "gen": "Bad"
+    }
+  },
+  "apostle_blade": {
+    "roles": [
+      "DPS",
+      "Counter"
+    ],
+    "burst": false,
+    "startDate": "2026-02-05T00:00:00.000Z",
+    "endDate": "2026-02-18T23:59:59.000Z",
+    "breakpoints": [
+      [
+        "2",
+        "Increased hits amount for counter [ 8 &rarr; 10 ]"
+      ]
+    ],
+    "pullPriority": "r",
+    "pullReason": "This is main Blade DPS costume and it has high ceiling, but is niche in PvE due to counter mechanic. This banner additionally loses priority due to buffers still being available during first week.<br><br><i>Make sure to recruit her from <b>pub</b> to get 10 tickets. </i>",
+    "pros": [
+      "Main Blade DPS Costume"
+    ],
+    "cons": [
+      "Niche usage of Counter mechanic",
+      "Requires external investment due to her being a glass cannon unit"
+    ],
+    "modes": {
+      "gr": "Good",
+      "fh": "Good",
+      "ln": "Niche",
+      "tos": "Niche",
+      "gc": "Meta",
+      "gen": "Niche"
+    }
+  },
+  "apostle_morpeah": {
+    "roles": [
+      "Support"
+    ],
+    "burst": true,
+    "startDate": "2026-10-22T04:30:00.000Z",
+    "endDate": "2026-11-04T23:50:00.000Z",
+    "breakpoints": [
+      [
+        "1",
+        "-1 SP"
+      ]
+    ],
+    "pullPriority": "sr",
+    "pullReason": "This Costume is very important for Morpeah to function, however, <b>you need other Costumes, most notably Summer Vacation, to make the most of the Costume</b>. Otherwise, her value is incredibly low but still present thanks to Concentrated Fire.<br><br><i>Make sure to recruit her from <b>pub</b> (Story Pack 17) for free 10 Draw Tickets.</i>",
+    "pros": [
+      "Self-Support",
+      "Big AoE"
+    ],
+    "cons": [
+      "Low DMG"
+    ],
+    "modes": {
+      "gr": "Meta",
+      "fh": "Meta",
+      "ln": "Niche",
+      "tos": "Niche",
+      "mw": "Niche",
+      "gc": "Niche",
+      "gen": "Niche"
+    }
+  },
+  "b-rank_idol_helena": {
+    "roles": [
+      "Buffer",
+      "Support"
+    ],
+    "burst": true,
+    "startDate": "2026-03-26T04:30:00.000Z",
+    "endDate": "2026-04-08T23:50:00.000Z",
+    "breakpoints": [
+      [
+        "3",
+        "-1 SP"
+      ]
+    ],
+    "pullPriority": "ur",
+    "pullReason": "Although she's not as OP as Liberta, she is still undeniably the core for almost every Magic team.<br><br>Don't forget that she is available in Recommended ★5 Costume Selective Tickets, where taking +1 Helena is recommended from the start.",
+    "pros": [
+      "Meta Support"
+    ],
+    "cons": [],
+    "modes": {
+      "gr": "Meta",
+      "fh": "Meta",
+      "ln": "Good",
+      "tos": "Meta",
+      "mw": "Good",
+      "gc": "Good",
+      "gen": "Meta"
+    }
+  },
+  "b-rank_idol_seir": {
+    "roles": [
+      "Support"
+    ],
+    "burst": false,
+    "startDate": "2026-07-02T04:30:00.000Z",
+    "endDate": "2026-07-08T23:59:59.000Z",
+    "breakpoints": [
+      [
+        "2",
+        "+1 SP additional gained per tanked hit"
+      ],
+      [
+        "3",
+        "-1 SP"
+      ]
+    ],
+    "pullPriority": "sr",
+    "pullReason": "Idol Seir is a good SP battery, although it is used rarely nowadays. Nonetheless, whenever you have Seir in a team, you will almost always use the Idol costume to generate a lot of SP, which is becoming more valuable after the Burst-System introduction.",
+    "pros": [
+      "SP Battery",
+      "Rotational Seir Costume"
+    ],
+    "cons": [
+      "Pretty niche as of now"
+    ],
+    "modes": {
+      "gr": "Good",
+      "fh": "Good",
+      "ln": "Bad",
+      "tos": "Niche",
+      "mw": "Bad",
+      "gc": "Bad",
+      "gen": "Bad"
+    }
+  },
+  "beach_vacation_morpeah": {
+    "roles": [
+      "DPS",
+      "Self-Buffer"
+    ],
+    "burst": false,
+    "startDate": "2026-05-28T00:00:00.000Z",
+    "endDate": "2026-06-10T23:59:59.000Z",
+    "breakpoints": [
+      [
+        "0",
+        "As baseline for futher upgrades"
+      ]
+    ],
+    "pullPriority": "sr",
+    "pullReason": "Getting at least +0 is a great, since this the best Water Mage DPS at the moment.<br>However, her output heavily scales with copies, and overcommitting to the banner can bite you during the Anniversary.",
+    "pros": [
+      "Best Water Magic DPS",
+      "Versatile Costume"
+    ],
+    "cons": [
+      "Heavily copies-dependent for damage scale"
+    ],
+    "modes": {
+      "gr": "Meta",
+      "fh": "Meta",
+      "ln": "Bad",
+      "tos": "Good",
+      "mw": "Mid",
+      "gc": "Bad",
+      "gen": "Mid"
+    }
+  },
+  "beachside_angel": {
+    "roles": [
+      "Buffer"
+    ],
+    "burst": false,
+    "startDate": "2026-07-02T04:30:00.000Z",
+    "endDate": "2026-07-29T23:50:00.000Z",
+    "breakpoints": [
+      [
+        "1",
+        "-1 SP"
+      ],
+      [
+        "3",
+        "Higher Duration [ 4 &rarr; 8 Turns ]"
+      ]
+    ],
+    "pullPriority": "ur",
+    "pullReason": "Teresse is a must have support thanks to her versatility for both Magic and Physical teams. Additionally, her buff is not diluted by most buffs [ except another Augmentation and Vulnerability ], which makes her multiply damage outputeffectively.<br><br>The only downside is locking your team onto low chains setup, which is slight problem for Guild Raid and sometimes Fiend Hunter, but otherwise, she carries insane value as a Support.",
+    "pros": [
+      "Meta Support",
+      "Strong Buff Value in unique damage bracket",
+      "Universal for both Magic and Physical Teams"
+    ],
+    "cons": [
+      "Requires low chains",
+      "Limited Costume"
+    ],
+    "modes": {
+      "gr": "Niche",
+      "fh": "Meta",
+      "ln": "Bad",
+      "tos": "Good",
+      "mw": "Good",
+      "gc": "Meta",
+      "gen": "Meta"
+    }
+  },
+  "beachside_justice": {
+    "roles": [
+      "Sub-DPS",
+      "Self-Buffer"
+    ],
+    "burst": true,
+    "startDate": "2026-06-04T04:30:00.000Z",
+    "endDate": "2026-07-01T23:50:00.000Z",
+    "breakpoints": [
+      [
+        "1",
+        "-1 SP"
+      ]
+    ],
+    "pullPriority": "n",
+    "pullReason": "Michaela can buff herself for strong follow up turns with her 'Queen of Signatures'-Costume. Big Downside is her HP-Reduction from useing this Skill. Pattern also not the greatest.",
+    "pros": [
+      "Increase of MATK"
+    ],
+    "cons": [
+      "Deal 80% of Current HP as DMG to Michaela",
+      "Niche Pattern",
+      "Meh DMG"
+    ],
+    "modes": {
+      "gr": "Niche",
+      "fh": "Niche",
+      "ln": "Bad",
+      "tos": "Bad",
+      "mw": "Niche",
+      "gc": "Bad",
+      "gen": "Bad"
+    }
+  },
+  "bikini_agent": {
+    "roles": [
+      "DPS",
+      "Self-Buffer"
+    ],
+    "burst": true,
+    "startDate": "2026-04-02T00:00:00.000Z",
+    "endDate": "2026-04-15T23:59:59.000Z",
+    "breakpoints": [
+      [
+        "1",
+        "-1 SP"
+      ]
+    ],
+    "pullPriority": "r",
+    "pullReason": "This costume is Sylvia's nuke costume and is very important for her rotation due to buff extension. However Sylvia heavily relies on Sword Queen costume, which makes heavy Sylvia investment somewhat questionable.<br>Moreover, newly released Mamonir can take a spotlight soon in terms of main DPS of the team.",
+    "pros": [
+      "Important costume for Sylvia herself"
+    ],
+    "cons": [
+      "Requires high investment for other costumes",
+      "Possible priority shift due to Mamonir"
+    ],
+    "modes": {
+      "gr": "Meta",
+      "fh": "Meta",
+      "ln": "Mid",
+      "tos": "Good",
+      "mw": "—",
+      "gc": "—",
+      "gen": "Decent"
+    }
+  },
+  "bittersweet_bunny": {
+    "roles": [
+      "DPS"
+    ],
+    "burst": true,
+    "startDate": "2025-12-31",
+    "endDate": "2026-01-14T23:50:00",
+    "breakpoints": [
+      [
+        "1",
+        "-1 SP"
+      ],
+      [
+        "2",
+        "-2 CD"
+      ]
+    ],
+    "pullPriority": "sr",
+    "pullReason": "Although her priority is lower than, for example, Celia and Loen. Her conditional skill greatly limits her usage."
+  },
+  "bright_moon": {
+    "roles": [
+      "DPS"
+    ],
+    "burst": false,
+    "startDate": "2026-08-13T04:30:00.000Z",
+    "endDate": "2026-09-09T23:50:00.000Z",
+    "breakpoints": [
+      [
+        "1",
+        "-1 SP"
+      ]
+    ],
+    "pullPriority": "r",
+    "pullReason": "It is a rotational costume for Dalvi, which is needed for her full rotation. Otherwise the impact of this costume is not that big. If you have Tricky Lover Dalvi consider getting this costume to +1.",
+    "pros": [
+      "Rotational Costume for Dalvi"
+    ],
+    "cons": [
+      "Mediocre Aoe"
+    ],
+    "modes": {
+      "gr": "Good",
+      "fh": "Good",
+      "ln": "Bad",
+      "tos": "Niche",
+      "mw": "Niche",
+      "gc": "Bad",
+      "gen": "Niche"
+    }
+  },
+  "celebrity_bunny": {
+    "roles": [
+      "DPS"
+    ],
+    "burst": false,
+    "startDate": "2025-12-31",
+    "endDate": "2026-01-14T23:50:00",
+    "breakpoints": [
+      [
+        "1",
+        "-1 SP"
+      ]
+    ],
+    "pullPriority": "sr",
+    "pullReason": "She is undeniably one of the strongest DPS for a general content, has good scaling versus a lot of enemies and is limited."
+  },
+  "combat_medic": {
+    "roles": [
+      "Sub-DPS",
+      "Self-Buffer"
+    ],
+    "burst": false,
+    "startDate": "2026-06-18T04:30:00.000Z",
+    "endDate": "2026-07-01T23:50:00.000Z",
+    "breakpoints": [
+      [
+        "1",
+        "-1 SP"
+      ],
+      [
+        "3",
+        "Increased Crit DMG Buff [ 100 &rarr; 150% ]"
+      ]
+    ],
+    "pullPriority": "r",
+    "pullReason": "To put it simply, if you have your Granhildr already built, she is important to get at least +3 for the maximum self-buff value for Boo Ghost Costume. Otherwise, you could compromise at +1, since, without strong Comeback Idol and Boo Ghost dupes, her damage will not be great.<br><br>Buff requirenment is very easy to obtain, so she will work as Beach Sylvia in that regard most of the time.",
+    "pros": [
+      "Self-buffer",
+      "Makes rotation a bit more clear",
+      "Cheap damage"
+    ],
+    "cons": [
+      "Useless without invested other Granhildr Costumes [ Comeback Idol + Boo Ghost ]",
+      "Not the best CDMG Buff value [ 200% only ]"
+    ],
+    "modes": {
+      "gr": "Good",
+      "fh": "Good",
+      "ln": "Bad",
+      "tos": "Bad",
+      "mw": "Mid",
+      "gc": "Niche",
+      "gen": "Bad"
+    }
+  },
+  "comeback_idol_yuri": {
+    "roles": [
+      "DPS",
+      "Self-Buffer"
+    ],
+    "burst": true,
+    "startDate": "2026-07-30T04:30:00.000Z",
+    "endDate": "2026-08-26T23:50:00.000Z",
+    "breakpoints": [
+      [
+        "1",
+        "-1 SP"
+      ]
+    ],
+    "pullPriority": "r",
+    "pullReason": "Yuri is good DPS that often fights with other Light DPS for a spot in team lineups. This costume has higher damage than Whitebolt, although, both are necessary for self-buffs and her rotation. I would consider her only if you lack Light DPS and have Whitebold at at least +1.",
+    "pros": [
+      "Decent Light DPS"
+    ],
+    "cons": [
+      "Mid AoE"
+    ],
+    "modes": {
+      "gr": "Good",
+      "fh": "Good",
+      "ln": "Niche",
+      "tos": "Niche",
+      "mw": "Niche",
+      "gc": "Niche",
+      "gen": "Niche"
+    }
+  },
+  "dancing_snowflake": {
+    "roles": [
+      "DPS"
+    ],
+    "burst": false,
+    "startDate": "2026-04-09T04:30:00.000Z",
+    "endDate": "2026-05-06T23:50:00.000Z",
+    "breakpoints": [
+      [
+        "1",
+        "-1 SP"
+      ],
+      [
+        "3",
+        "Frostbite Damage increase [ 10% &rarr; 15% ]"
+      ],
+      [
+        "5",
+        "Frostbite Damage increase [ 15% &rarr; 20% ]"
+      ]
+    ],
+    "pullPriority": "r",
+    "pullReason": "Despite being \"not that bad\" of a costume, she's outperformed by almost every Water DPS and rarely sees any usage even in 3rd team in Fiend Hunter.",
+    "pros": [
+      "Theoretically high scailing"
+    ],
+    "cons": [
+      "Weak AOE",
+      "Rarely has any usage"
+    ],
+    "modes": {
+      "gr": "Good",
+      "fh": "Good",
+      "ln": "Bad",
+      "tos": "Niche",
+      "mw": "Bad",
+      "gc": "Bad",
+      "gen": "Bad"
+    }
+  },
+  "deadeye": {
+    "roles": [
+      "Chainer",
+      "Support"
+    ],
+    "burst": true,
+    "startDate": "2026-06-04T04:30:00.000Z",
+    "endDate": "2026-06-17T23:59:59.000Z",
+    "breakpoints": [
+      [
+        "1",
+        "-1 SP"
+      ]
+    ],
+    "pullPriority": "r",
+    "pullReason": "She is mostly a PVP Unit for now with just one costume. High Chain are good in Last Night. Otherwise not really worth the pulls for now.",
+    "pros": [
+      "High Chains",
+      "First Costumes that can ignore Evades"
+    ],
+    "cons": [
+      "Niche Pattern",
+      "Only 1 Costume atm"
+    ],
+    "modes": {
+      "gr": "Niche",
+      "fh": "Niche",
+      "ln": "Good",
+      "tos": "Mid",
+      "mw": "Good",
+      "gc": "Good",
+      "gen": "Bad"
+    }
+  },
+  "descendant_of_the_great_witch": {
+    "roles": [
+      "Chainer",
+      "Support"
+    ],
+    "burst": true,
+    "startDate": "2026-10-08T04:30:00.000Z",
+    "endDate": "2026-10-21T23:50:00.000Z",
+    "breakpoints": [
+      [
+        "3",
+        "-1 SP"
+      ],
+      [
+        "4",
+        "Max Enemy MATK Reduction [ 65% ]"
+      ]
+    ],
+    "pullPriority": "sr",
+    "pullReason": "Celia is an established chainer, that, unfortunately, needs all Costumes, particularly Masquerade Bunny Costume. Nonetheless, it is important to prepare investments to be able to use her.",
+    "pros": [
+      "Big AoE"
+    ],
+    "cons": [
+      "Dependancy on other Costumes"
+    ],
+    "modes": {
+      "gr": "Good",
+      "fh": "Good",
+      "ln": "Niche",
+      "tos": "Niche",
+      "mw": "Niche",
+      "gc": "Niche",
+      "gen": "Niche"
+    }
+  },
+  "dj": {
+    "roles": [
+      "DPS",
+      "Support"
+    ],
+    "burst": true,
+    "startDate": "2026-05-14T00:00:00.000Z",
+    "endDate": "2026-05-27T23:59:59.000Z",
+    "breakpoints": [
+      [
+        "1",
+        "-1 SP"
+      ]
+    ],
+    "pullPriority": "r",
+    "pullReason": "Venaka alone is decent DPS, but she's completely blasted out of the competition by Nebris and Tyr, who are the powerhouses for Wind damage overall.<br><br>That being said, she's fair PvP and PvE costume, offering MRES reduction and decent damage. New Burst mechanic will allow her to have 1CD, which may or may not be impactful further on.",
+    "pros": [
+      [
+        "Decent damage"
+      ],
+      [
+        "MRES Shredder"
+      ]
+    ],
+    "cons": [
+      [
+        "Outdamaged by Physical counterparts such as Nebris / Tyr"
+      ]
+    ],
+    "modes": {
+      "gr": "Good",
+      "fh": "Good",
+      "ln": "Mid",
+      "tos": "Good",
+      "mw": "Good",
+      "gc": "Niche",
+      "gen": "Good"
+    }
+  },
+  "faithful_wings": {
+    "roles": [
+      "Support",
+      "Sub-DPS"
+    ],
+    "burst": true,
+    "startDate": "2026-09-23T04:30:00.000Z",
+    "endDate": "2026-10-07T23:50:00.000Z",
+    "breakpoints": [
+      [
+        "1",
+        "-1 SP"
+      ]
+    ],
+    "pullPriority": "sr",
+    "pullReason": "She is a Support costume for different Costume of Olivier, Fallen Wings. Additionally, her SP regeneration on pair with Retired Legend Costume allows her to be used as for Support regardless of the season as well.<br><br><i>Make sure to recruit her from <b>pub (Story Pack 18)</b> for free 10 Draw Tickets.</i>",
+    "pros": [
+      "Support Costume",
+      "SP Battery"
+    ],
+    "cons": [
+      "Needs other Costumes",
+      "Weak DPS Costume"
+    ],
+    "modes": {
+      "gr": "Good",
+      "fh": "Good",
+      "ln": "Bad",
+      "tos": "Niche",
+      "mw": "Niche",
+      "gc": "Niche",
+      "gen": "Niche"
+    }
+  },
+  "fist_of_conviction": {
+    "roles": [
+      "DPS"
+    ],
+    "burst": false,
+    "startDate": "2026-04-09T04:30:00.000Z",
+    "endDate": "2026-05-06T23:50:00.000Z",
+    "breakpoints": [
+      [
+        "1",
+        "-1 SP"
+      ],
+      [
+        "3",
+        "Augmentation increase [ 400% &rarr; 650% ]"
+      ],
+      [
+        "5",
+        "Augmentation increase [ 650% &rarr; 900% ]"
+      ]
+    ],
+    "pullPriority": "n",
+    "pullReason": "Basic Attack Augmentation may seem good on paper until you realize it means no AoE coverage and mediocre damage output when casting the skill itself.",
+    "pros": [],
+    "cons": [
+      "No real usage pretty much anywhere"
+    ],
+    "modes": {
+      "gr": "Bad",
+      "fh": "Bad",
+      "ln": "Bad",
+      "tos": "Bad",
+      "mw": "Bad",
+      "gc": "Bad",
+      "gen": "Bad"
+    }
+  },
+  "heavenly_guardian_successor": {
+    "roles": [
+      "Support"
+    ],
+    "burst": true,
+    "startDate": "2026-07-30T04:30:00.000Z",
+    "endDate": "2026-08-12T23:50:00.000Z",
+    "breakpoints": [
+      [
+        "1",
+        "-1 SP"
+      ],
+      [
+        "2",
+        "+3 Chain Retention [ 6 &rarr; 9 ]"
+      ],
+      [
+        "4",
+        "+3 Chain Retention [ 9 &rarr; 12 ]"
+      ]
+    ],
+    "pullPriority": "r",
+    "pullReason": "Her debuff is unique, sure, but first, it increases your damage output roughly by 75% at max. Additionally, her other costumes are not suited for PvE at all, which makes her PvE usage really questionable. The most you could expect, as of now, is going into the cheerleading team in Fiend Hunter.",
+    "pros": [
+      "Support Costume",
+      "Good AoE",
+      "Good Fixed Damage [for PvP]"
+    ],
+    "cons": [
+      "No synergy with rest pf her Costumes",
+      "Low debuff duration"
+    ],
+    "modes": {
+      "gr": "Niche",
+      "fh": "Niche",
+      "ln": "Bad",
+      "tos": "Niche",
+      "mw": "Good",
+      "gc": "Good",
+      "gen": "Bad"
+    }
+  },
   "innocent_bunny": {
     "roles": [
       "DPS"
@@ -34,41 +844,294 @@
       "gen": "Niche"
     }
   },
-  "bittersweet_bunny": {
+  "killer_doll": {
     "roles": [
-      "DPS"
+      "Self-Buffer"
     ],
-    "burst": true,
-    "startDate": "2025-12-31",
-    "endDate": "2026-01-14T23:50:00",
+    "burst": false,
+    "startDate": "2026-08-13T04:30:00.000Z",
+    "endDate": "2026-08-19T23:59:59.000Z",
+    "breakpoints": [
+      [
+        "3",
+        "-1 SP"
+      ],
+      [
+        "5",
+        "Buff Duration Increase [ 2 &rarr; 4 Turns ]"
+      ]
+    ],
+    "pullPriority": "n",
+    "pullReason": "This costume is purely for PvP. She needs high dupes to be effective in Mirror Wars, low dupes for Golden Colosseum. Considering the current and upcoming banners. She isn't really a prio.",
+    "pros": [
+      "Sustain & Taunt Self-Buffer"
+    ],
+    "cons": [
+      "PvP Costume"
+    ],
+    "modes": {
+      "gr": "Bad",
+      "fh": "Bad",
+      "ln": "Bad",
+      "tos": "Bad",
+      "mw": "Meta",
+      "gc": "Meta",
+      "gen": "Bad"
+    }
+  },
+  "kind_ruthlessness": {
+    "roles": [
+      "Sub-DPS",
+      "Chainer"
+    ],
+    "burst": false,
+    "startDate": "2026-04-09T04:30:00.000Z",
+    "endDate": "2026-05-06T23:50:00.000Z",
     "breakpoints": [
       [
         "1",
         "-1 SP"
       ],
       [
-        "2",
+        "4",
         "-2 CD"
       ]
     ],
-    "pullPriority": "sr",
-    "pullReason": "Although her priority is lower than, for example, Celia and Loen. Her conditional skill greatly limits her usage."
+    "pullPriority": "r",
+    "pullReason": "Nowadays her main usage is in Last Night and very rarely — Fiend Hunter, but, realistically, she's been outperformed by Wilhelmina as chainer completely. Getting 1 or 2 copies is a good idea unless you're going to be really competitive.",
+    "pros": [
+      "High Chain count"
+    ],
+    "cons": [
+      "Rare usage outside of Last Night"
+    ],
+    "modes": {
+      "gr": "Decent",
+      "fh": "Decent",
+      "ln": "Meta",
+      "tos": "Niche",
+      "mw": "Bad",
+      "gc": "Bad",
+      "gen": "Bad"
+    }
   },
-  "celebrity_bunny": {
+  "laid-back_lifeguard": {
+    "roles": [
+      "Self-Buffer",
+      "Sub-DPS"
+    ],
+    "burst": false,
+    "startDate": "2026-07-02T04:30:00.000Z",
+    "endDate": "2026-07-29T23:50:00.000Z",
+    "breakpoints": [
+      [
+        "1",
+        "-1 SP"
+      ],
+      [
+        "3",
+        "ATK Buff Duration Increase [ 6 &rarr; 10 Turns ]"
+      ]
+    ],
+    "pullPriority": "sr",
+    "pullReason": "Despite not giving you much damage output, Laid-back Lifeguard Nebris is a good self-buff costume, filling in the rotation as well as providing a long ATK-Buff. If you use this costume properly.",
+    "pros": [
+      "Self-Buff Costume for one of the best Physical DPS"
+    ],
+    "cons": [
+      "Low DMG Output",
+      "Tricky ATK Buff activation"
+    ],
+    "modes": {
+      "gr": "Meta",
+      "fh": "Meta",
+      "ln": "Bad",
+      "tos": "Niche",
+      "mw": "Bad",
+      "gc": "Bad",
+      "gen": "Niche"
+    }
+  },
+  "lonely_survivor": {
+    "roles": [
+      "Sub-DPS",
+      "Self-Buffer"
+    ],
+    "burst": false,
+    "startDate": "2026-08-06T00:00:00.000Z",
+    "endDate": "2026-08-12T23:50:00.000Z",
+    "breakpoints": [
+      [
+        "3",
+        "-1 SP"
+      ]
+    ],
+    "pullPriority": "n",
+    "pullReason": "It is rotational costume of Lathel, which does not deal a lot of damage. Nice to have, but not mandatory unless high-end rotations.",
+    "pros": [
+      "Rotational Lathel Costume",
+      "Self-Buffer"
+    ],
+    "cons": [
+      "Low Damage",
+      "Mid AoE"
+    ],
+    "modes": {
+      "gr": "Niche",
+      "fh": "Niche",
+      "ln": "Bad",
+      "tos": "Niche",
+      "mw": "Bad",
+      "gc": "Bad",
+      "gen": "Bad"
+    }
+  },
+  "lord_of_the_cosmos": {
     "roles": [
       "DPS"
     ],
-    "burst": false,
-    "startDate": "2025-12-31",
-    "endDate": "2026-01-14T23:50:00",
+    "burst": true,
+    "startDate": "2026-09-23T04:30:00.000Z",
+    "endDate": "2026-10-07T23:50:00.000Z",
     "breakpoints": [
       [
         "1",
         "-1 SP"
       ]
     ],
+    "pullPriority": "r",
+    "pullReason": "Ren offers fair kit that allows her usage in both PvE and PvP. However, due to lack of multiple costumes and due to specifics of Ren's kit, there is a good chance that she will not be capable to compete with other DPS for a permanent spot in the meta.",
+    "pros": [
+      "Decent Damage",
+      "Full uptime"
+    ],
+    "cons": [
+      "Mid AoE",
+      "Limited to one Costume"
+    ],
+    "modes": {
+      "gr": "Good",
+      "fh": "Good",
+      "ln": "Good",
+      "tos": "Good",
+      "mw": "Good",
+      "gc": "Good",
+      "gen": "Niche"
+    }
+  },
+  "magical_innovator": {
+    "roles": [
+      "Buffer",
+      "Support"
+    ],
+    "burst": false,
+    "startDate": "2026-02-11T04:30:00.000Z",
+    "endDate": "2026-02-25T23:50:00.000Z",
+    "breakpoints": [
+      [
+        "0",
+        "As baseline for futher upgrades"
+      ]
+    ],
     "pullPriority": "sr",
-    "pullReason": "She is undeniably one of the strongest DPS for a general content, has good scaling versus a lot of enemies and is limited."
+    "pullReason": "While this costume has own issues and just dilutes the Property Damage Increase, it still is a buffer and you basically lose nothing when using it.<br>+0 already gives 100% Property Damage buff [ on max stacks ] which is good enough if you're new player, higher dupes are important for mostly rankers and late-game players.",
+    "pros": [
+      "Decent buff with full stacks",
+      "Preemptive costume",
+      "Increases Diana's tankiness on the field",
+      "Moderately cheap summon that can be used as a meat shield for cheesing some fights [ although niche ]"
+    ],
+    "cons": [
+      "Slow to gain max buff [ 7 turns ]",
+      "Summon must always activate the ability to keep the stacks",
+      "Summon has mediocre AoE"
+    ],
+    "modes": {
+      "gr": "Meta",
+      "fh": "Excellent / Meta",
+      "ln": "Not usable",
+      "tos": "Niche / Not usable",
+      "mw": "Should not be usable",
+      "gc": "Should not be usable",
+      "gen": "Bad / Extremely niche"
+    }
+  },
+  "maid_bikini": {
+    "roles": [
+      "Sub-DPS",
+      "Self-Buffer"
+    ],
+    "burst": false,
+    "startDate": "2026-04-31T00:00:00.000Z",
+    "endDate": "2026-05-13T23:59:59.000Z",
+    "breakpoints": [
+      [
+        "1",
+        "-1 SP"
+      ],
+      [
+        "3",
+        "DoT Vulnerability increase [ 150% &rarr; 200% ]"
+      ],
+      [
+        "5",
+        "DoT Vulnerability increase [ 200% &rarr; 250% ]"
+      ]
+    ],
+    "pullPriority": "sr",
+    "pullReason": "This is very important costume for DoT teams since it provide enormous buff value. Although that means you need to have good DoT unit such as Liatris to play with this costume.",
+    "pros": [
+      "DoT Support",
+      "Strongest Rubia Costume"
+    ],
+    "cons": [
+      "Need DoT units investment to utilize"
+    ],
+    "modes": {
+      "gr": "Good",
+      "fh": "Good",
+      "ln": "Bad",
+      "tos": "Niche",
+      "mw": "Bad",
+      "gc": "Bad",
+      "gen": "Niche"
+    }
+  },
+  "maid_name_r": {
+    "roles": [
+      "DPS"
+    ],
+    "burst": true,
+    "startDate": "2026-02-19T00:00:00.000Z",
+    "endDate": "2026-03-04T23:59:59.000Z",
+    "breakpoints": [
+      [
+        "2",
+        "Bigger increase of both base & conditional damage [ 400% &rarr; 475%; 600% &rarr; 675% ] "
+      ],
+      [
+        "4",
+        "Bigger increase of both base & conditional damage [ 475% &rarr; 550%; 725% &rarr; 800% ] "
+      ]
+    ],
+    "pullPriority": "r",
+    "pullReason": "This costume is a great DPS, especially in Fiend Hunter / Guild Raid, but after the DoT cap stacks increase she's moved towards the usage on the last turn only, making her more ranking costume.",
+    "pros": [
+      "3x3 AoE",
+      "Good damage output"
+    ],
+    "cons": [
+      "Relies on having DoT to shine"
+    ],
+    "modes": {
+      "gr": "Meta",
+      "fh": "Meta",
+      "ln": "Mid",
+      "tos": "Good",
+      "mw": "Bad",
+      "gc": "Bad",
+      "gen": "Mid"
+    }
   },
   "masquerade_bunny": {
     "roles": [
@@ -90,77 +1153,13 @@
     "pullPriority": "ur",
     "pullReason": "She is important <u><b>limited</b></u> support-chainer, used in almost every Fiend Hunter and Guild Raid season. Essential for her rest costumes to perform well."
   },
-  "overheat": {
+  "medical_club": {
     "roles": [
-      "DPS"
-    ],
-    "burst": false,
-    "startDate": "2025-12-31",
-    "endDate": "2026-01-07T23:59:59",
-    "breakpoints": [
-      [
-        "1",
-        "-1 SP"
-      ]
-    ],
-    "pullPriority": "r",
-    "pullReason": "She was buffed recently but that does not make her more important compared to Tyr or other banners."
-  },
-  "robin_hood": {
-    "roles": [
-      "Chainer",
       "Support"
     ],
     "burst": true,
-    "startDate": "2026-03-12T04:30:00.000Z",
-    "endDate": "2026-04-08T23:50:00.000Z",
-    "breakpoints": [
-      [
-        "3",
-        "-1 SP"
-      ]
-    ],
-    "pullPriority": "ur",
-    "pullReason": "She is an important support for Fiend Hunter / Guild Raid. Her +3 dupe gives ability to use the costume for free [ assuming Potential Liberation done ], which is important in a lot of cases.",
-    "pros": [
-      "Single Target Chainer",
-      "Good Amplifier [ Universal Vulnerability ]",
-      "Imporant for a lot of modes"
-    ],
-    "cons": [],
-    "modes": {
-      "gr": "Meta",
-      "fh": "Meta",
-      "ln": "Good",
-      "tos": "Niche",
-      "mw": "Decent",
-      "gc": "Mid",
-      "gen": "Niche"
-    }
-  },
-  "vanguard": {
-    "roles": [
-      "DPS"
-    ],
-    "burst": false,
-    "startDate": "2025-12-31",
-    "endDate": "2026-01-14T23:50:00",
-    "breakpoints": [
-      [
-        "3",
-        "-1 SP"
-      ]
-    ],
-    "pullPriority": "n",
-    "pullReason": "Unless you are at the end game. He is niche DoT DPS who scales based on enemy Magic ATK, making him very niche."
-  },
-  "queen_of_gluttis": {
-    "roles": [
-      "Buffer"
-    ],
-    "burst": false,
-    "startDate": "2026-01-15T00:00:00.000Z",
-    "endDate": "2026-02-11T23:59:59.000Z",
+    "startDate": "2026-09-23T04:30:00.000Z",
+    "endDate": "2026-10-07T23:50:00.000Z",
     "breakpoints": [
       [
         "1",
@@ -168,89 +1167,337 @@
       ]
     ],
     "pullPriority": "ur",
-    "pullReason": "She is an important Magic type buffer which is similar to Homunculus Lathel. She is new addition to general magic teams and thus should be pulled as much as possible.",
+    "pullReason": "Teresse is still very strong Support, and Medical Club Costume is a part of the reason why. You would like to get her, especially if you already have Beachside Angel Costume.",
     "pros": [
-      "Buffer / Support",
-      "SP Battery",
-      "Suitable for General content [ newbie-friendly ]"
+      "Support"
     ],
-    "cons": [],
+    "cons": [
+      "Needs other Costumes"
+    ],
+    "modes": {
+      "gr": "Niche",
+      "fh": "Meta",
+      "ln": "Meta",
+      "tos": "Meta",
+      "mw": "Niche",
+      "gc": "Niche",
+      "gen": "Good"
+    }
+  },
+  "miracle_marine": {
+    "roles": [
+      "Support"
+    ],
+    "burst": true,
+    "startDate": "2026-05-21T04:30:00.000Z",
+    "endDate": "2026-06-03T23:50:00.000Z",
+    "breakpoints": [
+      [
+        "1",
+        "-1 SP"
+      ]
+    ],
+    "pullPriority": "sr",
+    "pullReason": "This Costume seems to be quite niche, however, she has tremendous raw values.<br><br>If you invested in Mamonir beforehand, she is most likely <b>Recommended</b>.<br>If you did not invest in Mamonir, she is more like <b>Optional</b>.<br><br>Mamonir was already used as Support even outside Water seasons, and this Costume will probably force it down even more. Therefore +1 can be a compromise to maintain her viability without heavily investing before Anniversary.",
+    "pros": [
+      "Tremendous Vulnerability amount",
+      "Filling the gap for rotation",
+      "Amplifier"
+    ],
+    "cons": [
+      "Unconvenient use tile-wise"
+    ],
     "modes": {
       "gr": "Meta",
       "fh": "Meta",
-      "ln": "Good",
-      "tos": "Meta",
-      "mw": "-",
-      "gc": "-",
-      "gen": "Meta"
+      "ln": "Bad",
+      "tos": "Bad",
+      "mw": "Bad",
+      "gc": "Bad",
+      "gen": "Bad"
     }
   },
-  "snow_white": {
+  "miracle_rose": {
     "roles": [
-      "DPS"
+      "Sub-DPS",
+      "Chainer"
     ],
-    "burst": true,
-    "startDate": "2026-01-08T00:00:00.000Z",
-    "endDate": "2026-01-21T23:59:59.000Z",
+    "burst": false,
+    "startDate": "2026-04-23T04:30:00.000Z",
+    "endDate": "2026-05-06T23:50:00.000Z",
     "breakpoints": [
       [
+        "1",
+        "-1 SP"
+      ],
+      [
         "3",
+        "Crit Rate increase [ 40% &rarr; 70% ]"
+      ]
+    ],
+    "pullPriority": "sr",
+    "pullReason": "This is not a buffer costume, but, nonetheless, it is quite good 1SP chainer that fills Liberta downtime in rotation. Additionally, she will provide decent cheap damage.<br>Her Crit Rate self-buff makes her an excellent choice in PvP.",
+    "pros": [
+      "Cheap cost",
+      "Decent chainer",
+      "Decent AoE",
+      "HP scaling",
+      "Fills Liberta downtime"
+    ],
+    "cons": [
+      "Not a buffer [ compared to rest her costumes ]"
+    ],
+    "modes": {
+      "gr": "Niche",
+      "fh": "Niche",
+      "ln": "Mid",
+      "tos": "Niche",
+      "mw": "Good",
+      "gc": "Good",
+      "gen": "Niche"
+    }
+  },
+  "miracle_violet": {
+    "roles": [
+      "DPS",
+      "Chainer"
+    ],
+    "burst": true,
+    "startDate": "2026-05-07T04:30:00.000Z",
+    "endDate": "2026-05-20T23:50:00.000Z",
+    "breakpoints": [
+      [
+        "1",
         "-1 SP"
       ]
     ],
     "pullPriority": "r",
-    "pullReason": "Unless you have a lot of spare pulls. This costume has great damage capabilities for a nuker like Ventana, but high breakpoint [ +3 ] and other banners priorities shift focus from this one.",
+    "pullReason": "It is the costume that pairs very well with existing Darkness Magic team, however her output damage heavily depends on the very same team she's helping. Necessary for Palette rotation overall and offers fair amount of hits / chains.",
     "pros": [
-      "Good Physical Nuker",
-      "Highest multiplier amongst Ventana's costumes",
-      "Wider AOE compared to rest of Ventana's costumes"
+      [
+        "Covers missing Palette rotation"
+      ],
+      [
+        "Good Damage if condition is triggered"
+      ],
+      [
+        "Decent Chain / Hit count"
+      ],
+      [
+        "Strenghtening own position as Sonya support"
+      ]
     ],
     "cons": [
-      "Hardly suitable for general content",
-      "Less important in comparison to rest banners"
+      [
+        "Tough condition to have impact outside of speficic teams"
+      ]
     ],
     "modes": {
       "gr": "Good",
       "fh": "Good",
       "ln": "Mid",
-      "tos": "Niche",
-      "mw": "Bad",
+      "tos": "Mid",
+      "mw": "Niche",
       "gc": "Mid",
       "gen": "Niche"
     }
   },
-  "shrine_maiden_of_purification": {
+  "naive_lady": {
     "roles": [
-      "Buffer",
-      "Support"
+      "Self-Buffer",
+      "DPS"
+    ],
+    "burst": true,
+    "startDate": "2026-07-02T04:30:00.000Z",
+    "endDate": "2026-07-15T23:50:00.000Z",
+    "breakpoints": [
+      [
+        "1",
+        "-1 SP"
+      ],
+      [
+        "2",
+        "Augmentation Increase [ 4% &rarr; 6% ]"
+      ],
+      [
+        "4",
+        "Augmentation Increase [ 6% &rarr; 8% ]"
+      ]
+    ],
+    "pullPriority": "r",
+    "pullReason": "Her kit isn't bad, but her extremely low base stats suggest that she will not perform as good compared to the rest of other Fire DPSes. Overall, she looks like a niche investement requiring Burst 2 for a quicker scaling.",
+    "pros": [
+      "Big Self-Buff",
+      "Good 3x3 AoE"
+    ],
+    "cons": [
+      "Not ideal AoE coverage with rest costumes",
+      "Extremely low base ATK"
+    ],
+    "modes": {
+      "gr": "Niche",
+      "fh": "Niche",
+      "ln": "Niche",
+      "tos": "Niche",
+      "mw": "Niche",
+      "gc": "Niche",
+      "gen": "Niche"
+    }
+  },
+  "night_of_betrayal": {
+    "roles": [
+      "DPS",
+      "Self-Buffer"
+    ],
+    "burst": true,
+    "startDate": "2026-11-05T04:30:00.000Z",
+    "endDate": "2026-11-18T23:50:00.000Z",
+    "breakpoints": [
+      [
+        "2",
+        "Higher Damage [ 15% &rarr; 20% per Bloodfever stack ]"
+      ],
+      [
+        "4",
+        "Higher Damage [ 20% &rarr; 25% per Bloodfever stack ]"
+      ]
+    ],
+    "pullPriority": "r",
+    "pullReason": "Her kit isn't bad for a new Character. She offers buff stacks and seemingly decent damage. However, there are few things that can, potentially, make her not so good in the future. Additionally, Aniversary is slowly creeping up which would suggest shifting priorities for those units.<br><br><i>Make sure to recruit her from <b>pub</b> (Random Appearance) for free 10 Draw Tickets.</i>",
+    "pros": [
+      "Self-Buff"
+    ],
+    "cons": [
+      "Solo Costume (as of now)",
+      "High Cost",
+      "Quirky AoE",
+      "Darkness DPS Oversaturation"
+    ],
+    "modes": {
+      "gr": "Good",
+      "fh": "Good",
+      "ln": "Niche",
+      "tos": "Good",
+      "mw": "Bad",
+      "gc": "Niche",
+      "gen": "Niche"
+    }
+  },
+  "night_of_death": {
+    "roles": [
+      "DPS",
+      "Chainer"
     ],
     "burst": false,
-    "startDate": "2026-01-15T04:30:00.000Z",
-    "endDate": "2026-02-11T23:59:59.000Z",
+    "startDate": "2026-03-26T04:30:00.000Z",
+    "endDate": "2026-04-08T23:50:00.000Z",
     "breakpoints": [
       [
         "1",
         "-1 SP"
       ]
     ],
-    "pullPriority": "ur",
-    "pullReason": "This costume is quite hard to utilize at its maximum, but sheer damage boost even without conditional increase worth a lot to not skip her. She offers same value of buff as Onsen Manager Liberta, without chain requirenment, making her very powerful magic buffer in almost every mode.",
+    "pullPriority": "sr",
+    "pullReason": "Despite being HP-based damage dealer, she got everything you could ask for: low cost, great AoE, high chain count and great damage. Second costume should be released soon as well, filling the missing rotation.<br><br>Keep in mind Mamonir will be accesible in <u><b>Pub [ Random pool ]</b></u>, so make sure to recruit her for 10 tickets as well as reducing tickets usage on the banner.",
     "pros": [
-      "Buffer / Support",
-      "Unique support mechanics",
-      "First full debuff cleanse costume"
+      "Great AoE",
+      "Great Continous Damage",
+      "Great SP Cost",
+      "Great self-buff compensating build specifics"
     ],
     "cons": [
-      "Hard to fully utilize"
+      "Need specific [ HP ] gear to work",
+      "Has a rotation gap"
     ],
     "modes": {
-      "gr": "Good",
-      "fh": "Good",
-      "ln": "Meta",
-      "tos": "Mid",
-      "mw": "Mid",
-      "gc": "Good",
+      "gr": "Meta",
+      "fh": "Meta",
+      "ln": "Good",
+      "tos": "Good",
+      "mw": "Meta",
+      "gc": "Meta",
       "gen": "Good"
+    }
+  },
+  "noble_flame": {
+    "roles": [
+      "DPS"
+    ],
+    "burst": false,
+    "startDate": "2026-04-09T04:30:00.000Z",
+    "endDate": "2026-05-06T23:50:00.000Z",
+    "breakpoints": [
+      [
+        "1",
+        "-1 SP"
+      ],
+      [
+        "2",
+        "Self-buff increase [ 60% &rarr; 80% ATK ]"
+      ],
+      [
+        "4",
+        "Self-buff increase [ 80% &rarr; 100% ATK ]"
+      ]
+    ],
+    "pullPriority": "n",
+    "pullReason": "She's just bad. The only use case for her theoretically is in the Golden Colosseum, and even this is with a HUGE question mark.",
+    "pros": [],
+    "cons": [
+      "3 CD for 1-costume character without any future costumes",
+      "VERY fragile buff",
+      "Low damage multiplier"
+    ],
+    "modes": {
+      "gr": "Bad",
+      "fh": "Bad",
+      "ln": "Bad",
+      "tos": "Bad",
+      "mw": "Bad",
+      "gc": "Niche",
+      "gen": "Bad"
+    }
+  },
+  "ocean_vanguard": {
+    "roles": [
+      "DPS",
+      "Chainer",
+      "Self-Buffer"
+    ],
+    "burst": true,
+    "startDate": "2026-06-04T04:30:00.000Z",
+    "endDate": "2026-07-01T23:50:00.000Z",
+    "breakpoints": [
+      [
+        "1",
+        "-1 SP"
+      ],
+      [
+        "2",
+        "higher ATK Gain per Hit"
+      ],
+      [
+        "4",
+        "higher Chain DMG Gain"
+      ]
+    ],
+    "pullPriority": "sr",
+    "pullReason": "She will help the other costumes of her to do just more DMG and can stack a few chains on off turns on longer fights. The Buff has a full uptime which is always good!",
+    "pros": [
+      "Selfbuff-Costume",
+      "Chainer for other DPSes"
+    ],
+    "cons": [
+      "Needs other Costumes to get benfit from selfbuffs"
+    ],
+    "modes": {
+      "gr": "Meta",
+      "fh": "Meta",
+      "ln": "Mid",
+      "tos": "Good",
+      "mw": "Bad",
+      "gc": "Bad",
+      "gen": "Mid"
     }
   },
   "onsen_manager": {
@@ -325,36 +1572,6 @@
       "gen": "Bad"
     }
   },
-  "the_fiend_scholar": {
-    "roles": [
-      "Support"
-    ],
-    "burst": false,
-    "startDate": "2026-01-15T04:30:00.000Z",
-    "endDate": "2026-01-21T23:59:59.000Z",
-    "breakpoints": [
-      [
-        "3",
-        "-1 SP"
-      ]
-    ],
-    "pullPriority": "n",
-    "pullReason": "He is somewhat niche support, providing SP regen and silencing enemies. Unfortunately for him, Silence works on limited pool of enemies, and his SP battery has somewhat long cooldown.<br><br><i>Make sure to recruit him from <b>pub</b> for free 10 Draw Tickets.</i>",
-    "pros": [
-      "Support"
-    ],
-    "cons": [
-      "Niche",
-      "Less important in comparison to rest banners"
-    ],
-    "modes": {
-      "gr": "Bad",
-      "fh": "Bad",
-      "ln": "Bad",
-      "tos": "Mid",
-      "gen": "Niche"
-    }
-  },
   "onsen_swordfighter": {
     "roles": [
       "DPS"
@@ -398,13 +1615,30 @@
       "gen": "Niche"
     }
   },
-  "sword_breaker": {
+  "overheat": {
     "roles": [
       "DPS"
     ],
+    "burst": false,
+    "startDate": "2025-12-31",
+    "endDate": "2026-01-07T23:59:59",
+    "breakpoints": [
+      [
+        "1",
+        "-1 SP"
+      ]
+    ],
+    "pullPriority": "r",
+    "pullReason": "She was buffed recently but that does not make her more important compared to Tyr or other banners."
+  },
+  "piercing_magic_bow": {
+    "roles": [
+      "Sub-DPS",
+      "Support"
+    ],
     "burst": true,
-    "startDate": "2026-01-29T03:30:00.000Z",
-    "endDate": "2026-02-04T23:59:59.000Z",
+    "startDate": "2026-09-10T04:30:00.000Z",
+    "endDate": "2026-09-22T23:50:00.000Z",
     "breakpoints": [
       [
         "3",
@@ -412,948 +1646,54 @@
       ]
     ],
     "pullPriority": "n",
-    "pullReason": "This costume, and Alec overall, is niche PvP unit, meaning you should not go for him at all.",
+    "pullReason": "Eleaneer is mostly a PvP unit and one of the main counter of Grandhildr. This costume is mostly used for buff removal of enemies. Additionally, it doesnt deal great damage for current PvE standards, which makes it at best a rotation filler with a hint of sub-dps / chainer because of the new burst. If you care about PvP get her to +5 otherwise +3 to follow FH / GR guides without sp issues. <br><br><i>Make sure to recruit her from <b>pub</b> (Random) for free 10 Draw Tickets.</i>",
     "pros": [
-      "Decent high Fixed Damage"
+      "Buff-Removal"
     ],
     "cons": [
-      "Fixed Damage is very hard to utilize in PvE",
-      "Outclassed in most PvP comps",
-      "Bad AoE"
+      "needs +3 for SP reduction",
+      "Used primarily in PvP"
     ],
     "modes": {
       "gr": "Bad",
       "fh": "Bad",
       "ln": "Bad",
-      "tos": "Bad",
-      "mw": "Niche",
-      "gc": "Bad",
-      "gen": "Bad"
-    }
-  },
-  "apostle_blade": {
-    "roles": [
-      "DPS",
-      "Counter"
-    ],
-    "burst": false,
-    "startDate": "2026-02-05T00:00:00.000Z",
-    "endDate": "2026-02-18T23:59:59.000Z",
-    "breakpoints": [
-      [
-        "2",
-        "Increased hits amount for counter [ 8 &rarr; 10 ]"
-      ]
-    ],
-    "pullPriority": "r",
-    "pullReason": "This is main Blade DPS costume and it has high ceiling, but is niche in PvE due to counter mechanic. This banner additionally loses priority due to buffers still being available during first week.<br><br><i>Make sure to recruit her from <b>pub</b> to get 10 tickets. </i>",
-    "pros": [
-      "Main Blade DPS Costume"
-    ],
-    "cons": [
-      "Niche usage of Counter mechanic",
-      "Requires external investment due to her being a glass cannon unit"
-    ],
-    "modes": {
-      "gr": "Good",
-      "fh": "Good",
-      "ln": "Niche",
       "tos": "Niche",
-      "gc": "Meta",
-      "gen": "Niche"
-    }
-  },
-  "magical_innovator": {
-    "roles": [
-      "Buffer",
-      "Support"
-    ],
-    "burst": false,
-    "startDate": "2026-02-11T04:30:00.000Z",
-    "endDate": "2026-02-25T23:50:00.000Z",
-    "breakpoints": [
-      [
-        "0",
-        "As baseline for futher upgrades"
-      ]
-    ],
-    "pullPriority": "sr",
-    "pullReason": "While this costume has own issues and just dilutes the Property Damage Increase, it still is a buffer and you basically lose nothing when using it.<br>+0 already gives 100% Property Damage buff [ on max stacks ] which is good enough if you're new player, higher dupes are important for mostly rankers and late-game players.",
-    "pros": [
-      "Decent buff with full stacks",
-      "Preemptive costume",
-      "Increases Diana's tankiness on the field",
-      "Moderately cheap summon that can be used as a meat shield for cheesing some fights [ although niche ]"
-    ],
-    "cons": [
-      "Slow to gain max buff [ 7 turns ]",
-      "Summon must always activate the ability to keep the stacks",
-      "Summon has mediocre AoE"
-    ],
-    "modes": {
-      "gr": "Meta",
-      "fh": "Excellent / Meta",
-      "ln": "Not usable",
-      "tos": "Niche / Not usable",
-      "mw": "Should not be usable",
-      "gc": "Should not be usable",
-      "gen": "Bad / Extremely niche"
-    }
-  },
-  "maid_name_r": {
-    "roles": [
-      "DPS"
-    ],
-    "burst": true,
-    "startDate": "2026-02-19T00:00:00.000Z",
-    "endDate": "2026-03-04T23:59:59.000Z",
-    "breakpoints": [
-      [
-        "2",
-        "Bigger increase of both base & conditional damage [ 400% &rarr; 475%; 600% &rarr; 675% ] "
-      ],
-      [
-        "4",
-        "Bigger increase of both base & conditional damage [ 475% &rarr; 550%; 725% &rarr; 800% ] "
-      ]
-    ],
-    "pullPriority": "r",
-    "pullReason": "This costume is a great DPS, especially in Fiend Hunter / Guild Raid, but after the DoT cap stacks increase she's moved towards the usage on the last turn only, making her more ranking costume.",
-    "pros": [
-      "3x3 AoE",
-      "Good damage output"
-    ],
-    "cons": [
-      "Relies on having DoT to shine"
-    ],
-    "modes": {
-      "gr": "Meta",
-      "fh": "Meta",
-      "ln": "Mid",
-      "tos": "Good",
-      "mw": "Bad",
-      "gc": "Bad",
-      "gen": "Mid"
-    }
-  },
-  "retired_legend": {
-    "roles": [
-      "DPS",
-      "Support"
-    ],
-    "burst": false,
-    "startDate": "2026-02-25T04:30:00.000Z",
-    "endDate": "2026-03-18T23:59:59.000Z",
-    "breakpoints": [
-      [
-        "1",
-        "-1 SP"
-      ],
-      [
-        "2",
-        "Domain MATK Buff Increase [ 60% &rarr; 80% ]"
-      ],
-      [
-        "4",
-        "Domain MATK Buff Increase [ 80% &rarr; 100% ]"
-      ]
-    ],
-    "pullPriority": "sr",
-    "pullReason": "Despite being fourth Olivier costume, this one is making her more well-rounded, allowing her to take support role even further. Domain is a great thing for self-buff or second team buff, although it would compete with usage of Eleaneer since two Domains cannot be deployed at the same time.",
-    "pros": [
-      "At very least, great self-buff costume",
-      "Decent Chain count",
-      "Allows Olivier to be a decent support [ assuming having Faithful Wings costume ]"
-    ],
-    "cons": [
-      "High SP to use in general contest as support",
-      "Conficting Domains mean competing in usage with Eleanner off-element",
-      "Somewhat weak AoE",
-      "No full up-time [ for GR, for example ]"
-    ],
-    "modes": {
-      "gr": "Good",
-      "fh": "Good",
-      "ln": "Niche",
-      "tos": "Niche",
-      "mw": "Niche",
-      "gc": "Good",
-      "gen": "Mid"
-    }
-  },
-  "acting_archbishop": {
-    "roles": [
-      "Sub-DPS",
-      "Self-Buffer"
-    ],
-    "burst": false,
-    "startDate": "2026-03-05T00:00:00.000Z",
-    "endDate": "2026-03-18T23:59:59.000Z",
-    "breakpoints": [
-      [
-        "1",
-        "-1 SP"
-      ],
-      [
-        "3",
-        "Crit DMG Buff Duration Increase [ 4 &rarr; 6 turns ]"
-      ],
-      [
-        "4",
-        "Crit DMG Buff Increase [ 400% &rarr; 500% ]"
-      ]
-    ],
-    "pullPriority": "r",
-    "pullReason": "While this is mostly self-buff costume, it is worthless without rest Michaela Costumes, especially Queen of Signatures one. It has great AoE but her damage ruins that benefit of hers.<br>You could invest if you build Michaela, but that's about it.<br><br> <i>Don't forget to recruit her in <b>pub [ Random Appearance ]</b> for free 10 tickets during her rerun.",
-    "pros": [
-      "Great Crit DMG self-buff"
-    ],
-    "cons": [
-      "Greatly reduces Michaela survivability due to gimmick",
-      "No DPS capabilities",
-      "Useless at her own"
-    ],
-    "modes": {
-      "gr": "Good",
-      "fh": "Good",
-      "ln": "Bad",
-      "tos": "Bad",
-      "mw": "Bad",
-      "gc": "Bad",
-      "gen": "Bad"
-    }
-  },
-  "shattered_dream": {
-    "roles": [
-      "Sub-DPS",
-      "Support"
-    ],
-    "burst": false,
-    "startDate": "2026-03-12T04:30:00.000Z",
-    "endDate": "2026-03-25T23:50:00.000Z",
-    "breakpoints": [
-      [
-        "1",
-        "-1 SP"
-      ]
-    ],
-    "pullPriority": "sr",
-    "pullReason": "She has decent damage even at low dupes, and debuff extension is unique skill you do not want to miss.<br>She's also expected to have another costume soon, meaning missing current will be terrible for her rotation.<br><br><u>She will be in <b>Story Pack 20 Pub</b>, so you can get 1 copy from there.</u>",
-    "pros": [
-      "Good AoE Coverage",
-      "Decent Damage at low dupes for the cost",
-      "Unique Debuff extension mechanic",
-      "Good synergies with some characters"
-    ],
-    "cons": [],
-    "modes": {
-      "gr": "Good",
-      "fh": "Good",
-      "ln": "Niche",
-      "tos": "Niche",
-      "mw": "Niche",
-      "gc": "Niche",
-      "gen": "Good"
-    }
-  },
-  "reclaimed_destiny_sacred_justia": {
-    "roles": [
-      "DPS"
-    ],
-    "burst": true,
-    "startDate": "2026-03-19T00:00:00.000Z",
-    "endDate": "2026-04-01T23:59:59.000Z",
-    "breakpoints": [
-      [
-        "1",
-        "-1 SP"
-      ],
-      [
-        "4",
-        "-2 CD"
-      ]
-    ],
-    "pullPriority": "r",
-    "pullReason": "She is great DPS with damage scaling based on enemy count, meaning she's good for almost any AoE fight. Her +4 is important breakpoint to be able to use skill each turn.",
-    "pros": [
-      "Great AoE DPS"
-    ],
-    "cons": [
-      "Requires high investment for constant damage",
-      "Bad for single target fights",
-      "Slightly loses priority to other banners"
-    ],
-    "modes": {
-      "gr": "Good",
-      "fh": "Good",
-      "ln": "Bad",
-      "tos": "Niche",
-      "mw": "Bad",
-      "gc": "Niche",
-      "gen": "Good"
-    }
-  },
-  "b-rank_idol_helena": {
-    "roles": [
-      "Buffer",
-      "Support"
-    ],
-    "burst": true,
-    "startDate": "2026-03-26T04:30:00.000Z",
-    "endDate": "2026-04-08T23:50:00.000Z",
-    "breakpoints": [
-      [
-        "3",
-        "-1 SP"
-      ]
-    ],
-    "pullPriority": "ur",
-    "pullReason": "Although she's not as OP as Liberta, she is still undeniably the core for almost every Magic team.<br><br>Don't forget that she is available in Recommended ★5 Costume Selective Tickets, where taking +1 Helena is recommended from the start.",
-    "pros": [
-      "Meta Support"
-    ],
-    "cons": [],
-    "modes": {
-      "gr": "Meta",
-      "fh": "Meta",
-      "ln": "Good",
-      "tos": "Meta",
-      "mw": "Good",
-      "gc": "Good",
-      "gen": "Meta"
-    }
-  },
-  "night_of_death": {
-    "roles": [
-      "DPS",
-      "Chainer"
-    ],
-    "burst": false,
-    "startDate": "2026-03-26T04:30:00.000Z",
-    "endDate": "2026-04-08T23:50:00.000Z",
-    "breakpoints": [
-      [
-        "1",
-        "-1 SP"
-      ]
-    ],
-    "pullPriority": "sr",
-    "pullReason": "Despite being HP-based damage dealer, she got everything you could ask for: low cost, great AoE, high chain count and great damage. Second costume should be released soon as well, filling the missing rotation.<br><br>Keep in mind Mamonir will be accesible in <u><b>Pub [ Random pool ]</b></u>, so make sure to recruit her for 10 tickets as well as reducing tickets usage on the banner.",
-    "pros": [
-      "Great AoE",
-      "Great Continous Damage",
-      "Great SP Cost",
-      "Great self-buff compensating build specifics"
-    ],
-    "cons": [
-      "Need specific [ HP ] gear to work",
-      "Has a rotation gap"
-    ],
-    "modes": {
-      "gr": "Meta",
-      "fh": "Meta",
-      "ln": "Good",
-      "tos": "Good",
       "mw": "Meta",
-      "gc": "Meta",
-      "gen": "Good"
-    }
-  },
-  "bikini_agent": {
-    "roles": [
-      "DPS",
-      "Self-Buffer"
-    ],
-    "burst": true,
-    "startDate": "2026-04-02T00:00:00.000Z",
-    "endDate": "2026-04-15T23:59:59.000Z",
-    "breakpoints": [
-      [
-        "1",
-        "-1 SP"
-      ]
-    ],
-    "pullPriority": "r",
-    "pullReason": "This costume is Sylvia's nuke costume and is very important for her rotation due to buff extension. However Sylvia heavily relies on Sword Queen costume, which makes heavy Sylvia investment somewhat questionable.<br>Moreover, newly released Mamonir can take a spotlight soon in terms of main DPS of the team.",
-    "pros": [
-      "Important costume for Sylvia herself"
-    ],
-    "cons": [
-      "Requires high investment for other costumes",
-      "Possible priority shift due to Mamonir"
-    ],
-    "modes": {
-      "gr": "Meta",
-      "fh": "Meta",
-      "ln": "Mid",
-      "tos": "Good",
-      "mw": "—",
-      "gc": "—",
-      "gen": "Decent"
-    }
-  },
-  "kind_ruthlessness": {
-    "roles": [
-      "Sub-DPS",
-      "Chainer"
-    ],
-    "burst": false,
-    "startDate": "2026-04-09T04:30:00.000Z",
-    "endDate": "2026-05-06T23:50:00.000Z",
-    "breakpoints": [
-      [
-        "1",
-        "-1 SP"
-      ],
-      [
-        "4",
-        "-2 CD"
-      ]
-    ],
-    "pullPriority": "r",
-    "pullReason": "Nowadays her main usage is in Last Night and very rarely — Fiend Hunter, but, realistically, she's been outperformed by Wilhelmina as chainer completely. Getting 1 or 2 copies is a good idea unless you're going to be really competitive.",
-    "pros": [
-      "High Chain count"
-    ],
-    "cons": [
-      "Rare usage outside of Last Night"
-    ],
-    "modes": {
-      "gr": "Decent",
-      "fh": "Decent",
-      "ln": "Meta",
-      "tos": "Niche",
-      "mw": "Bad",
-      "gc": "Bad",
-      "gen": "Bad"
-    }
-  },
-  "noble_flame": {
-    "roles": [
-      "DPS"
-    ],
-    "burst": false,
-    "startDate": "2026-04-09T04:30:00.000Z",
-    "endDate": "2026-05-06T23:50:00.000Z",
-    "breakpoints": [
-      [
-        "1",
-        "-1 SP"
-      ],
-      [
-        "2",
-        "Self-buff increase [ 60% &rarr; 80% ATK ]"
-      ],
-      [
-        "4",
-        "Self-buff increase [ 80% &rarr; 100% ATK ]"
-      ]
-    ],
-    "pullPriority": "n",
-    "pullReason": "She's just bad. The only use case for her theoretically is in the Golden Colosseum, and even this is with a HUGE question mark.",
-    "pros": [],
-    "cons": [
-      "3 CD for 1-costume character without any future costumes",
-      "VERY fragile buff",
-      "Low damage multiplier"
-    ],
-    "modes": {
-      "gr": "Bad",
-      "fh": "Bad",
-      "ln": "Bad",
-      "tos": "Bad",
-      "mw": "Bad",
-      "gc": "Niche",
-      "gen": "Bad"
-    }
-  },
-  "fist_of_conviction": {
-    "roles": [
-      "DPS"
-    ],
-    "burst": false,
-    "startDate": "2026-04-09T04:30:00.000Z",
-    "endDate": "2026-05-06T23:50:00.000Z",
-    "breakpoints": [
-      [
-        "1",
-        "-1 SP"
-      ],
-      [
-        "3",
-        "Augmentation increase [ 400% &rarr; 650% ]"
-      ],
-      [
-        "5",
-        "Augmentation increase [ 650% &rarr; 900% ]"
-      ]
-    ],
-    "pullPriority": "n",
-    "pullReason": "Basic Attack Augmentation may seem good on paper until you realize it means no AoE coverage and mediocre damage output when casting the skill itself.",
-    "pros": [],
-    "cons": [
-      "No real usage pretty much anywhere"
-    ],
-    "modes": {
-      "gr": "Bad",
-      "fh": "Bad",
-      "ln": "Bad",
-      "tos": "Bad",
-      "mw": "Bad",
-      "gc": "Bad",
-      "gen": "Bad"
-    }
-  },
-  "dancing_snowflake": {
-    "roles": [
-      "DPS"
-    ],
-    "burst": false,
-    "startDate": "2026-04-09T04:30:00.000Z",
-    "endDate": "2026-05-06T23:50:00.000Z",
-    "breakpoints": [
-      [
-        "1",
-        "-1 SP"
-      ],
-      [
-        "3",
-        "Frostbite Damage increase [ 10% &rarr; 15% ]"
-      ],
-      [
-        "5",
-        "Frostbite Damage increase [ 15% &rarr; 20% ]"
-      ]
-    ],
-    "pullPriority": "r",
-    "pullReason": "Despite being \"not that bad\" of a costume, she's outperformed by almost every Water DPS and rarely sees any usage even in 3rd team in Fiend Hunter.",
-    "pros": [
-      "Theoretically high scailing"
-    ],
-    "cons": [
-      "Weak AOE",
-      "Rarely has any usage"
-    ],
-    "modes": {
-      "gr": "Good",
-      "fh": "Good",
-      "ln": "Bad",
-      "tos": "Niche",
-      "mw": "Bad",
-      "gc": "Bad",
-      "gen": "Bad"
-    }
-  },
-  "shadowed_dream": {
-    "roles": [
-      "Sub-DPS",
-      "Support"
-    ],
-    "burst": false,
-    "startDate": "2026-04-16T00:00:00.000Z",
-    "endDate": "2026-04-29T23:59:59.000Z",
-    "breakpoints": [
-      [
-        "1",
-        "-1 SP"
-      ],
-      [
-        "2",
-        "Vulnerability increase"
-      ],
-      [
-        "4",
-        "Vulnerability increase"
-      ]
-    ],
-    "pullPriority": "sr",
-    "pullReason": "She's great amplifier, being versatile with all elements, and even better for Darkness property. Her AoE is not the greatest, but her tiles align with her second costume, Little Pumpkin Girl, so it's not as terrible.",
-    "pros": [
-      "2 types of vulnerability",
-      "Decent damage as for non-main DPS costume",
-      "Decent-ish AOE"
-    ],
-    "cons": [],
-    "modes": {
-      "gr": "Meta",
-      "fh": "Meta",
-      "ln": "Bad",
-      "tos": "Niche",
-      "mw": "—",
-      "gc": "—",
-      "gen": "Niche"
-    }
-  },
-  "miracle_rose": {
-    "roles": [
-      "Sub-DPS",
-      "Chainer"
-    ],
-    "burst": false,
-    "startDate": "2026-04-23T04:30:00.000Z",
-    "endDate": "2026-05-06T23:50:00.000Z",
-    "breakpoints": [
-      [
-        "1",
-        "-1 SP"
-      ],
-      [
-        "3",
-        "Crit Rate increase [ 40% &rarr; 70% ]"
-      ]
-    ],
-    "pullPriority": "sr",
-    "pullReason": "This is not a buffer costume, but, nonetheless, it is quite good 1SP chainer that fills Liberta downtime in rotation. Additionally, she will provide decent cheap damage.<br>Her Crit Rate self-buff makes her an excellent choice in PvP.",
-    "pros": [
-      "Cheap cost",
-      "Decent chainer",
-      "Decent AoE",
-      "HP scaling",
-      "Fills Liberta downtime"
-    ],
-    "cons": [
-      "Not a buffer [ compared to rest her costumes ]"
-    ],
-    "modes": {
-      "gr": "Niche",
-      "fh": "Niche",
-      "ln": "Mid",
-      "tos": "Niche",
-      "mw": "Good",
       "gc": "Good",
       "gen": "Niche"
     }
   },
-  "maid_bikini": {
+  "pool_party_gray": {
     "roles": [
       "Sub-DPS",
       "Self-Buffer"
     ],
     "burst": false,
-    "startDate": "2026-04-31T00:00:00.000Z",
-    "endDate": "2026-05-13T23:59:59.000Z",
+    "startDate": "2026-07-09T00:00:00.000Z",
+    "endDate": "2026-07-15T23:50:00.000Z",
     "breakpoints": [
       [
-        "1",
-        "-1 SP"
-      ],
-      [
         "3",
-        "DoT Vulnerability increase [ 150% &rarr; 200% ]"
-      ],
-      [
-        "5",
-        "DoT Vulnerability increase [ 200% &rarr; 250% ]"
+        "-1 SP"
       ]
     ],
-    "pullPriority": "sr",
-    "pullReason": "This is very important costume for DoT teams since it provide enormous buff value. Although that means you need to have good DoT unit such as Liatris to play with this costume.",
+    "pullPriority": "r",
+    "pullReason": "He is definitely better after the Crit Rate Conversion, but he is still pretty much a niche self-buff costume with low damage output. In general, Gray himself is an end-game PVE DPS. Therefore, there is little reason to invest in him if you are a relatively new player.",
     "pros": [
-      "DoT Support",
-      "Strongest Rubia Costume"
+      "Self-Buff Costume"
     ],
     "cons": [
-      "Need DoT units investment to utilize"
+      "Gray being end-game DPS"
     ],
     "modes": {
-      "gr": "Good",
-      "fh": "Good",
+      "gr": "Niche",
+      "fh": "Niche",
       "ln": "Bad",
       "tos": "Niche",
       "mw": "Bad",
       "gc": "Bad",
-      "gen": "Niche"
-    }
-  },
-  "miracle_violet": {
-    "roles": [
-      "DPS",
-      "Chainer"
-    ],
-    "burst": true,
-    "startDate": "2026-05-07T04:30:00.000Z",
-    "endDate": "2026-05-20T23:50:00.000Z",
-    "breakpoints": [
-      [
-        "1",
-        "-1 SP"
-      ]
-    ],
-    "pullPriority": "r",
-    "pullReason": "It is the costume that pairs very well with existing Darkness Magic team, however her output damage heavily depends on the very same team she's helping. Necessary for Palette rotation overall and offers fair amount of hits / chains.",
-    "pros": [
-      [
-        "Covers missing Palette rotation"
-      ],
-      [
-        "Good Damage if condition is triggered"
-      ],
-      [
-        "Decent Chain / Hit count"
-      ],
-      [
-        "Strenghtening own position as Sonya support"
-      ]
-    ],
-    "cons": [
-      [
-        "Tough condition to have impact outside of speficic teams"
-      ]
-    ],
-    "modes": {
-      "gr": "Good",
-      "fh": "Good",
-      "ln": "Mid",
-      "tos": "Mid",
-      "mw": "Niche",
-      "gc": "Mid",
-      "gen": "Niche"
-    }
-  },
-  "dj": {
-    "roles": [
-      "DPS",
-      "Support"
-    ],
-    "burst": true,
-    "startDate": "2026-05-14T00:00:00.000Z",
-    "endDate": "2026-05-27T23:59:59.000Z",
-    "breakpoints": [
-      [
-        "1",
-        "-1 SP"
-      ]
-    ],
-    "pullPriority": "r",
-    "pullReason": "Venaka alone is decent DPS, but she's completely blasted out of the competition by Nebris and Tyr, who are the powerhouses for Wind damage overall.<br><br>That being said, she's fair PvP and PvE costume, offering MRES reduction and decent damage. New Burst mechanic will allow her to have 1CD, which may or may not be impactful further on.",
-    "pros": [
-      [
-        "Decent damage"
-      ],
-      [
-        "MRES Shredder"
-      ]
-    ],
-    "cons": [
-      [
-        "Outdamaged by Physical counterparts such as Nebris / Tyr"
-      ]
-    ],
-    "modes": {
-      "gr": "Good",
-      "fh": "Good",
-      "ln": "Mid",
-      "tos": "Good",
-      "mw": "Good",
-      "gc": "Niche",
-      "gen": "Good"
-    }
-  },
-  "miracle_marine": {
-    "roles": [
-      "Support"
-    ],
-    "burst": true,
-    "startDate": "2026-05-21T04:30:00.000Z",
-    "endDate": "2026-06-03T23:50:00.000Z",
-    "breakpoints": [
-      [
-        "1",
-        "-1 SP"
-      ]
-    ],
-    "pullPriority": "sr",
-    "pullReason": "This Costume seems to be quite niche, however, she has tremendous raw values.<br><br>If you invested in Mamonir beforehand, she is most likely <b>Recommended</b>.<br>If you did not invest in Mamonir, she is more like <b>Optional</b>.<br><br>Mamonir was already used as Support even outside Water seasons, and this Costume will probably force it down even more. Therefore +1 can be a compromise to maintain her viability without heavily investing before Anniversary.",
-    "pros": [
-      "Tremendous Vulnerability amount",
-      "Filling the gap for rotation",
-      "Amplifier"
-    ],
-    "cons": [
-      "Unconvenient use tile-wise"
-    ],
-    "modes": {
-      "gr": "Meta",
-      "fh": "Meta",
-      "ln": "Bad",
-      "tos": "Bad",
-      "mw": "Bad",
-      "gc": "Bad",
       "gen": "Bad"
-    }
-  },
-  "beach_vacation_morpeah": {
-    "roles": [
-      "DPS",
-      "Self-Buffer"
-    ],
-    "burst": false,
-    "startDate": "2026-05-28T00:00:00.000Z",
-    "endDate": "2026-06-10T23:59:59.000Z",
-    "breakpoints": [
-      [
-        "0",
-        "As baseline for futher upgrades"
-      ]
-    ],
-    "pullPriority": "sr",
-    "pullReason": "Getting at least +0 is a great, since this the best Water Mage DPS at the moment.<br>However, her output heavily scales with copies, and overcommitting to the banner can bite you during the Anniversary.",
-    "pros": [
-      "Best Water Magic DPS",
-      "Versatile Costume"
-    ],
-    "cons": [
-      "Heavily copies-dependent for damage scale"
-    ],
-    "modes": {
-      "gr": "Meta",
-      "fh": "Meta",
-      "ln": "Bad",
-      "tos": "Good",
-      "mw": "Mid",
-      "gc": "Bad",
-      "gen": "Mid"
-    }
-  },
-  "ocean_vanguard": {
-    "roles": [
-      "DPS",
-      "Chainer",
-      "Self-Buffer"
-    ],
-    "burst": true,
-    "startDate": "2026-06-04T04:30:00.000Z",
-    "endDate": "2026-07-01T23:50:00.000Z",
-    "breakpoints": [
-      [
-        "1",
-        "-1 SP"
-      ],
-      [
-        "2",
-        "higher ATK Gain per Hit"
-      ],
-      [
-        "4",
-        "higher Chain DMG Gain"
-      ]
-    ],
-    "pullPriority": "sr",
-    "pullReason": "She will help the other costumes of her to do just more DMG and can stack a few chains on off turns on longer fights. The Buff has a full uptime which is always good!",
-    "pros": [
-      "Selfbuff-Costume",
-      "Chainer for other DPSes"
-    ],
-    "cons": [
-      "Needs other Costumes to get benfit from selfbuffs"
-    ],
-    "modes": {
-      "gr": "Meta",
-      "fh": "Meta",
-      "ln": "Mid",
-      "tos": "Good",
-      "mw": "Bad",
-      "gc": "Bad",
-      "gen": "Mid"
-    }
-  },
-  "deadeye": {
-    "roles": [
-      "Chainer",
-      "Support"
-    ],
-    "burst": true,
-    "startDate": "2026-06-04T04:30:00.000Z",
-    "endDate": "2026-06-17T23:59:59.000Z",
-    "breakpoints": [
-      [
-        "1",
-        "-1 SP"
-      ]
-    ],
-    "pullPriority": "r",
-    "pullReason": "She is mostly a PVP Unit for now with just one costume. High Chain are good in Last Night. Otherwise not really worth the pulls for now.",
-    "pros": [
-      "High Chains",
-      "First Costumes that can ignore Evades"
-    ],
-    "cons": [
-      "Niche Pattern",
-      "Only 1 Costume atm"
-    ],
-    "modes": {
-      "gr": "Niche",
-      "fh": "Niche",
-      "ln": "Good",
-      "tos": "Mid",
-      "mw": "Good",
-      "gc": "Good",
-      "gen": "Bad"
-    }
-  },
-  "beachside_justice": {
-    "roles": [
-      "Sub-DPS",
-      "Self-Buffer"
-    ],
-    "burst": true,
-    "startDate": "2026-06-04T04:30:00.000Z",
-    "endDate": "2026-07-01T23:50:00.000Z",
-    "breakpoints": [
-      [
-        "1",
-        "-1 SP"
-      ]
-    ],
-    "pullPriority": "n",
-    "pullReason": "Michaela can buff herself for strong follow up turns with her 'Queen of Signatures'-Costume. Big Downside is her HP-Reduction from useing this Skill. Pattern also not the greatest.",
-    "pros": [
-      "Increase of MATK"
-    ],
-    "cons": [
-      "Deal 80% of Current HP as DMG to Michaela",
-      "Niche Pattern",
-      "Meh DMG"
-    ],
-    "modes": {
-      "gr": "Niche",
-      "fh": "Niche",
-      "ln": "Bad",
-      "tos": "Bad",
-      "mw": "Niche",
-      "gc": "Bad",
-      "gen": "Bad"
-    }
-  },
-  "prophetic_dream": {
-    "roles": [
-      "DPS"
-    ],
-    "burst": true,
-    "startDate": "2026-06-04T04:30:00.000Z",
-    "endDate": "2026-07-01T23:50:00.000Z",
-    "breakpoints": [
-      [
-        "1",
-        "-1 SP"
-      ]
-    ],
-    "pullPriority": "sr",
-    "pullReason": "Darian is a great DPS... if she can hit enough tiles. She mostly suffers from the weak Skillpattern. Darian is a stable atm in Last Night and every FH / GR her Attack hits a lot of tiles otherwise she is outclassed by other water dpses.",
-    "pros": [
-      "High DMG on Main Target"
-    ],
-    "cons": [
-      "Skip X-Pattern"
-    ],
-    "modes": {
-      "gr": "Niche",
-      "fh": "Niche",
-      "ln": "Meta",
-      "tos": "Mid",
-      "mw": "Bad",
-      "gc": "Niche",
-      "gen": "Niche"
     }
   },
   "pool_party_justia": {
@@ -1421,635 +1761,179 @@
       "gen": "Niche"
     }
   },
-  "beachside_angel": {
+  "prophetic_dream": {
     "roles": [
-      "Buffer"
+      "DPS"
     ],
-    "burst": false,
-    "startDate": "2026-07-02T04:30:00.000Z",
-    "endDate": "2026-07-29T23:50:00.000Z",
-    "breakpoints": [
-      [
-        "1",
-        "-1 SP"
-      ],
-      [
-        "3",
-        "Higher Duration [ 4 &rarr; 8 Turns ]"
-      ]
-    ],
-    "pullPriority": "ur",
-    "pullReason": "Teresse is a must have support thanks to her versatility for both Magic and Physical teams. Additionally, her buff is not diluted by most buffs [ except another Augmentation and Vulnerability ], which makes her multiply damage outputeffectively.<br><br>The only downside is locking your team onto low chains setup, which is slight problem for Guild Raid and sometimes Fiend Hunter, but otherwise, she carries insane value as a Support.",
-    "pros": [
-      "Meta Support",
-      "Strong Buff Value in unique damage bracket",
-      "Universal for both Magic and Physical Teams"
-    ],
-    "cons": [
-      "Requires low chains",
-      "Limited Costume"
-    ],
-    "modes": {
-      "gr": "Niche",
-      "fh": "Meta",
-      "ln": "Bad",
-      "tos": "Good",
-      "mw": "Good",
-      "gc": "Meta",
-      "gen": "Meta"
-    }
-  },
-  "combat_medic": {
-    "roles": [
-      "Sub-DPS",
-      "Self-Buffer"
-    ],
-    "burst": false,
-    "startDate": "2026-06-18T04:30:00.000Z",
+    "burst": true,
+    "startDate": "2026-06-04T04:30:00.000Z",
     "endDate": "2026-07-01T23:50:00.000Z",
     "breakpoints": [
       [
         "1",
         "-1 SP"
-      ],
-      [
-        "3",
-        "Increased Crit DMG Buff [ 100 &rarr; 150% ]"
-      ]
-    ],
-    "pullPriority": "r",
-    "pullReason": "To put it simply, if you have your Granhildr already built, she is important to get at least +3 for the maximum self-buff value for Boo Ghost Costume. Otherwise, you could compromise at +1, since, without strong Comeback Idol and Boo Ghost dupes, her damage will not be great.<br><br>Buff requirenment is very easy to obtain, so she will work as Beach Sylvia in that regard most of the time.",
-    "pros": [
-      "Self-buffer",
-      "Makes rotation a bit more clear",
-      "Cheap damage"
-    ],
-    "cons": [
-      "Useless without invested other Granhildr Costumes [ Comeback Idol + Boo Ghost ]",
-      "Not the best CDMG Buff value [ 200% only ]"
-    ],
-    "modes": {
-      "gr": "Good",
-      "fh": "Good",
-      "ln": "Bad",
-      "tos": "Bad",
-      "mw": "Mid",
-      "gc": "Niche",
-      "gen": "Bad"
-    }
-  },
-  "b-rank_idol_seir": {
-    "roles": [
-      "Support"
-    ],
-    "burst": false,
-    "startDate": "2026-07-02T04:30:00.000Z",
-    "endDate": "2026-07-08T23:59:59.000Z",
-    "breakpoints": [
-      [
-        "2",
-        "+1 SP additional gained per tanked hit"
-      ],
-      [
-        "3",
-        "-1 SP"
       ]
     ],
     "pullPriority": "sr",
-    "pullReason": "Idol Seir is a good SP battery, although it is used rarely nowadays. Nonetheless, whenever you have Seir in a team, you will almost always use the Idol costume to generate a lot of SP, which is becoming more valuable after the Burst-System introduction.",
+    "pullReason": "Darian is a great DPS... if she can hit enough tiles. She mostly suffers from the weak Skillpattern. Darian is a stable atm in Last Night and every FH / GR her Attack hits a lot of tiles otherwise she is outclassed by other water dpses.",
     "pros": [
-      "SP Battery",
-      "Rotational Seir Costume"
+      "High DMG on Main Target"
     ],
     "cons": [
-      "Pretty niche as of now"
-    ],
-    "modes": {
-      "gr": "Good",
-      "fh": "Good",
-      "ln": "Bad",
-      "tos": "Niche",
-      "mw": "Bad",
-      "gc": "Bad",
-      "gen": "Bad"
-    }
-  },
-  "naive_lady": {
-    "roles": [
-      "Self-Buffer",
-      "DPS"
-    ],
-    "burst": true,
-    "startDate": "2026-07-02T04:30:00.000Z",
-    "endDate": "2026-07-15T23:50:00.000Z",
-    "breakpoints": [
-      [
-        "1",
-        "-1 SP"
-      ],
-      [
-        "2",
-        "Augmentation Increase [ 4% &rarr; 6% ]"
-      ],
-      [
-        "4",
-        "Augmentation Increase [ 6% &rarr; 8% ]"
-      ]
-    ],
-    "pullPriority": "r",
-    "pullReason": "Her kit isn't bad, but her extremely low base stats suggest that she will not perform as good compared to the rest of other Fire DPSes. Overall, she looks like a niche investement requiring Burst 2 for a quicker scaling.",
-    "pros": [
-      "Big Self-Buff",
-      "Good 3x3 AoE"
-    ],
-    "cons": [
-      "Not ideal AoE coverage with rest costumes",
-      "Extremely low base ATK"
+      "Skip X-Pattern"
     ],
     "modes": {
       "gr": "Niche",
       "fh": "Niche",
-      "ln": "Niche",
-      "tos": "Niche",
-      "mw": "Niche",
+      "ln": "Meta",
+      "tos": "Mid",
+      "mw": "Bad",
       "gc": "Niche",
       "gen": "Niche"
     }
   },
-  "pool_party_gray": {
-    "roles": [
-      "Sub-DPS",
-      "Self-Buffer"
-    ],
-    "burst": false,
-    "startDate": "2026-07-09T00:00:00.000Z",
-    "endDate": "2026-07-15T23:50:00.000Z",
-    "breakpoints": [
-      [
-        "3",
-        "-1 SP"
-      ]
-    ],
-    "pullPriority": "r",
-    "pullReason": "He is definitely better after the Crit Rate Conversion, but he is still pretty much a niche self-buff costume with low damage output. In general, Gray himself is an end-game PVE DPS. Therefore, there is little reason to invest in him if you are a relatively new player.",
-    "pros": [
-      "Self-Buff Costume"
-    ],
-    "cons": [
-      "Gray being end-game DPS"
-    ],
-    "modes": {
-      "gr": "Niche",
-      "fh": "Niche",
-      "ln": "Bad",
-      "tos": "Niche",
-      "mw": "Bad",
-      "gc": "Bad",
-      "gen": "Bad"
-    }
-  },
-  "steel_engine": {
-    "roles": [
-      "Sub-DPS",
-      "Support"
-    ],
-    "burst": true,
-    "startDate": "2026-07-16T04:30:00.000Z",
-    "endDate": "2026-07-22T23:59:59.000Z",
-    "breakpoints": [
-      [
-        "3",
-        "-1 SP"
-      ]
-    ],
-    "pullPriority": "n",
-    "pullReason": "Rafina has some damage, and this costume is good rotational one, but Rafina is barely used, and even if she is, definitely not as Main DPS. Her cleanse is unique, but she does not need dupes for that to work.<br><br><i>Make sure to recruit her from <b>pub</b> for free 10 Draw Tickets.</i>",
-    "pros": [
-      "Unique cleanse"
-    ],
-    "cons": [
-      "Low usage rate",
-      "Sub-DPS instead of proper one"
-    ],
-    "modes": {
-      "gr": "Niche",
-      "fh": "Niche",
-      "ln": "Niche",
-      "tos": "Good",
-      "mw": "Niche",
-      "gc": "Niche",
-      "gen": "Good"
-    }
-  },
-  "laid-back_lifeguard": {
-    "roles": [
-      "Self-Buffer",
-      "Sub-DPS"
-    ],
-    "burst": false,
-    "startDate": "2026-07-02T04:30:00.000Z",
-    "endDate": "2026-07-29T23:50:00.000Z",
-    "breakpoints": [
-      [
-        "1",
-        "-1 SP"
-      ],
-      [
-        "3",
-        "ATK Buff Duration Increase [ 6 &rarr; 10 Turns ]"
-      ]
-    ],
-    "pullPriority": "sr",
-    "pullReason": "Despite not giving you much damage output, Laid-back Lifeguard Nebris is a good self-buff costume, filling in the rotation as well as providing a long ATK-Buff. If you use this costume properly.",
-    "pros": [
-      "Self-Buff Costume for one of the best Physical DPS"
-    ],
-    "cons": [
-      "Low DMG Output",
-      "Tricky ATK Buff activation"
-    ],
-    "modes": {
-      "gr": "Meta",
-      "fh": "Meta",
-      "ln": "Bad",
-      "tos": "Niche",
-      "mw": "Bad",
-      "gc": "Bad",
-      "gen": "Niche"
-    }
-  },
-  "tricky_lover": {
-    "roles": [
-      "DPS"
-    ],
-    "burst": true,
-    "startDate": "2026-07-16T04:30:00.000Z",
-    "endDate": "2026-07-29T23:50:00.000Z",
-    "breakpoints": [
-      [
-        "1",
-        "-1 SP"
-      ]
-    ],
-    "pullPriority": "r",
-    "pullReason": "This costume functions similarly to Maid Name R Liatris, but with an even stronger requirement to be used as the final costume in a rotation. Despite her strong damage numbers, the commonly used 9-turn rotation is inefficient for Dalvi, as it results in multiple missed Bleed stacks.",
-    "pros": [
-      "Strong Nuke"
-    ],
-    "cons": [
-      "Long Cooldown",
-      "Messed Dalvi Rotation that does not allow for a full potential"
-    ],
-    "modes": {
-      "gr": "Niche",
-      "fh": "Good",
-      "ln": "Bad",
-      "tos": "Niche",
-      "mw": "Bad",
-      "gc": "Bad",
-      "gen": "Niche"
-    }
-  },
-  "anonymous_sage": {
-    "roles": [
-      "DPS"
-    ],
-    "burst": false,
-    "startDate": "2026-07-23T00:00:00.000Z",
-    "endDate": "2026-07-29T23:50:00.000Z",
-    "breakpoints": [
-      [
-        "2",
-        "Conditional Damage Increase [ 450% &rarr; 600% ]"
-      ],
-      [
-        "4",
-        "Conditional Damage Increase [ 650% &rarr; 800% ]"
-      ]
-    ],
-    "pullPriority": "n",
-    "pullReason": "Poor boy Nartas is left out of the competition of being a meaningful DPS, considering his bad AoE and mediocre damage, as well has no self-buffs.",
-    "pros": [],
-    "cons": [
-      "Bad AoE",
-      "No Self-Buff Costumes",
-      "Bad + Conditional Damage"
-    ],
-    "modes": {
-      "gr": "Bad",
-      "fh": "Niche",
-      "ln": "Bad",
-      "tos": "Niche",
-      "mw": "Bad",
-      "gc": "Bad",
-      "gen": "Bad"
-    }
-  },
-  "angel_of_destruction": {
-    "roles": [
-      "Support"
-    ],
-    "burst": false,
-    "startDate": "2026-07-30T04:30:00.000Z",
-    "endDate": "2026-08-05T23:59:59.000Z",
-    "breakpoints": [
-      [
-        "3",
-        "-1 SP"
-      ]
-    ],
-    "pullPriority": "n",
-    "pullReason": "Angel of Destruction is a rotational Costume for Teresse, offering small SP restoration and some Bleed. Knockback is niche since it does not work on bosses.<br><br><i>Make sure to recruit her from <b>pub (Story Pack 7)</b> for free 10 Draw Tickets.</i>",
-    "pros": [
-      "Rotational Costume"
-    ],
-    "cons": [
-      "Not much of a value",
-      "Mid AoE"
-    ],
-    "modes": {
-      "gr": "Niche",
-      "fh": "Good",
-      "ln": "Bad",
-      "tos": "Niche",
-      "mw": "Niche",
-      "gc": "Niche",
-      "gen": "Niche"
-    }
-  },
-  "heavenly_guardian_successor": {
-    "roles": [
-      "Support"
-    ],
-    "burst": true,
-    "startDate": "2026-07-30T04:30:00.000Z",
-    "endDate": "2026-08-12T23:50:00.000Z",
-    "breakpoints": [
-      [
-        "1",
-        "-1 SP"
-      ],
-      [
-        "2",
-        "+3 Chain Retention [ 6 &rarr; 9 ]"
-      ],
-      [
-        "4",
-        "+3 Chain Retention [ 9 &rarr; 12 ]"
-      ]
-    ],
-    "pullPriority": "r",
-    "pullReason": "Her debuff is unique, sure, but first, it increases your damage output roughly by 75% at max. Additionally, her other costumes are not suited for PvE at all, which makes her PvE usage really questionable. The most you could expect, as of now, is going into the cheerleading team in Fiend Hunter.",
-    "pros": [
-      "Support Costume",
-      "Good AoE",
-      "Good Fixed Damage [for PvP]"
-    ],
-    "cons": [
-      "No synergy with rest pf her Costumes",
-      "Low debuff duration"
-    ],
-    "modes": {
-      "gr": "Niche",
-      "fh": "Niche",
-      "ln": "Bad",
-      "tos": "Niche",
-      "mw": "Good",
-      "gc": "Good",
-      "gen": "Bad"
-    }
-  },
-  "lonely_survivor": {
-    "roles": [
-      "Sub-DPS",
-      "Self-Buffer"
-    ],
-    "burst": false,
-    "startDate": "2026-08-06T00:00:00.000Z",
-    "endDate": "2026-08-12T23:50:00.000Z",
-    "breakpoints": [
-      [
-        "3",
-        "-1 SP"
-      ]
-    ],
-    "pullPriority": "n",
-    "pullReason": "It is rotational costume of Lathel, which does not deal a lot of damage. Nice to have, but not mandatory unless high-end rotations.",
-    "pros": [
-      "Rotational Lathel Costume",
-      "Self-Buffer"
-    ],
-    "cons": [
-      "Low Damage",
-      "Mid AoE"
-    ],
-    "modes": {
-      "gr": "Niche",
-      "fh": "Niche",
-      "ln": "Bad",
-      "tos": "Niche",
-      "mw": "Bad",
-      "gc": "Bad",
-      "gen": "Bad"
-    }
-  },
-  "killer_doll": {
-    "roles": [
-      "Self-Buffer"
-    ],
-    "burst": false,
-    "startDate": "2026-08-13T04:30:00.000Z",
-    "endDate": "2026-08-19T23:59:59.000Z",
-    "breakpoints": [
-      [
-        "3",
-        "-1 SP"
-      ],
-      [
-        "5",
-        "Buff Duration Increase [ 2 &rarr; 4 Turns ]"
-      ]
-    ],
-    "pullPriority": "n",
-    "pullReason": "This costume is purely for PvP. She needs high dupes to be effective in Mirror Wars, low dupes for Golden Colosseum. Considering the current and upcoming banners. She isn't really a prio.",
-    "pros": [
-      "Sustain & Taunt Self-Buffer"
-    ],
-    "cons": [
-      "PvP Costume"
-    ],
-    "modes": {
-      "gr": "Bad",
-      "fh": "Bad",
-      "ln": "Bad",
-      "tos": "Bad",
-      "mw": "Meta",
-      "gc": "Meta",
-      "gen": "Bad"
-    }
-  },
-  "comeback_idol_yuri": {
-    "roles": [
-      "DPS",
-      "Self-Buffer"
-    ],
-    "burst": true,
-    "startDate": "2026-07-30T04:30:00.000Z",
-    "endDate": "2026-08-26T23:50:00.000Z",
-    "breakpoints": [
-      [
-        "1",
-        "-1 SP"
-      ]
-    ],
-    "pullPriority": "r",
-    "pullReason": "Yuri is good DPS that often fights with other Light DPS for a spot in team lineups. This costume has higher damage than Whitebolt, although, both are necessary for self-buffs and her rotation. I would consider her only if you lack Light DPS and have Whitebold at at least +1.",
-    "pros": [
-      "Decent Light DPS"
-    ],
-    "cons": [
-      "Mid AoE"
-    ],
-    "modes": {
-      "gr": "Good",
-      "fh": "Good",
-      "ln": "Niche",
-      "tos": "Niche",
-      "mw": "Niche",
-      "gc": "Niche",
-      "gen": "Niche"
-    }
-  },
-  "the_sword_queen": {
-    "roles": [
-      "Self-Buffer"
-    ],
-    "burst": false,
-    "startDate": "2026-07-30T04:30:00.000Z",
-    "endDate": "2026-08-26T23:50:00.000Z",
-    "breakpoints": [
-      [
-        "2",
-        "ATK Buff & Duration increase [ 100% &rarr; 150%, 2 Turns &rarr; 4 Turns ]"
-      ],
-      [
-        "5",
-        "ATK Buff & Duration increase [ 150% &rarr; 200%, 4 Turns &rarr; 6 Turns ]"
-      ]
-    ],
-    "pullPriority": "sr",
-    "pullReason": "If you ever plan to build a Sylvia, this is costume that you must have. This Costume offers a big ATK buff to herself which is furthermore exploited by Bikini Agent Sylvia.",
-    "pros": [
-      "The mandatory Costume for Sylvia"
-    ],
-    "cons": [
-      "Expensive Character to build overall",
-      "Bad AoE"
-    ],
-    "modes": {
-      "gr": "Good",
-      "fh": "Good",
-      "ln": "Bad",
-      "tos": "Niche",
-      "mw": "Bad",
-      "gc": "Niche",
-      "gen": "Bad"
-    }
-  },
-  "sunny_inn_hand": {
+  "queen_of_gluttis": {
     "roles": [
       "Buffer"
     ],
-    "burst": true,
-    "startDate": "2026-08-13T04:30:00.000Z",
-    "endDate": "2026-08-26T23:50:00.000Z",
+    "burst": false,
+    "startDate": "2026-01-15T00:00:00.000Z",
+    "endDate": "2026-02-11T23:59:59.000Z",
     "breakpoints": [
       [
         "1",
         "-1 SP"
-      ],
-      [
-        "3",
-        "Augmentation Duration Increase [ 6 &rarr; 8 Turns ]"
       ]
     ],
     "pullPriority": "ur",
-    "pullReason": "This costume provides a big amount of Augmentation to one ally, as well as a small CD reduction. Considering Helena is already a core magic buffer, her value increases even more. Additionally, this costume fulfils her rotation, making it complete.",
+    "pullReason": "She is an important Magic type buffer which is similar to Homunculus Lathel. She is new addition to general magic teams and thus should be pulled as much as possible.",
     "pros": [
-      "Buffer Costume",
-      "Filling Helena rotation",
-      "Good buff value"
+      "Buffer / Support",
+      "SP Battery",
+      "Suitable for General content [ newbie-friendly ]"
     ],
     "cons": [],
     "modes": {
       "gr": "Meta",
       "fh": "Meta",
-      "ln": "",
-      "tos": "Niche",
-      "mw": "",
-      "gc": "Niche",
-      "gen": "Niche"
+      "ln": "Good",
+      "tos": "Meta",
+      "mw": "-",
+      "gc": "-",
+      "gen": "Meta"
     }
   },
-  "the_destruction": {
+  "reclaimed_destiny_sacred_justia": {
     "roles": [
       "DPS"
     ],
-    "burst": false,
-    "startDate": "2026-08-20T00:00:00.000Z",
-    "endDate": "2026-08-26T23:50:00.000Z",
-    "breakpoints": [
-      [
-        "3",
-        "-1 SP"
-      ]
-    ],
-    "pullPriority": "n",
-    "pullReason": "Even despite being a PvP costume, his usage is incredibly low even there.",
-    "pros": [],
-    "cons": [
-      "Barely usable",
-      "PvP Costume",
-      "Bad AoE"
-    ],
-    "modes": {
-      "gr": "Bad",
-      "fh": "Bad",
-      "ln": "Bad",
-      "tos": "Bad",
-      "mw": "Niche",
-      "gc": "Niche",
-      "gen": "Bad"
-    }
-  },
-  "bright_moon": {
-    "roles": [
-      "DPS"
-    ],
-    "burst": false,
-    "startDate": "2026-08-13T04:30:00.000Z",
-    "endDate": "2026-09-09T23:50:00.000Z",
+    "burst": true,
+    "startDate": "2026-03-19T00:00:00.000Z",
+    "endDate": "2026-04-01T23:59:59.000Z",
     "breakpoints": [
       [
         "1",
         "-1 SP"
+      ],
+      [
+        "4",
+        "-2 CD"
       ]
     ],
     "pullPriority": "r",
-    "pullReason": "It is a rotational costume for Dalvi, which is needed for her full rotation. Otherwise the impact of this costume is not that big. If you have Tricky Lover Dalvi consider getting this costume to +1.",
+    "pullReason": "She is great DPS with damage scaling based on enemy count, meaning she's good for almost any AoE fight. Her +4 is important breakpoint to be able to use skill each turn.",
     "pros": [
-      "Rotational Costume for Dalvi"
+      "Great AoE DPS"
     ],
     "cons": [
-      "Mediocre Aoe"
+      "Requires high investment for constant damage",
+      "Bad for single target fights",
+      "Slightly loses priority to other banners"
     ],
     "modes": {
       "gr": "Good",
       "fh": "Good",
       "ln": "Bad",
       "tos": "Niche",
+      "mw": "Bad",
+      "gc": "Niche",
+      "gen": "Good"
+    }
+  },
+  "retired_legend": {
+    "roles": [
+      "DPS",
+      "Support"
+    ],
+    "burst": false,
+    "startDate": "2026-02-25T04:30:00.000Z",
+    "endDate": "2026-03-18T23:59:59.000Z",
+    "breakpoints": [
+      [
+        "1",
+        "-1 SP"
+      ],
+      [
+        "2",
+        "Domain MATK Buff Increase [ 60% &rarr; 80% ]"
+      ],
+      [
+        "4",
+        "Domain MATK Buff Increase [ 80% &rarr; 100% ]"
+      ]
+    ],
+    "pullPriority": "sr",
+    "pullReason": "Despite being fourth Olivier costume, this one is making her more well-rounded, allowing her to take support role even further. Domain is a great thing for self-buff or second team buff, although it would compete with usage of Eleaneer since two Domains cannot be deployed at the same time.",
+    "pros": [
+      "At very least, great self-buff costume",
+      "Decent Chain count",
+      "Allows Olivier to be a decent support [ assuming having Faithful Wings costume ]"
+    ],
+    "cons": [
+      "High SP to use in general contest as support",
+      "Conficting Domains mean competing in usage with Eleanner off-element",
+      "Somewhat weak AoE",
+      "No full up-time [ for GR, for example ]"
+    ],
+    "modes": {
+      "gr": "Good",
+      "fh": "Good",
+      "ln": "Niche",
+      "tos": "Niche",
       "mw": "Niche",
-      "gc": "Bad",
+      "gc": "Good",
+      "gen": "Mid"
+    }
+  },
+  "robin_hood": {
+    "roles": [
+      "Chainer",
+      "Support"
+    ],
+    "burst": true,
+    "startDate": "2026-03-12T04:30:00.000Z",
+    "endDate": "2026-04-08T23:50:00.000Z",
+    "breakpoints": [
+      [
+        "3",
+        "-1 SP"
+      ]
+    ],
+    "pullPriority": "ur",
+    "pullReason": "She is an important support for Fiend Hunter / Guild Raid. Her +3 dupe gives ability to use the costume for free [ assuming Potential Liberation done ], which is important in a lot of cases.",
+    "pros": [
+      "Single Target Chainer",
+      "Good Amplifier [ Universal Vulnerability ]",
+      "Imporant for a lot of modes"
+    ],
+    "cons": [],
+    "modes": {
+      "gr": "Meta",
+      "fh": "Meta",
+      "ln": "Good",
+      "tos": "Niche",
+      "mw": "Decent",
+      "gc": "Mid",
       "gen": "Niche"
     }
   },
@@ -2095,80 +1979,14 @@
       "gen": "Niche"
     }
   },
-  "young_lady": {
+  "sealed_desires": {
     "roles": [
-      "Support",
-      "Sub-DPS"
+      "DPS",
+      "Self-Buffer"
     ],
     "burst": true,
-    "startDate": "2026-08-27T04:30:00.000Z",
-    "endDate": "2026-09-22T23:50:00.000Z",
-    "breakpoints": [
-      [
-        "1",
-        "-1 SP"
-      ]
-    ],
-    "pullPriority": "sr",
-    "pullReason": "Great costume for general content, thanks to the 3x3 skill range and good skill damage. Otherwise, this is mostly used as rotational costume, and in extremely rare occasions as amplifier / low-chainer for 1 tile.",
-    "pros": [
-      "Very good AoE",
-      "Decent Damage",
-      "Amplifier"
-    ],
-    "cons": [
-      "Not the main source for her damage"
-    ],
-    "modes": {
-      "gr": "Niche",
-      "fh": "Good",
-      "ln": "Niche",
-      "tos": "Meta",
-      "mw": "Niche",
-      "gc": "Good",
-      "gen": "Meta"
-    }
-  },
-  "piercing_magic_bow": {
-    "roles": [
-      "Sub-DPS",
-      "Support"
-    ],
-    "burst": true,
-    "startDate": "2026-09-10T04:30:00.000Z",
-    "endDate": "2026-09-22T23:50:00.000Z",
-    "breakpoints": [
-      [
-        "3",
-        "-1 SP"
-      ]
-    ],
-    "pullPriority": "n",
-    "pullReason": "Eleaneer is mostly a PvP unit and one of the main counter of Grandhildr. This costume is mostly used for buff removal of enemies. Additionally, it doesnt deal great damage for current PvE standards, which makes it at best a rotation filler with a hint of sub-dps / chainer because of the new burst. If you care about PvP get her to +5 otherwise +3 to follow FH / GR guides without sp issues. <br><br><i>Make sure to recruit her from <b>pub</b> (Random) for free 10 Draw Tickets.</i>",
-    "pros": [
-      "Buff-Removal"
-    ],
-    "cons": [
-      "needs +3 for SP reduction",
-      "Used primarily in PvP"
-    ],
-    "modes": {
-      "gr": "Bad",
-      "fh": "Bad",
-      "ln": "Bad",
-      "tos": "Niche",
-      "mw": "Meta",
-      "gc": "Good",
-      "gen": "Niche"
-    }
-  },
-  "ame-no-mitori": {
-    "roles": [
-      "DPS"
-    ],
-    "burst": true,
-    "startDate": "2026-09-10T04:30:00.000Z",
-    "endDate": "2026-10-07T23:50:00.000Z",
+    "startDate": "2026-10-22T04:30:00.000Z",
+    "endDate": "2026-11-04T23:50:00.000Z",
     "breakpoints": [
       [
         "1",
@@ -2176,99 +1994,105 @@
       ]
     ],
     "pullPriority": "r",
-    "pullReason": "Tenka will have big problems in PvE because she will probably never get a second costume. 3CD on a single costume character always raises red flags. But there are some use cases where she can still work. 1050% Skill Damage at +5 with a 3x3 range is more than enough to clear story content with her. FH / GR with low chain requirements could use her, especially with the bigger range of the burst. But those are rare situations. For PvP only GC would be important for her, but she gets a free bigger damager area. In the end, she will most likely be just a pretty collector's piece.",
+    "pullReason": "It is a rotational Costume for Aquila. She has low value if it is the only costume, and skill drawback is quite scary without high investments into supports and Bursts. Additionally, without her own Burst, her utility is way less significant, but the Burst decreases survivability even more. The concept of living on Energy Guard sounds cool, but is a bit unpredictable.",
     "pros": [
-      "Limited Collab Character",
-      "3x3 Skill Pattern"
+      "Big AoE",
+      "Self-Buff"
     ],
     "cons": [
-      "One Costume for a character",
-      "Lack of full rotation"
+      "Health Reduction drawback"
     ],
     "modes": {
-      "gr": "Niche",
-      "fh": "Niche",
+      "gr": "Good",
+      "fh": "Good",
       "ln": "Niche",
       "tos": "Niche",
       "mw": "Bad",
-      "gc": "Good",
-      "gen": "Good"
-    }
-  },
-  "lord_of_the_cosmos": {
-    "roles": [
-      "DPS"
-    ],
-    "burst": true,
-    "startDate": "2026-09-23T04:30:00.000Z",
-    "endDate": "2026-10-07T23:50:00.000Z",
-    "breakpoints": [
-      [
-        "1",
-        "-1 SP"
-      ]
-    ],
-    "pullPriority": "r",
-    "pullReason": "Ren offers fair kit that allows her usage in both PvE and PvP. However, due to lack of multiple costumes and due to specifics of Ren's kit, there is a good chance that she will not be capable to compete with other DPS for a permanent spot in the meta.",
-    "pros": [
-      "Decent Damage",
-      "Full uptime"
-    ],
-    "cons": [
-      "Mid AoE",
-      "Limited to one Costume"
-    ],
-    "modes": {
-      "gr": "Good",
-      "fh": "Good",
-      "ln": "Good",
-      "tos": "Good",
-      "mw": "Good",
-      "gc": "Good",
-      "gen": "Niche"
-    }
-  },
-  "faithful_wings": {
-    "roles": [
-      "Support",
-      "Sub-DPS"
-    ],
-    "burst": true,
-    "startDate": "2026-09-23T04:30:00.000Z",
-    "endDate": "2026-10-07T23:50:00.000Z",
-    "breakpoints": [
-      [
-        "1",
-        "-1 SP"
-      ]
-    ],
-    "pullPriority": "sr",
-    "pullReason": "She is a Support costume for different Costume of Olivier, Fallen Wings. Additionally, her SP regeneration on pair with Retired Legend Costume allows her to be used as for Support regardless of the season as well.<br><br><i>Make sure to recruit her from <b>pub (Story Pack 18)</b> for free 10 Draw Tickets.</i>",
-    "pros": [
-      "Support Costume",
-      "SP Battery"
-    ],
-    "cons": [
-      "Needs other Costumes",
-      "Weak DPS Costume"
-    ],
-    "modes": {
-      "gr": "Good",
-      "fh": "Good",
-      "ln": "Bad",
-      "tos": "Niche",
-      "mw": "Niche",
       "gc": "Niche",
       "gen": "Niche"
     }
   },
-  "medical_club": {
+  "shadowed_dream": {
     "roles": [
+      "Sub-DPS",
       "Support"
     ],
-    "burst": true,
-    "startDate": "2026-09-23T04:30:00.000Z",
-    "endDate": "2026-10-07T23:50:00.000Z",
+    "burst": false,
+    "startDate": "2026-04-16T00:00:00.000Z",
+    "endDate": "2026-04-29T23:59:59.000Z",
+    "breakpoints": [
+      [
+        "1",
+        "-1 SP"
+      ],
+      [
+        "2",
+        "Vulnerability increase"
+      ],
+      [
+        "4",
+        "Vulnerability increase"
+      ]
+    ],
+    "pullPriority": "sr",
+    "pullReason": "She's great amplifier, being versatile with all elements, and even better for Darkness property. Her AoE is not the greatest, but her tiles align with her second costume, Little Pumpkin Girl, so it's not as terrible.",
+    "pros": [
+      "2 types of vulnerability",
+      "Decent damage as for non-main DPS costume",
+      "Decent-ish AOE"
+    ],
+    "cons": [],
+    "modes": {
+      "gr": "Meta",
+      "fh": "Meta",
+      "ln": "Bad",
+      "tos": "Niche",
+      "mw": "—",
+      "gc": "—",
+      "gen": "Niche"
+    }
+  },
+  "shattered_dream": {
+    "roles": [
+      "Sub-DPS",
+      "Support"
+    ],
+    "burst": false,
+    "startDate": "2026-03-12T04:30:00.000Z",
+    "endDate": "2026-03-25T23:50:00.000Z",
+    "breakpoints": [
+      [
+        "1",
+        "-1 SP"
+      ]
+    ],
+    "pullPriority": "sr",
+    "pullReason": "She has decent damage even at low dupes, and debuff extension is unique skill you do not want to miss.<br>She's also expected to have another costume soon, meaning missing current will be terrible for her rotation.<br><br><u>She will be in <b>Story Pack 20 Pub</b>, so you can get 1 copy from there.</u>",
+    "pros": [
+      "Good AoE Coverage",
+      "Decent Damage at low dupes for the cost",
+      "Unique Debuff extension mechanic",
+      "Good synergies with some characters"
+    ],
+    "cons": [],
+    "modes": {
+      "gr": "Good",
+      "fh": "Good",
+      "ln": "Niche",
+      "tos": "Niche",
+      "mw": "Niche",
+      "gc": "Niche",
+      "gen": "Good"
+    }
+  },
+  "shrine_maiden_of_purification": {
+    "roles": [
+      "Buffer",
+      "Support"
+    ],
+    "burst": false,
+    "startDate": "2026-01-15T04:30:00.000Z",
+    "endDate": "2026-02-11T23:59:59.000Z",
     "breakpoints": [
       [
         "1",
@@ -2276,21 +2100,287 @@
       ]
     ],
     "pullPriority": "ur",
-    "pullReason": "Teresse is still very strong Support, and Medical Club Costume is a part of the reason why. You would like to get her, especially if you already have Beachside Angel Costume.",
+    "pullReason": "This costume is quite hard to utilize at its maximum, but sheer damage boost even without conditional increase worth a lot to not skip her. She offers same value of buff as Onsen Manager Liberta, without chain requirenment, making her very powerful magic buffer in almost every mode.",
+    "pros": [
+      "Buffer / Support",
+      "Unique support mechanics",
+      "First full debuff cleanse costume"
+    ],
+    "cons": [
+      "Hard to fully utilize"
+    ],
+    "modes": {
+      "gr": "Good",
+      "fh": "Good",
+      "ln": "Meta",
+      "tos": "Mid",
+      "mw": "Mid",
+      "gc": "Good",
+      "gen": "Good"
+    }
+  },
+  "snow_white": {
+    "roles": [
+      "DPS"
+    ],
+    "burst": true,
+    "startDate": "2026-01-08T00:00:00.000Z",
+    "endDate": "2026-01-21T23:59:59.000Z",
+    "breakpoints": [
+      [
+        "3",
+        "-1 SP"
+      ]
+    ],
+    "pullPriority": "r",
+    "pullReason": "Unless you have a lot of spare pulls. This costume has great damage capabilities for a nuker like Ventana, but high breakpoint [ +3 ] and other banners priorities shift focus from this one.",
+    "pros": [
+      "Good Physical Nuker",
+      "Highest multiplier amongst Ventana's costumes",
+      "Wider AOE compared to rest of Ventana's costumes"
+    ],
+    "cons": [
+      "Hardly suitable for general content",
+      "Less important in comparison to rest banners"
+    ],
+    "modes": {
+      "gr": "Good",
+      "fh": "Good",
+      "ln": "Mid",
+      "tos": "Niche",
+      "mw": "Bad",
+      "gc": "Mid",
+      "gen": "Niche"
+    }
+  },
+  "steel_engine": {
+    "roles": [
+      "Sub-DPS",
+      "Support"
+    ],
+    "burst": true,
+    "startDate": "2026-07-16T04:30:00.000Z",
+    "endDate": "2026-07-22T23:59:59.000Z",
+    "breakpoints": [
+      [
+        "3",
+        "-1 SP"
+      ]
+    ],
+    "pullPriority": "n",
+    "pullReason": "Rafina has some damage, and this costume is good rotational one, but Rafina is barely used, and even if she is, definitely not as Main DPS. Her cleanse is unique, but she does not need dupes for that to work.<br><br><i>Make sure to recruit her from <b>pub</b> for free 10 Draw Tickets.</i>",
+    "pros": [
+      "Unique cleanse"
+    ],
+    "cons": [
+      "Low usage rate",
+      "Sub-DPS instead of proper one"
+    ],
+    "modes": {
+      "gr": "Niche",
+      "fh": "Niche",
+      "ln": "Niche",
+      "tos": "Good",
+      "mw": "Niche",
+      "gc": "Niche",
+      "gen": "Good"
+    }
+  },
+  "sunny_inn_hand": {
+    "roles": [
+      "Buffer"
+    ],
+    "burst": true,
+    "startDate": "2026-08-13T04:30:00.000Z",
+    "endDate": "2026-08-26T23:50:00.000Z",
+    "breakpoints": [
+      [
+        "1",
+        "-1 SP"
+      ],
+      [
+        "3",
+        "Augmentation Duration Increase [ 6 &rarr; 8 Turns ]"
+      ]
+    ],
+    "pullPriority": "ur",
+    "pullReason": "This costume provides a big amount of Augmentation to one ally, as well as a small CD reduction. Considering Helena is already a core magic buffer, her value increases even more. Additionally, this costume fulfils her rotation, making it complete.",
+    "pros": [
+      "Buffer Costume",
+      "Filling Helena rotation",
+      "Good buff value"
+    ],
+    "cons": [],
+    "modes": {
+      "gr": "Meta",
+      "fh": "Meta",
+      "ln": "",
+      "tos": "Niche",
+      "mw": "",
+      "gc": "Niche",
+      "gen": "Niche"
+    }
+  },
+  "sword_breaker": {
+    "roles": [
+      "DPS"
+    ],
+    "burst": true,
+    "startDate": "2026-01-29T03:30:00.000Z",
+    "endDate": "2026-02-04T23:59:59.000Z",
+    "breakpoints": [
+      [
+        "3",
+        "-1 SP"
+      ]
+    ],
+    "pullPriority": "n",
+    "pullReason": "This costume, and Alec overall, is niche PvP unit, meaning you should not go for him at all.",
+    "pros": [
+      "Decent high Fixed Damage"
+    ],
+    "cons": [
+      "Fixed Damage is very hard to utilize in PvE",
+      "Outclassed in most PvP comps",
+      "Bad AoE"
+    ],
+    "modes": {
+      "gr": "Bad",
+      "fh": "Bad",
+      "ln": "Bad",
+      "tos": "Bad",
+      "mw": "Niche",
+      "gc": "Bad",
+      "gen": "Bad"
+    }
+  },
+  "the_destruction": {
+    "roles": [
+      "DPS"
+    ],
+    "burst": false,
+    "startDate": "2026-08-20T00:00:00.000Z",
+    "endDate": "2026-08-26T23:50:00.000Z",
+    "breakpoints": [
+      [
+        "3",
+        "-1 SP"
+      ]
+    ],
+    "pullPriority": "n",
+    "pullReason": "Even despite being a PvP costume, his usage is incredibly low even there.",
+    "pros": [],
+    "cons": [
+      "Barely usable",
+      "PvP Costume",
+      "Bad AoE"
+    ],
+    "modes": {
+      "gr": "Bad",
+      "fh": "Bad",
+      "ln": "Bad",
+      "tos": "Bad",
+      "mw": "Niche",
+      "gc": "Niche",
+      "gen": "Bad"
+    }
+  },
+  "the_fiend_scholar": {
+    "roles": [
+      "Support"
+    ],
+    "burst": false,
+    "startDate": "2026-01-15T04:30:00.000Z",
+    "endDate": "2026-01-21T23:59:59.000Z",
+    "breakpoints": [
+      [
+        "3",
+        "-1 SP"
+      ]
+    ],
+    "pullPriority": "n",
+    "pullReason": "He is somewhat niche support, providing SP regen and silencing enemies. Unfortunately for him, Silence works on limited pool of enemies, and his SP battery has somewhat long cooldown.<br><br><i>Make sure to recruit him from <b>pub</b> for free 10 Draw Tickets.</i>",
     "pros": [
       "Support"
     ],
     "cons": [
-      "Needs other Costumes"
+      "Niche",
+      "Less important in comparison to rest banners"
+    ],
+    "modes": {
+      "gr": "Bad",
+      "fh": "Bad",
+      "ln": "Bad",
+      "tos": "Mid",
+      "gen": "Niche"
+    }
+  },
+  "the_sword_queen": {
+    "roles": [
+      "Self-Buffer"
+    ],
+    "burst": false,
+    "startDate": "2026-07-30T04:30:00.000Z",
+    "endDate": "2026-08-26T23:50:00.000Z",
+    "breakpoints": [
+      [
+        "2",
+        "ATK Buff & Duration increase [ 100% &rarr; 150%, 2 Turns &rarr; 4 Turns ]"
+      ],
+      [
+        "5",
+        "ATK Buff & Duration increase [ 150% &rarr; 200%, 4 Turns &rarr; 6 Turns ]"
+      ]
+    ],
+    "pullPriority": "sr",
+    "pullReason": "If you ever plan to build a Sylvia, this is costume that you must have. This Costume offers a big ATK buff to herself which is furthermore exploited by Bikini Agent Sylvia.",
+    "pros": [
+      "The mandatory Costume for Sylvia"
+    ],
+    "cons": [
+      "Expensive Character to build overall",
+      "Bad AoE"
+    ],
+    "modes": {
+      "gr": "Good",
+      "fh": "Good",
+      "ln": "Bad",
+      "tos": "Niche",
+      "mw": "Bad",
+      "gc": "Niche",
+      "gen": "Bad"
+    }
+  },
+  "tricky_lover": {
+    "roles": [
+      "DPS"
+    ],
+    "burst": true,
+    "startDate": "2026-07-16T04:30:00.000Z",
+    "endDate": "2026-07-29T23:50:00.000Z",
+    "breakpoints": [
+      [
+        "1",
+        "-1 SP"
+      ]
+    ],
+    "pullPriority": "r",
+    "pullReason": "This costume functions similarly to Maid Name R Liatris, but with an even stronger requirement to be used as the final costume in a rotation. Despite her strong damage numbers, the commonly used 9-turn rotation is inefficient for Dalvi, as it results in multiple missed Bleed stacks.",
+    "pros": [
+      "Strong Nuke"
+    ],
+    "cons": [
+      "Long Cooldown",
+      "Messed Dalvi Rotation that does not allow for a full potential"
     ],
     "modes": {
       "gr": "Niche",
-      "fh": "Meta",
-      "ln": "Meta",
-      "tos": "Meta",
-      "mw": "Niche",
-      "gc": "Niche",
-      "gen": "Good"
+      "fh": "Good",
+      "ln": "Bad",
+      "tos": "Niche",
+      "mw": "Bad",
+      "gc": "Bad",
+      "gen": "Niche"
     }
   },
   "unraveling_mummy": {
@@ -2328,82 +2418,30 @@
       "gen": "Good"
     }
   },
-  "descendant_of_the_great_witch": {
+  "vanguard": {
     "roles": [
-      "Chainer",
-      "Support"
+      "DPS"
     ],
-    "burst": true,
-    "startDate": "2026-10-08T04:30:00.000Z",
-    "endDate": "2026-10-21T23:50:00.000Z",
+    "burst": false,
+    "startDate": "2025-12-31",
+    "endDate": "2026-01-14T23:50:00",
     "breakpoints": [
       [
         "3",
         "-1 SP"
-      ],
-      [
-        "4",
-        "Max Enemy MATK Reduction [ 65% ]"
       ]
     ],
-    "pullPriority": "sr",
-    "pullReason": "Celia is an established chainer, that, unfortunately, needs all Costumes, particularly Masquerade Bunny Costume. Nonetheless, it is important to prepare investments to be able to use her.",
-    "pros": [
-      "Big AoE"
-    ],
-    "cons": [
-      "Dependancy on other Costumes"
-    ],
-    "modes": {
-      "gr": "Good",
-      "fh": "Good",
-      "ln": "Niche",
-      "tos": "Niche",
-      "mw": "Niche",
-      "gc": "Niche",
-      "gen": "Niche"
-    }
+    "pullPriority": "n",
+    "pullReason": "Unless you are at the end game. He is niche DoT DPS who scales based on enemy Magic ATK, making him very niche."
   },
-  "sealed_desires": {
+  "young_lady": {
     "roles": [
-      "DPS",
-      "Self-Buffer"
+      "Support",
+      "Sub-DPS"
     ],
     "burst": true,
-    "startDate": "2026-10-22T04:30:00.000Z",
-    "endDate": "2026-11-04T23:50:00.000Z",
-    "breakpoints": [
-      [
-        "1",
-        "-1 SP"
-      ]
-    ],
-    "pullPriority": "r",
-    "pullReason": "It is a rotational Costume for Aquila. She has low value if it is the only costume, and skill drawback is quite scary without high investments into supports and Bursts. Additionally, without her own Burst, her utility is way less significant, but the Burst decreases survivability even more. The concept of living on Energy Guard sounds cool, but is a bit unpredictable.",
-    "pros": [
-      "Big AoE",
-      "Self-Buff"
-    ],
-    "cons": [
-      "Health Reduction drawback"
-    ],
-    "modes": {
-      "gr": "Good",
-      "fh": "Good",
-      "ln": "Niche",
-      "tos": "Niche",
-      "mw": "Bad",
-      "gc": "Niche",
-      "gen": "Niche"
-    }
-  },
-  "apostle_morpeah": {
-    "roles": [
-      "Support"
-    ],
-    "burst": true,
-    "startDate": "2026-10-22T04:30:00.000Z",
-    "endDate": "2026-11-04T23:50:00.000Z",
+    "startDate": "2026-08-27T04:30:00.000Z",
+    "endDate": "2026-09-22T23:50:00.000Z",
     "breakpoints": [
       [
         "1",
@@ -2411,61 +2449,23 @@
       ]
     ],
     "pullPriority": "sr",
-    "pullReason": "This Costume is very important for Morpeah to function, however, <b>you need other Costumes, most notably Summer Vacation, to make the most of the Costume</b>. Otherwise, her value is incredibly low but still present thanks to Concentrated Fire.<br><br><i>Make sure to recruit her from <b>pub</b> (Story Pack 17) for free 10 Draw Tickets.</i>",
+    "pullReason": "Great costume for general content, thanks to the 3x3 skill range and good skill damage. Otherwise, this is mostly used as rotational costume, and in extremely rare occasions as amplifier / low-chainer for 1 tile.",
     "pros": [
-      "Self-Support",
-      "Big AoE"
+      "Very good AoE",
+      "Decent Damage",
+      "Amplifier"
     ],
     "cons": [
-      "Low DMG"
+      "Not the main source for her damage"
     ],
     "modes": {
-      "gr": "Meta",
-      "fh": "Meta",
-      "ln": "Niche",
-      "tos": "Niche",
-      "mw": "Niche",
-      "gc": "Niche",
-      "gen": "Niche"
-    }
-  },
-  "night_of_betrayal": {
-    "roles": [
-      "DPS",
-      "Self-Buffer"
-    ],
-    "burst": true,
-    "startDate": "2026-11-05T04:30:00.000Z",
-    "endDate": "2026-11-18T23:50:00.000Z",
-    "breakpoints": [
-      [
-        "2",
-        "Higher Damage [ 15% &rarr; 20% per Bloodfever stack ]"
-      ],
-      [
-        "4",
-        "Higher Damage [ 20% &rarr; 25% per Bloodfever stack ]"
-      ]
-    ],
-    "pullPriority": "r",
-    "pullReason": "Her kit isn't bad for a new Character. She offers buff stacks and seemingly decent damage. However, there are few things that can, potentially, make her not so good in the future. Additionally, Aniversary is slowly creeping up which would suggest shifting priorities for those units.<br><br><i>Make sure to recruit her from <b>pub</b> (Random Appearance) for free 10 Draw Tickets.</i>",
-    "pros": [
-      "Self-Buff"
-    ],
-    "cons": [
-      "Solo Costume (as of now)",
-      "High Cost",
-      "Quirky AoE",
-      "Darkness DPS Oversaturation"
-    ],
-    "modes": {
-      "gr": "Good",
+      "gr": "Niche",
       "fh": "Good",
       "ln": "Niche",
-      "tos": "Good",
-      "mw": "Bad",
-      "gc": "Niche",
-      "gen": "Niche"
+      "tos": "Meta",
+      "mw": "Niche",
+      "gc": "Good",
+      "gen": "Meta"
     }
   }
 }

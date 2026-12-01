@@ -57,7 +57,7 @@ const BANNER_JSON_BLANC = {
 
 ///////////////////////////////////////////////////////////////////////////////////////////////////////////////////////
 
-async function init() {
+async function init_scraper() {
   const start = performance.now();
   const res = await fetch( 'https://webapi.browndust2.com/api/notices?locale=en-us&category=inspection' );
   const jsonData = await res.json();
@@ -410,6 +410,15 @@ function addBannersToArchive( removedBanners ) {
 
 ///////////////////////////////////////////////////////////////////////////////////////////////////////////////////////
 
+function formatRecs() {
+  const filePath = path.join( 'public', 'json', 'data.json' );
+  const dataJSON = JSON.parse( fs.readFileSync( filePath ) );
+  fs.writeFileSync( filePath, JSON.stringify( dataJSON, null, 2 ) );
+}
+
+
+///////////////////////////////////////////////////////////////////////////////////////////////////////////////////////
+
 function sortBannersInArchive( archiveJSON = null ) {
   if( !archiveJSON ) {
     archiveJSON = JSON.parse( fs.readFileSync( path.join( 'public', 'json', 'archive_data.json' ) ) );
@@ -435,17 +444,20 @@ function makeStrColored( str, color ) {
 
 function main() {
   const args = process.argv;
-  if( args.length > 2 ) {
+  if( args.length === 3 ) {
     switch( args[ 2 ] ) {
-      case '--format':
+      case '--format-archive':
         sortBannersInArchive();
+        break;
+      case '--format-recs':
+        formatRecs();
         break;
       default:
         console.log( makeStrColored( '[Error] This pc will explode in 10sec!', COLORS.RED ) );
         return;
     }
   } else if( args.length === 2 ) {
-    init();
+    init_scraper();
   }
 }
 
