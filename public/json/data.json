@@ -170,6 +170,7 @@
         "DPS"
       ],
       "imgName": "maid_name_r",
+      "burst": true,
       "startDate": "2026-11-05T04:30:00.000Z",
       "endDate": "2026-12-02T23:50:00.000Z",
       "breakpoints": [
@@ -211,6 +212,7 @@
         "Support"
       ],
       "imgName": "cheers_to_victory",
+      "burst": true,
       "startDate": "2026-11-19T04:30:00.000Z",
       "endDate": "2026-12-02T23:50:00.000Z",
       "breakpoints": [
@@ -254,6 +256,7 @@
         "DPS"
       ],
       "imgName": "last_hope",
+      "burst": true,
       "startDate": "2026-11-19T04:30:00.000Z",
       "endDate": "2026-12-02T23:50:00.000Z",
       "breakpoints": [
@@ -286,6 +289,7 @@
         "DPS"
       ],
       "imgName": "bittersweet_bunny",
+      "burst": true,
       "startDate": "2026-11-19T04:30:00.000Z",
       "endDate": "2026-12-16T23:50:00.000Z",
       "breakpoints": [
@@ -370,6 +374,7 @@
         "Sub-DPS"
       ],
       "imgName": "pure_santa",
+      "burst": true,
       "startDate": "2026-12-03T04:30:00.000Z",
       "endDate": "2026-12-30T23:50:00.000Z",
       "breakpoints": [
@@ -410,6 +415,7 @@
         "Sub-DPS"
       ],
       "imgName": "miracle_santa",
+      "burst": true,
       "startDate": "2026-12-03T04:30:00.000Z",
       "endDate": "2026-12-16T23:50:00.000Z",
       "breakpoints": [
@@ -445,6 +451,7 @@
         "DPS"
       ],
       "imgName": "reclaimed_destiny_sacred_justia",
+      "burst": true,
       "startDate": "2026-12-03T04:30:00.000Z",
       "endDate": "2026-12-16T23:50:00.000Z",
       "breakpoints": [
@@ -487,6 +494,7 @@
         "Support"
       ],
       "imgName": "robin_hood",
+      "burst": true,
       "startDate": "2026-12-03T04:30:00.000Z",
       "endDate": "2026-12-30T23:50:00.000Z",
       "breakpoints": [
@@ -524,6 +532,7 @@
         "Chainer"
       ],
       "imgName": "retired_legend",
+      "burst": false,
       "startDate": "2026-12-03T04:30:00.000Z",
       "endDate": "2026-12-30T23:50:00.000Z",
       "breakpoints": [
@@ -569,6 +578,7 @@
         "Chainer"
       ],
       "imgName": "deal_snatcher",
+      "burst": false,
       "startDate": "2026-12-03T04:30:00.000Z",
       "endDate": "2026-12-30T23:50:00.000Z",
       "breakpoints": [
@@ -605,6 +615,7 @@
         "Self-Buffer"
       ],
       "imgName": "comeback_idol_yuri",
+      "burst": true,
       "startDate": "2026-12-03T04:30:00.000Z",
       "endDate": "2026-12-30T23:50:00.000Z",
       "breakpoints": [
@@ -638,6 +649,7 @@
         "Support"
       ],
       "imgName": "nightmare_bunny",
+      "burst": false,
       "startDate": "2026-12-03T04:30:00.000Z",
       "endDate": "2026-12-09T23:59:59.000Z",
       "breakpoints": [

@@ -33,6 +33,7 @@ const BANNER_JSON_BLANC = {
   "costumeName": "",
   "roles": [],
   "imgName": "",
+  "burst": true,
   "startDate": "",
   "endDate": "",
   "breakpoints": [
@@ -392,6 +393,7 @@ function addBannersToArchive( removedBanners ) {
     const key = bannerData[ 'imgName' ];
     archiveJSON[ key ] = {
       "roles": bannerData[ 'roles' ],
+      "burst": bannerData[ 'burst' ],
       "startDate": bannerData[ 'startDate' ],
       "endDate": bannerData[ 'endDate' ],
       "breakpoints": bannerData[ 'breakpoints' ],

@@ -153,6 +153,13 @@ async function createBannerCards( bannerData, utils ) {
     dmgTypeLine.classList.add( `text-${ dmgAtt.dmgType.toLowerCase() }` );
     dmgTypeLine.removeAttribute( 'data-dmg-type' );
 
+    const burstImg = bannerCard.querySelector( '[ data-burst ]' );
+    const burstImgName = bannerChar.burst? 'burst': 'no_burst';
+    burstImg.src = `./public/images/${ burstImgName }.png`;
+    burstImg.alt = burstImgName;
+    burstImg.title = burstImgName.replace( '_', ' ' );
+    burstImg.removeAttribute( 'data-burst' );
+
     const startDate = new Date( Date.parse( bannerChar.startDate ) );
     const endDate = new Date( Date.parse( bannerChar.endDate ) );
     const periodeLine = bannerCard.querySelector( '[ data-banner-periode ]' );

@@ -126,6 +126,13 @@ function createCostumeRecCards( costumeList, utils ) {
     }
     dmgTypeLine.removeAttribute( 'data-dmg-type' );
 
+    const burstImg = costumeCard.querySelector( '[ data-burst ]' );
+    const burstImgName = rec.burst? 'burst': 'no_burst';
+    burstImg.src = `./public/images/${ burstImgName }.png`;
+    burstImg.alt = burstImgName;
+    burstImg.title = burstImgName.replace( '_', ' ' );
+    burstImg.removeAttribute( 'data-burst' );
+
     const startDate = new Date( Date.parse( rec.startDate ) );
     const endDate = new Date( Date.parse( rec.endDate ) );
     const periodeLine = costumeCard.querySelector( '[ data-banner-periode ]' );
