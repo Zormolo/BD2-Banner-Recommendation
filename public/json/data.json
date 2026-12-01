@@ -270,6 +270,206 @@
         "gc": "Niche",
         "gen": "Niche"
       }
+    },
+    {
+      "charName": "Sacred Justia",
+      "dmgAtt": "lp",
+      "costumeName": "Pure Santa",
+      "roles": [],
+      "imgName": "pure_santa",
+      "startDate": "2026-12-03T04:30:00.000Z",
+      "endDate": "2026-12-30T23:50:00.000Z",
+      "breakpoints": [
+        []
+      ],
+      "pullPriority": "",
+      "pullReason": "",
+      "pros": [],
+      "cons": [],
+      "modes": {
+        "gr": "",
+        "fh": "",
+        "ln": "",
+        "tos": "",
+        "mw": "",
+        "gc": "",
+        "gen": ""
+      }
+    },
+    {
+      "charName": "Mamonir",
+      "dmgAtt": "wam",
+      "costumeName": "Miracle Santa",
+      "roles": [],
+      "imgName": "miracle_santa",
+      "startDate": "2026-12-03T04:30:00.000Z",
+      "endDate": "2026-12-16T23:50:00.000Z",
+      "breakpoints": [
+        []
+      ],
+      "pullPriority": "",
+      "pullReason": "",
+      "pros": [],
+      "cons": [],
+      "modes": {
+        "gr": "",
+        "fh": "",
+        "ln": "",
+        "tos": "",
+        "mw": "",
+        "gc": "",
+        "gen": ""
+      }
+    },
+    {
+      "charName": "Sacred Justia",
+      "dmgAtt": "lp",
+      "costumeName": "Reclaimed Destiny",
+      "roles": [],
+      "imgName": "reclaimed_destiny_sacred_justia",
+      "startDate": "2026-12-03T04:30:00.000Z",
+      "endDate": "2026-12-16T23:50:00.000Z",
+      "breakpoints": [
+        []
+      ],
+      "pullPriority": "",
+      "pullReason": "",
+      "pros": [],
+      "cons": [],
+      "modes": {
+        "gr": "",
+        "fh": "",
+        "ln": "",
+        "tos": "",
+        "mw": "",
+        "gc": "",
+        "gen": ""
+      }
+    },
+    {
+      "charName": "Zenith",
+      "dmgAtt": "wip",
+      "costumeName": "Robin Hood",
+      "roles": [],
+      "imgName": "robin_hood",
+      "startDate": "2026-12-03T04:30:00.000Z",
+      "endDate": "2026-12-30T23:50:00.000Z",
+      "breakpoints": [
+        []
+      ],
+      "pullPriority": "",
+      "pullReason": "",
+      "pros": [],
+      "cons": [],
+      "modes": {
+        "gr": "",
+        "fh": "",
+        "ln": "",
+        "tos": "",
+        "mw": "",
+        "gc": "",
+        "gen": ""
+      }
+    },
+    {
+      "charName": "Olivier",
+      "dmgAtt": "lp",
+      "costumeName": "Retired Legend",
+      "roles": [],
+      "imgName": "retired_legend",
+      "startDate": "2026-12-03T04:30:00.000Z",
+      "endDate": "2026-12-30T23:50:00.000Z",
+      "breakpoints": [
+        []
+      ],
+      "pullPriority": "",
+      "pullReason": "",
+      "pros": [],
+      "cons": [],
+      "modes": {
+        "gr": "",
+        "fh": "",
+        "ln": "",
+        "tos": "",
+        "mw": "",
+        "gc": "",
+        "gen": ""
+      }
+    },
+    {
+      "charName": "Luvencia",
+      "dmgAtt": "dp",
+      "costumeName": "Deal Snatcher",
+      "roles": [],
+      "imgName": "deal_snatcher",
+      "startDate": "2026-12-03T04:30:00.000Z",
+      "endDate": "2026-12-30T23:50:00.000Z",
+      "breakpoints": [
+        []
+      ],
+      "pullPriority": "",
+      "pullReason": "",
+      "pros": [],
+      "cons": [],
+      "modes": {
+        "gr": "",
+        "fh": "",
+        "ln": "",
+        "tos": "",
+        "mw": "",
+        "gc": "",
+        "gen": ""
+      }
+    },
+    {
+      "charName": "Yuri",
+      "dmgAtt": "lp",
+      "costumeName": "Comeback Idol",
+      "roles": [],
+      "imgName": "comeback_idol_yuri",
+      "startDate": "2026-12-03T04:30:00.000Z",
+      "endDate": "2026-12-30T23:50:00.000Z",
+      "breakpoints": [
+        []
+      ],
+      "pullPriority": "",
+      "pullReason": "",
+      "pros": [],
+      "cons": [],
+      "modes": {
+        "gr": "",
+        "fh": "",
+        "ln": "",
+        "tos": "",
+        "mw": "",
+        "gc": "",
+        "gen": ""
+      }
+    },
+    {
+      "charName": "Eclipse",
+      "dmgAtt": "dm",
+      "costumeName": "Nightmare Bunny",
+      "roles": [],
+      "imgName": "nightmare_bunny",
+      "startDate": "2026-12-03T04:30:00.000Z",
+      "endDate": "2026-12-09T23:59:59.000Z",
+      "breakpoints": [
+        []
+      ],
+      "pullPriority": "",
+      "pullReason": "",
+      "pros": [],
+      "cons": [],
+      "modes": {
+        "gr": "",
+        "fh": "",
+        "ln": "",
+        "tos": "",
+        "mw": "",
+        "gc": "",
+        "gen": ""
+      }
     }
   ]
 }
