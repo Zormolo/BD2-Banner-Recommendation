@@ -404,7 +404,23 @@ function addBannersToArchive( removedBanners ) {
       "modes": bannerData[ 'modes' ]
     };
   }
-  fs.writeFileSync( path.join( 'public', 'json', 'archive_data.json' ), JSON.stringify( archiveJSON, null, 2 ) );
+  sortBannersInArchive( archiveJSON );
+}
+
+
+///////////////////////////////////////////////////////////////////////////////////////////////////////////////////////
+
+function sortBannersInArchive( archiveJSON = null ) {
+  if( !archiveJSON ) {
+    archiveJSON = JSON.parse( fs.readFileSync( path.join( 'public', 'json', 'archive_data.json' ) ) );
+  }
+
+  const orderedArchiveJSON = Object.keys( archiveJSON ).sort().reduce( ( orderedObject, key ) => {
+    orderedObject[ key ] = archiveJSON[ key ];
+    return orderedObject;
+  }, {} );
+
+  fs.writeFileSync( path.join( 'public', 'json', 'archive_data.json' ), JSON.stringify( orderedArchiveJSON, null, 2 ) );
 }
 
 
@@ -417,4 +433,23 @@ function makeStrColored( str, color ) {
 
 ///////////////////////////////////////////////////////////////////////////////////////////////////////////////////////
 
-init();
+function main() {
+  const args = process.argv;
+  if( args.length > 2 ) {
+    switch( args[ 2 ] ) {
+      case '--format':
+        sortBannersInArchive();
+        break;
+      default:
+        console.log( makeStrColored( '[Error] This pc will explode in 10sec!', COLORS.RED ) );
+        return;
+    }
+  } else if( args.length === 2 ) {
+    init();
+  }
+}
+
+
+///////////////////////////////////////////////////////////////////////////////////////////////////////////////////////
+
+main();
