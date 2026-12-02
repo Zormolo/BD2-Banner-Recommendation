@@ -1,4 +1,6 @@
 const fs = require( 'fs' );
+const os = require( 'os' );
+const { spawnSync } = require( 'child_process' );
 const path = require( 'path' );
 
 const WANTED_SUBJECT_TITLES = [
@@ -361,17 +363,65 @@ function checkYear( date, dateString,  publishDate ) {
 
 ///////////////////////////////////////////////////////////////////////////////////////////////////////////////////////
 
-function checkForMissingImgFiles( bannerArray ) {
+function checkForMissingImgFiles( bannerArray = null ) {
+  if( !bannerArray ) {
+    const recFileData = fs.readFileSync( path.join( 'public', 'json', 'data.json' ) );
+    bannerArray = ( JSON.parse( recFileData ) ).banner;
+    if( !bannerArray ) {
+      console.log( makeStrColored( '[Error] data.json could not be loaded properly!' ) );
+      return;
+    }
+  }
   const pngFiles = fs.readdirSync( path.join( 'public', 'images', 'costumes' ) );
   const avifFiles = fs.readdirSync( path.join( 'public', 'images', 'avif', 'costumes' ) );
 
+  const missingPNG = [];
   for( const banner of bannerArray ) {
     if ( !avifFiles.includes( `${ banner.imgName }.avif` ) ) {
       console.log( makeStrColored( `AVIF for ${ banner.costumeName } ${ banner.charName } is missing! Was looking for ${ banner.imgName }.avif`, COLORS.RED ) );
     }
     if ( !pngFiles.includes( `${ banner.imgName }.png` ) ) {
-      console.log( makeStrColored( `PNG for ${ banner.costumeName } ${ banner.charName } is missing!! Was looking for ${ banner.imgName }.png`, COLORS.RED ) );
+      const pngFileName = `${ banner.imgName }.png`;
+      missingPNG.push( pngFileName );
+      console.log( makeStrColored( `PNG for ${ banner.costumeName } ${ banner.charName } is missing!! Was looking for ${ pngFileName }`, COLORS.RED ) );
     }
+  }
+  return missingPNG;
+}
+
+
+///////////////////////////////////////////////////////////////////////////////////////////////////////////////////////
+
+function copyCostumeFiles( missingPngFileNames ) {
+  const pngTargetPath = path.join( 'public', 'images', 'costumes' );
+  const avifTargetPath = path.join( 'public', 'images', 'avif', 'costumes' );
+  const pngSourcePath = path.join( os.homedir(), 'Downloads' );
+
+  for( const pngFileName of missingPngFileNames ) {
+    const pngFilePath = path.join( pngSourcePath, pngFileName );
+    if( !fs.existsSync( pngFilePath ) ) {
+      console.log( makeStrColored( `[ERROR] File "${ pngFileName }" doesnt exist in Download-Folder!`, COLORS.RED ) );
+      continue;
+    }
+
+    const avifFileName = pngFileName.replace( '.png', '.avif' );
+    const avifFilePath = path.join( pngSourcePath, avifFileName );
+    const magickPngToAvif = spawnSync( 'magick', [ pngFilePath, avifFilePath ] );
+
+    if( magickPngToAvif.status === 0 && fs.existsSync( avifFilePath ) ) {
+
+      const avifFileTargetPath = path.join( avifTargetPath, avifFileName );
+      fs.renameSync( avifFilePath, avifFileTargetPath );
+
+      const pngFileTargetPath = path.join( pngTargetPath, pngFileName );
+      fs.renameSync( pngFilePath, pngFileTargetPath );
+
+      console.log( makeStrColored( '[INFO] Missing Files found and copied!', COLORS.GREEN ) );
+      return;
+    }
+
+    const errorMessage = `[ERROR] File "${ avifFileName }" still missing! magick exit code: ${ magickPngToAvif?.status }`;
+    console.log( makeStrColored( errorMessage, COLORS.RED ) );
   }
 }
 
@@ -482,9 +532,10 @@ function showHelp() {
   helpString += 'init the banner-scraper\n\n';
   helpString += 'node .\\banner-scraper.js [ARGUMENT]\n';
   helpString += 'ARGUMENT-OPTIONS:\n';
-  helpString += '\t--format-archive | --fa : Format archive_data.json\n';
-  helpString += '\t--format-recs    | --fr : Format data.json\n';
-  helpString += '\t--help           | --h  : Show help';
+  helpString += '\t--format-archive     | --fa  : Format archive_data.json\n';
+  helpString += '\t--format-recs        | --fr  : Format data.json\n';
+  helpString += '\t--copy-costume-file  | --ccf : Check missing costume image files and copy them\n';
+  helpString += '\t--help               | --h   : Show help';
   console.log( helpString );
 }
 
@@ -502,6 +553,10 @@ function main() {
       case '--format-recs':
       case '--fr':
         formatRecs();
+        break;
+      case '--copy-costume-file':
+      case '--ccf':
+        copyCostumeFiles( checkForMissingImgFiles() );
         break;
       case '--help':
       case '--h':
