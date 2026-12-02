@@ -39,6 +39,8 @@ const MIN_IN_MS = 60000;
 
 let timeLeftUpdateInterval = null;
 
+const TEMPORAL_SUPPORTED = "Temporal" in globalThis;
+
 
 ///////////////////////////////////////////////////////////////////////////////////////////////////////////////////////
 
@@ -196,7 +198,12 @@ async function createBannerCards( bannerData, utils ) {
     burstImg.removeAttribute( 'data-burst' );
 
     const startDate = new Date( Date.parse( bannerChar.startDate ) );
-    const endDate = Temporal.PlainDateTime.from( bannerChar.endDate ).toZonedDateTime( 'UTC' );
+    let endDate = null;
+    if( TEMPORAL_SUPPORTED ) {
+      endDate = Temporal.PlainDateTime.from( bannerChar.endDate.replace( 'Z', '' ) ).toZonedDateTime( 'UTC' );
+    } else {
+      endDate = new Date( Date.parse( bannerChar.endDate ) );
+    }
     const periodeLine = bannerCard.querySelector( '[ data-banner-periode ]' );
     const periodeText = document.createTextNode( getBannerPeriodeLocalTimeString( startDate, endDate ) );
     periodeLine.appendChild( periodeText );
@@ -274,9 +281,10 @@ function createRoleBadges( container, roleArray, roles ) {
 ///////////////////////////////////////////////////////////////////////////////////////////////////////////////////////
 
 function getBannerPeriodeLocalTimeString( start, end ) {
-  return `
-    ${ start.toLocaleDateString() } ${ String.fromCharCode( 8212 ) } ${ end.toPlainDate().toLocaleString() }
-  `;
+  if( TEMPORAL_SUPPORTED ) {
+    return `${ start.toLocaleDateString() } ${ String.fromCharCode( 8212 ) } ${ end.toPlainDate().toLocaleString() }`;
+  }
+  return `${ start.toLocaleDateString() } ${ String.fromCharCode( 8212 ) } ${ end.toLocaleDateString() }`;
 }
 
 ///////////////////////////////////////////////////////////////////////////////////////////////////////////////////////
@@ -305,13 +313,30 @@ function getTimeLeftSpan( [ days, hours, minutes, seconds ] ) {
 ///////////////////////////////////////////////////////////////////////////////////////////////////////////////////////
 
 function calcTimeLeftOnBanner( end ) {
-  const dateDiff = Temporal.Now.plainDateTimeISO( 'UTC' ).until( end );
-  return [ 
-    dateDiff.days,
-    dateDiff.hours,
-    dateDiff.minutes,
-    dateDiff.seconds
-   ];
+  if( TEMPORAL_SUPPORTED ) {
+    const dateDiff = Temporal.Now.plainDateTimeISO( 'UTC' ).until( end );
+    return [ 
+      dateDiff.days,
+      dateDiff.hours,
+      dateDiff.minutes,
+      dateDiff.seconds
+    ];
+  }
+
+  let dateDiff = end.getTime() - new Date().getTime();
+
+  const daysLeft = Math.trunc( dateDiff / DAY_IN_MS );
+  dateDiff %= DAY_IN_MS;
+
+  const hoursLeft = Math.trunc( dateDiff / HOUR_IN_MS );
+  dateDiff %= HOUR_IN_MS;
+
+  const minutesLeft = Math.trunc( dateDiff / MIN_IN_MS );
+  dateDiff %= MIN_IN_MS;
+
+  const secondsLeft = Math.trunc( dateDiff / 1000 );
+
+  return [ daysLeft, hoursLeft, minutesLeft, secondsLeft ];
 }
 
 
@@ -472,7 +497,12 @@ function initTimeLeftInterval() {
 
 function updateBannerTimeLeft() {
   document.querySelectorAll( '[ data-end-date ]' ).forEach( element => {
-    const endDate = Temporal.PlainDateTime.from( element.dataset.endDate ).toZonedDateTime( 'UTC' );
+    let endDate = null;
+    if( TEMPORAL_SUPPORTED ) {
+      endDate = Temporal.PlainDateTime.from( element.dataset.endDate.replace( 'Z', '' ) ).toZonedDateTime( 'UTC' );
+    } else {
+      endDate = new Date( element.dataset.endDate );
+    }
     const timeArray = calcTimeLeftOnBanner( endDate );
     element.textContent =  createTimeLeftString( timeArray );
   } );
