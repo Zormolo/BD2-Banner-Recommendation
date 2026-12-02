@@ -171,8 +171,8 @@
       ],
       "imgName": "maid_name_r",
       "burst": true,
-      "startDate": "2026-11-05T04:30:00.000Z",
-      "endDate": "2026-12-02T23:50:00.000Z",
+      "startDate": "2026-11-05T04:30:00.000",
+      "endDate": "2026-12-02T23:50:00.000",
       "breakpoints": [
         [
           "2",
@@ -213,8 +213,8 @@
       ],
       "imgName": "cheers_to_victory",
       "burst": true,
-      "startDate": "2026-11-19T04:30:00.000Z",
-      "endDate": "2026-12-02T23:50:00.000Z",
+      "startDate": "2026-11-19T04:30:00.000",
+      "endDate": "2026-12-02T23:50:00.000",
       "breakpoints": [
         [
           "1",
@@ -257,8 +257,8 @@
       ],
       "imgName": "last_hope",
       "burst": true,
-      "startDate": "2026-11-19T04:30:00.000Z",
-      "endDate": "2026-12-02T23:50:00.000Z",
+      "startDate": "2026-11-19T04:30:00.000",
+      "endDate": "2026-12-02T23:50:00.000",
       "breakpoints": [
         [
           "0",
@@ -290,8 +290,8 @@
       ],
       "imgName": "bittersweet_bunny",
       "burst": true,
-      "startDate": "2026-11-19T04:30:00.000Z",
-      "endDate": "2026-12-16T23:50:00.000Z",
+      "startDate": "2026-11-19T04:30:00.000",
+      "endDate": "2026-12-16T23:50:00.000",
       "breakpoints": [
         [
           "1",
@@ -332,8 +332,8 @@
         "Support"
       ],
       "imgName": "shadow_bunny",
-      "startDate": "2026-11-19T04:30:00.000Z",
-      "endDate": "2026-12-16T23:50:00.000Z",
+      "startDate": "2026-11-19T04:30:00.000",
+      "endDate": "2026-12-16T23:50:00.000",
       "breakpoints": [
         [
           "1",
@@ -375,8 +375,8 @@
       ],
       "imgName": "pure_santa",
       "burst": true,
-      "startDate": "2026-12-03T04:30:00.000Z",
-      "endDate": "2026-12-30T23:50:00.000Z",
+      "startDate": "2026-12-03T04:30:00.000",
+      "endDate": "2026-12-30T23:50:00.000",
       "breakpoints": [
         [
           "1",
@@ -416,8 +416,8 @@
       ],
       "imgName": "miracle_santa",
       "burst": true,
-      "startDate": "2026-12-03T04:30:00.000Z",
-      "endDate": "2026-12-16T23:50:00.000Z",
+      "startDate": "2026-12-03T04:30:00.000",
+      "endDate": "2026-12-16T23:50:00.000",
       "breakpoints": [
         [
           "1",
@@ -452,8 +452,8 @@
       ],
       "imgName": "reclaimed_destiny",
       "burst": true,
-      "startDate": "2026-12-03T04:30:00.000Z",
-      "endDate": "2026-12-16T23:50:00.000Z",
+      "startDate": "2026-12-03T04:30:00.000",
+      "endDate": "2026-12-16T23:50:00.000",
       "breakpoints": [
         [
           "1",
@@ -495,8 +495,8 @@
       ],
       "imgName": "robin_hood",
       "burst": true,
-      "startDate": "2026-12-03T04:30:00.000Z",
-      "endDate": "2026-12-30T23:50:00.000Z",
+      "startDate": "2026-12-03T04:30:00.000",
+      "endDate": "2026-12-30T23:50:00.000",
       "breakpoints": [
         [
           "3",
@@ -533,8 +533,8 @@
       ],
       "imgName": "retired_legend",
       "burst": false,
-      "startDate": "2026-12-03T04:30:00.000Z",
-      "endDate": "2026-12-30T23:50:00.000Z",
+      "startDate": "2026-12-03T04:30:00.000",
+      "endDate": "2026-12-30T23:50:00.000",
       "breakpoints": [
         [
           "1",
@@ -579,8 +579,8 @@
       ],
       "imgName": "deal_snatcher",
       "burst": false,
-      "startDate": "2026-12-03T04:30:00.000Z",
-      "endDate": "2026-12-30T23:50:00.000Z",
+      "startDate": "2026-12-03T04:30:00.000",
+      "endDate": "2026-12-30T23:50:00.000",
       "breakpoints": [
         [
           "1",
@@ -616,8 +616,8 @@
       ],
       "imgName": "comeback_idol_yuri",
       "burst": true,
-      "startDate": "2026-12-03T04:30:00.000Z",
-      "endDate": "2026-12-30T23:50:00.000Z",
+      "startDate": "2026-12-03T04:30:00.000",
+      "endDate": "2026-12-30T23:50:00.000",
       "breakpoints": [
         [
           "1",
@@ -650,8 +650,8 @@
       ],
       "imgName": "nightmare_bunny",
       "burst": false,
-      "startDate": "2026-12-03T04:30:00.000Z",
-      "endDate": "2026-12-09T23:59:59.000Z",
+      "startDate": "2026-12-03T04:30:00.000",
+      "endDate": "2026-12-09T23:59:59.000",
       "breakpoints": [
         [
           "0",
