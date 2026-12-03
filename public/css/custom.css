@@ -55,6 +55,10 @@ section {
   color: #dcc27a;
 }
 
+.text-none {
+  color: #afe7ea;
+}
+
 .text-ur {
   background: linear-gradient( 165deg,#FF55FF 0%, #B660FC 25%, #85E1FE 50%, #66F4A3 75%, #FFFF66 95% );
   background-clip: text;

@@ -144,17 +144,17 @@ async function createBannerCards( bannerData, utils ) {
     roleLine.removeAttribute( 'data-role' );
 
     const propertyImg = bannerCard.querySelector( '[ data-property ]' );
-    if ( dmgAtt.element ) {
-      propertyImg.src = `./public/images/${ dmgAtt.element }.png`;
-      propertyImg.alt = dmgAtt.element;
-      propertyImg.title = propertyImg.alt;
-    }
+    const element = dmgAtt?.element || 'neutral';
+    propertyImg.src = `./public/images/${ element }.png`;
+    propertyImg.alt = element;
+    propertyImg.title = element;
     propertyImg.removeAttribute( 'data-property' );
 
     const dmgTypeLine = bannerCard.querySelector( '[ data-dmg-type ]' );
-    const dmgTypeText = document.createTextNode( dmgAtt.dmgType );
+    const dmgType = dmgAtt?.dmgType || 'None';
+    const dmgTypeText = document.createTextNode( dmgType );
     dmgTypeLine.appendChild( dmgTypeText );
-    dmgTypeLine.classList.add( `text-${ dmgAtt.dmgType.toLowerCase() }` );
+    dmgTypeLine.classList.add( `text-${ dmgType.toLowerCase() }` );
     dmgTypeLine.removeAttribute( 'data-dmg-type' );
 
     const burstImg = bannerCard.querySelector( '[ data-burst ]' );

@@ -57,43 +57,43 @@ function createCostumeRecCards( costumeList, utils ) {
   for ( const costume of costumeList ) {
     const costumeCard = template.content.cloneNode( true );
 
-    const id = costume.imgName;
+    const charId = costume.imgName;
     const rec = costume.rec;
     if ( !rec ) {
       continue;
     }
 
     const section = costumeCard.querySelector( '[ data-char-banner-card ]' );
-    section.setAttribute( 'id', id );
+    section.setAttribute( 'id', charId );
     section.removeAttribute( 'data-char-banner-card' );
 
     //Tabs
     const basicTab = costumeCard.querySelector( '[ data-basic-tab ]' );
-    basicTab.dataset.bsTarget = `#basic_${ id }`;
+    basicTab.dataset.bsTarget = `#basic_${ charId }`;
     basicTab.removeAttribute( 'data-basic-tab' );
     const basicTabContent = costumeCard.querySelector( '#basic' );
-    basicTabContent.id = `basic_${ id }`;
+    basicTabContent.id = `basic_${ charId }`;
 
     const pacTab = costumeCard.querySelector( '[ data-pac-tab ]' );
-    pacTab.dataset.bsTarget = `#pac_${ id }`;
+    pacTab.dataset.bsTarget = `#pac_${ charId }`;
     pacTab.removeAttribute( 'data-pac-tab' );
     const pacTabContent = costumeCard.querySelector( '#pac' );
-    pacTabContent.id = `pac_${ id }`;
+    pacTabContent.id = `pac_${ charId }`;
 
     const modeTab = costumeCard.querySelector( '[ data-mode-tab ]' );
-    modeTab.dataset.bsTarget = `#mode_${ id }`;
+    modeTab.dataset.bsTarget = `#mode_${ charId }`;
     modeTab.removeAttribute( 'data-mode-tab' );
     const modeTabContent = costumeCard.querySelector( '#mode' );
-    modeTabContent.id = `mode_${ id }`;
+    modeTabContent.id = `mode_${ charId }`;
 
     //Basic Info
     const costumeImgAvif = costumeCard.querySelector( '[ data-costume-image-avif ]' );
-    costumeImgAvif.srcset = `./public/images/avif/costumes/${ id || 'nightmare_bunny' }.avif`;
+    costumeImgAvif.srcset = `./public/images/avif/costumes/${ charId || 'nightmare_bunny' }.avif`;
     costumeImgAvif.removeAttribute( 'data-costume-image-avif' );
     /** @type { HTMLImageElement } */
     const costumeImg = costumeCard.querySelector( '[ data-costume-image ]' );
-    costumeImg.src = `./public/images/costumes/${ id || 'nightmare_bunny' }.png`;
-    costumeImg.alt = id;
+    costumeImg.src = `./public/images/costumes/${ charId || 'nightmare_bunny' }.png`;
+    costumeImg.alt = charId;
     costumeImg.title = costume.costumeName;
     costumeImg.fetchPriority = 'high';
     costumeImg.removeAttribute( 'data-costume-image' );
@@ -111,19 +111,17 @@ function createCostumeRecCards( costumeList, utils ) {
     const dmgAtt = damageAttributes[ costume.dmgAtt ];
 
     const propertyImg = costumeCard.querySelector( '[ data-property ]' );
-    if ( dmgAtt.element ) {
-      propertyImg.src = `./public/images/${ dmgAtt.element }.png`;
-      propertyImg.alt = dmgAtt.element;
-      propertyImg.title = propertyImg.alt;
-    }
+    const element = dmgAtt?.element || 'neutral';
+    propertyImg.src = `./public/images/${ element }.png`;
+    propertyImg.alt = element;
+    propertyImg.title = element;
     propertyImg.removeAttribute( 'data-property' );
 
     const dmgTypeLine = costumeCard.querySelector( '[ data-dmg-type ]' );
-    if ( dmgAtt.dmgType ) {
-      const dmgTypeText = document.createTextNode( dmgAtt.dmgType );
-      dmgTypeLine.classList.add( `text-${ dmgAtt.dmgType.toLowerCase() }` );
-      dmgTypeLine.appendChild( dmgTypeText );
-    }
+    const dmgType = dmgAtt?.dmgType || 'None';
+    const dmgTypeText = document.createTextNode( dmgType );
+    dmgTypeLine.appendChild( dmgTypeText );
+    dmgTypeLine.classList.add( `text-${ dmgType.toLowerCase() }` );
     dmgTypeLine.removeAttribute( 'data-dmg-type' );
 
     const burstImg = costumeCard.querySelector( '[ data-burst ]' );
@@ -159,7 +157,7 @@ function createCostumeRecCards( costumeList, utils ) {
 
     //Modes
     const costumeModeRatings = rec.modes;
-    fillModeRatingTable( costumeCard, modeArray, modeRatings, costumeModeRatings, id );
+    fillModeRatingTable( costumeCard, modeArray, modeRatings, costumeModeRatings, charId );
 
     container.appendChild( costumeCard );
   }
