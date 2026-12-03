@@ -242,7 +242,8 @@
     "dmgAtt": "wam",
     "costumes": [
       "Night_of_Death",
-      "Miracle_Marine"
+      "Miracle_Marine",
+      "Miracle_Santa"
     ]
   },
   "Michaela": {
@@ -361,7 +362,8 @@
   "Sacred_Justia": {
     "dmgAtt": "lp",
     "costumes": [
-      "Reclaimed_Destiny"
+      "Reclaimed_Destiny",
+      "Pure_Santa"
     ]
   },
   "Scheherazade": {
@@ -427,7 +429,8 @@
   "Valze": {
     "dmgAtt": "dm",
     "costumes": [
-      "Night_of_Betrayal"
+      "Night_of_Betrayal",
+      "Dominant_Santa"
     ]
   },
   "Venaka": {

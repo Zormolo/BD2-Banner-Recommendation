@@ -1,38 +1,4 @@
-// class Clock extends EventTarget {
-//   constructor( intervall = 1000 ) {
-//     super();
-//     this.intervall = intervall;
-//     this.timer = null;
-//   }
-  
-//   start() {
-//     if( this.timer ) {
-//       return;
-//     }
-
-//     const waitForNextFullSec = 1000 - new Date().getMilliseconds();
-//     setTimeout( () => {
-//       this.timer = setInterval( () => {
-//         console.log( 'test' )
-//         this.dispatchEvent( new CustomEvent( 'tick', {
-//           detail: {
-//             time: Date.now()
-//           }
-//         } ) );
-//       }, this.intervall );
-
-//     }, waitForNextFullSec );
-//   }
-
-//   stop() {
-//     if( this.timer ) {
-//       clearInterval( this.timer );
-//       this.timer = null;
-//     }
-//   }
-// }
-
-// const clock = new Clock();
+const bannerTimerEventTarget = new EventTarget();
 const DAY_IN_MS = 86400000;
 const HOUR_IN_MS = 3600000;
 const MIN_IN_MS = 60000;
@@ -129,38 +95,39 @@ async function createBannerCards( bannerData, utils ) {
 
   for( const bannerChar of bannerData ) {
     const bannerCard = template.content.cloneNode( true );
+    const charId = bannerChar.imgName;
 
     const section = bannerCard.querySelector( '[ data-char-banner-card ]' );
-    section.setAttribute( 'id', bannerChar.imgName );
+    section.setAttribute( 'id', charId );
     section.removeAttribute( 'data-char-banner-card' );
 
     //Tabs
     const basicTab = bannerCard.querySelector( '[ data-basic-tab ]' );
-    basicTab.dataset.bsTarget = `#basic_${ bannerChar.imgName }`;
+    basicTab.dataset.bsTarget = `#basic_${ charId }`;
     basicTab.removeAttribute( 'data-basic-tab' );
     const basicTabContent = bannerCard.querySelector( '#basic' );
-    basicTabContent.id = `basic_${ bannerChar.imgName }`;
+    basicTabContent.id = `basic_${ charId }`;
 
     const pacTab = bannerCard.querySelector( '[ data-pac-tab ]' );
-    pacTab.dataset.bsTarget = `#pac_${ bannerChar.imgName }`;
+    pacTab.dataset.bsTarget = `#pac_${ charId }`;
     pacTab.removeAttribute( 'data-pac-tab' );
     const pacTabContent = bannerCard.querySelector( '#pac' );
-    pacTabContent.id = `pac_${ bannerChar.imgName }`;
+    pacTabContent.id = `pac_${ charId }`;
 
     const modeTab = bannerCard.querySelector( '[ data-mode-tab ]' );
-    modeTab.dataset.bsTarget = `#mode_${ bannerChar.imgName }`;
+    modeTab.dataset.bsTarget = `#mode_${ charId }`;
     modeTab.removeAttribute( 'data-mode-tab' );
     const modeTabContent = bannerCard.querySelector( '#mode' );
-    modeTabContent.id = `mode_${ bannerChar.imgName }`;
+    modeTabContent.id = `mode_${ charId }`;
 
     //Basic Info
     const costumeImgAvif = bannerCard.querySelector( '[ data-costume-image-avif ]' );
-    costumeImgAvif.srcset = `./public/images/avif/costumes/${ bannerChar.imgName }.avif`;
+    costumeImgAvif.srcset = `./public/images/avif/costumes/${ charId }.avif`;
     costumeImgAvif.removeAttribute( 'data-costume-image-avif' );
     /** @type { HTMLImageElement } */
     const costumeImg = bannerCard.querySelector( '[ data-costume-image ]' );
-    costumeImg.src = `./public/images/costumes/${ bannerChar.imgName }.png`;
-    costumeImg.alt = bannerChar.imgName;
+    costumeImg.src = `./public/images/costumes/${ charId }.png`;
+    costumeImg.alt = charId;
     costumeImg.title = bannerChar.costumeName;
     costumeImg.removeAttribute( 'data-costume-image' );
 
@@ -211,15 +178,16 @@ async function createBannerCards( bannerData, utils ) {
     const timeLeftLine = bannerCard.querySelector( '[ data-banner-time-left ]' );
     const [ days, hours, minutes, seconds ] = calcTimeLeftOnBanner( endDate );
     if ( days < 0 || hours < 0 || minutes < 0 || seconds < 0 ) {
-      removeTldrContainerElement( bannerChar.imgName );
+      removeTldrContainerElement( charId );
       continue;
     }
     if ( checkBannerStarted( startDate ) ) {
       timeLeftLine.append( `Banner didn${ String.fromCharCode( 39 ) }t start yet!` ); //39 -> '
     } else {
       const timeLeftContainer = getTimeLeftSpan( [ days, hours, minutes, seconds ] );
-      timeLeftContainer.dataset.endDate = bannerChar.endDate;
       timeLeftLine.append( 'Banner ends in ', timeLeftContainer, ' !' );
+
+      addBannerTimerListener( endDate, charId, timeLeftContainer );
     }
     timeLeftLine.removeAttribute( 'data-banner-time-left' );
 
@@ -244,18 +212,18 @@ async function createBannerCards( bannerData, utils ) {
 
     //Modes
     const bannerCharModeSuggestions = bannerChar.modes;
-    fillModeRatingTable( bannerCard, modeArray, modeRatings, bannerCharModeSuggestions, bannerChar.imgName );
+    fillModeRatingTable( bannerCard, modeArray, modeRatings, bannerCharModeSuggestions, charId );
 
     container.appendChild( bannerCard );
 
     const shortcutOptionSmall = document.createElement( 'option' );
     shortcutOptionSmall.textContent = `${ bannerChar.costumeName } ${ bannerChar.charName }`;
-    shortcutOptionSmall.value = bannerChar.imgName;
+    shortcutOptionSmall.value = charId;
     shortcutContainerSmall.append( shortcutOptionSmall );
 
     const shortcutOptionBig = document.createElement( 'option' );
     shortcutOptionBig.textContent = `${ bannerChar.costumeName } ${ bannerChar.charName }`;
-    shortcutOptionBig.value = bannerChar.imgName;
+    shortcutOptionBig.value = charId;
     shortcutContainerBig.append( shortcutOptionBig );
   }
 
@@ -280,6 +248,27 @@ function createRoleBadges( container, roleArray, roles ) {
 
 ///////////////////////////////////////////////////////////////////////////////////////////////////////////////////////
 
+function addBannerTimerListener( endDate, charId, timeContainer ) {
+  const controller = new AbortController();
+  bannerTimerEventTarget.addEventListener( "updateBannerTimer", () => {
+    const [ d, h, m, s ] = calcTimeLeftOnBanner( endDate )
+
+    if( d < 0 || h < 0 || m < 0 || s < 0 ) {
+    const card = document.querySelector( `section[id=${ charId }]` );
+    card.remove();
+    removeTldrContainerElement( charId )
+    controller.abort();
+    return;
+    }
+    timeContainer.textContent = createTimeLeftString( [ d, h, m, s ] );
+  }, {
+    signal: controller.signal
+  } );
+}
+
+
+///////////////////////////////////////////////////////////////////////////////////////////////////////////////////////
+
 function getBannerPeriodeLocalTimeString( start, end ) {
   if( TEMPORAL_SUPPORTED ) {
     return `${ start.toLocaleDateString() } ${ String.fromCharCode( 8212 ) } ${ end.toPlainDate().toLocaleString() }`;
@@ -287,11 +276,15 @@ function getBannerPeriodeLocalTimeString( start, end ) {
   return `${ start.toLocaleDateString() } ${ String.fromCharCode( 8212 ) } ${ end.toLocaleDateString() }`;
 }
 
+
 ///////////////////////////////////////////////////////////////////////////////////////////////////////////////////////
 
 function checkBannerStarted( start ) {
   return ( start.getTime() - new Date().getTime() ) > 0;
 }
+
+
+///////////////////////////////////////////////////////////////////////////////////////////////////////////////////////
 
 function getTimeLeftSpan( [ days, hours, minutes, seconds ] ) {
   let textColor = 'text-teal';
@@ -343,15 +336,12 @@ function calcTimeLeftOnBanner( end ) {
 ///////////////////////////////////////////////////////////////////////////////////////////////////////////////////////
 
 function createTimeLeftString( [ days, hours, minutes, seconds ] ) {
-  const daysLeft = String( days ).padStart( 2, '0' );
+  const daysLeft = days? `${ String( days ).padStart( 2, '0' ) } D : ` : '';
   const hoursLeft = String( hours ).padStart( 2, '0' );
   const minutesLeft = String( minutes ).padStart( 2, '0' );
   const secondsLeft = String( seconds ).padStart( 2, '0' );
 
-  if ( days === 0 ) {
-    return `${ hoursLeft } h : ${ minutesLeft } min : ${ secondsLeft } sec`;
-  }
-  return `${ daysLeft } D : ${ hoursLeft } h : ${ minutesLeft } min : ${ secondsLeft } sec`;
+  return `${ daysLeft }${ hoursLeft } h : ${ minutesLeft } min : ${ secondsLeft } sec`;
 }
 
 
@@ -481,31 +471,24 @@ function fillModeRatingTable( bannerCard, modeArray, modeRatings, costumeRatings
   }
 }
 
+
 ///////////////////////////////////////////////////////////////////////////////////////////////////////////////////////
 
-function initTimeLeftInterval() {
-  const msUntilNextSec = 1000 - new Date().getMilliseconds();
+function setupBannerTimerInterval() {
+  if( timeLeftUpdateInterval ) {
+    return;
+  }
 
+  const delay = 1000 - new Date().getMilliseconds();
   setTimeout( () => {
-    updateBannerTimeLeft();
-    timeLeftUpdateInterval = setInterval( updateBannerTimeLeft, 1000 );
-  }, msUntilNextSec );
-}
 
+    const event = new CustomEvent( 'updateBannerTimer' );
+    bannerTimerEventTarget.dispatchEvent( event );
+    timeLeftUpdateInterval = setInterval( () => {
+      bannerTimerEventTarget.dispatchEvent( event );
+    }, 1000 );
 
-///////////////////////////////////////////////////////////////////////////////////////////////////////////////////////
-
-function updateBannerTimeLeft() {
-  document.querySelectorAll( '[ data-end-date ]' ).forEach( element => {
-    let endDate = null;
-    if( TEMPORAL_SUPPORTED ) {
-      endDate = Temporal.PlainDateTime.from( element.dataset.endDate.replace( 'Z', '' ) ).toZonedDateTime( 'UTC' );
-    } else {
-      endDate = new Date( element.dataset.endDate );
-    }
-    const timeArray = calcTimeLeftOnBanner( endDate );
-    element.textContent =  createTimeLeftString( timeArray );
-  } );
+  }, delay );
 }
 
 
@@ -523,6 +506,10 @@ async function init() {
 
   createBannerCards( jsonData[ 'banner' ], utils );
 
-  initTimeLeftInterval();
+  setupBannerTimerInterval();
 }
+
+
+///////////////////////////////////////////////////////////////////////////////////////////////////////////////////////
+
 init();
