@@ -178,9 +178,25 @@
                         <div class="w-100">
                           <ul class="list-unstyled">
                             <li class="pb-1"><span data-role><b>Role - </b></span></li>
-                            <li><span><b>Element - </b><img data-property loading="lazy" width="32px" height="32px"></span></li>
+                            <li>
+                              <span>
+                                <b>Element - </b>
+                                <picture>
+                                  <source data-element-avif width="32px" height="32px" type="image/avif" />
+                                  <img data-element-png width="32px" height="32px" loading="lazy">
+                                </picture>
+                              </span>
+                            </li>
                             <li><b data-dmg-type><span class="text-light">Damage Type - </span></b></li>
-                            <li class="pt-1"><span><b>Burst - </b><img data-burst loading="lazy" width="32px" height="32px"></span></li>
+                            <li class="pt-1">
+                              <span>
+                                <b>Burst - </b>
+                                <picture>
+                                  <source data-burst-avif width="32px" height="32px" type="image/avif" />
+                                  <img data-burst-png width="32px" height="32px" loading="lazy">
+                                </picture>
+                              </span>
+                            </li>
                             <br>
                             <li data-banner-periode></li>
                             <li data-banner-time-left></li>

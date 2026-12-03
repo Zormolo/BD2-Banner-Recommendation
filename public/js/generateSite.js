@@ -143,12 +143,15 @@ async function createBannerCards( bannerData, utils ) {
     createRoleBadges( roleLine, costumeRoles, bannerChar.roles );
     roleLine.removeAttribute( 'data-role' );
 
-    const propertyImg = bannerCard.querySelector( '[ data-property ]' );
     const element = dmgAtt?.element || 'neutral';
-    propertyImg.src = `./public/images/${ element }.png`;
-    propertyImg.alt = element;
-    propertyImg.title = element;
-    propertyImg.removeAttribute( 'data-property' );
+    const elementAvif = bannerCard.querySelector( '[ data-element-avif ]' );
+    elementAvif.srcset = `./public/images/avif/${ element }.avif`;
+    elementAvif.removeAttribute( 'data-element-avif' );
+    const elementPng = bannerCard.querySelector( '[ data-element-png ]' );
+    elementPng.src = `./public/images/${ element }.png`;
+    elementPng.alt = element;
+    elementPng.title = element;
+    elementPng.removeAttribute( 'data-element-png' );
 
     const dmgTypeLine = bannerCard.querySelector( '[ data-dmg-type ]' );
     const dmgType = dmgAtt?.dmgType || 'None';
@@ -157,12 +160,15 @@ async function createBannerCards( bannerData, utils ) {
     dmgTypeLine.classList.add( `text-${ dmgType.toLowerCase() }` );
     dmgTypeLine.removeAttribute( 'data-dmg-type' );
 
-    const burstImg = bannerCard.querySelector( '[ data-burst ]' );
-    const burstImgName = bannerChar.burst? 'burst': 'no_burst';
-    burstImg.src = `./public/images/${ burstImgName }.png`;
-    burstImg.alt = burstImgName;
-    burstImg.title = burstImgName.replace( '_', ' ' );
-    burstImg.removeAttribute( 'data-burst' );
+    const burstStatusName = bannerChar.burst? 'burst': 'no_burst';
+    const burstStatusAvif = bannerCard.querySelector( '[ data-burst-png ]' );
+    burstStatusAvif.srcset = `./public/images/avif/${ burstStatusName }.avif`;
+    burstStatusAvif.removeAttribute( 'data-burst-avif' );
+    const burstStatusPng = bannerCard.querySelector( '[ data-burst-png ]' );
+    burstStatusPng.src = `./public/images/${ burstStatusName }.png`;
+    burstStatusPng.alt = burstStatusName;
+    burstStatusPng.title = burstStatusName.replace( '_', ' ' );
+    burstStatusPng.removeAttribute( 'data-burst-png' );
 
     const startDate = new Date( Date.parse( bannerChar.startDate ) );
     let endDate = null;

@@ -110,12 +110,15 @@ function createCostumeRecCards( costumeList, utils ) {
 
     const dmgAtt = damageAttributes[ costume.dmgAtt ];
 
-    const propertyImg = costumeCard.querySelector( '[ data-property ]' );
     const element = dmgAtt?.element || 'neutral';
-    propertyImg.src = `./public/images/${ element }.png`;
-    propertyImg.alt = element;
-    propertyImg.title = element;
-    propertyImg.removeAttribute( 'data-property' );
+    const elementAvif = costumeCard.querySelector( '[ data-element-avif ]' );
+    elementAvif.srcset = `./public/images/avif/${ element }.avif`;
+    elementAvif.removeAttribute( 'data-element-avif' );
+    const elementPng = costumeCard.querySelector( '[ data-element-png ]' );
+    elementPng.src = `./public/images/${ element }.png`;
+    elementPng.alt = element;
+    elementPng.title = element;
+    elementPng.removeAttribute( 'data-element-png' );
 
     const dmgTypeLine = costumeCard.querySelector( '[ data-dmg-type ]' );
     const dmgType = dmgAtt?.dmgType || 'None';
@@ -124,12 +127,15 @@ function createCostumeRecCards( costumeList, utils ) {
     dmgTypeLine.classList.add( `text-${ dmgType.toLowerCase() }` );
     dmgTypeLine.removeAttribute( 'data-dmg-type' );
 
-    const burstImg = costumeCard.querySelector( '[ data-burst ]' );
-    const burstImgName = rec.burst? 'burst': 'no_burst';
-    burstImg.src = `./public/images/${ burstImgName }.png`;
-    burstImg.alt = burstImgName;
-    burstImg.title = burstImgName.replace( '_', ' ' );
-    burstImg.removeAttribute( 'data-burst' );
+    const burstStatusName = rec.burst? 'burst': 'no_burst';
+    const burstStatusAvif = costumeCard.querySelector( '[ data-burst-png ]' );
+    burstStatusAvif.srcset = `./public/images/avif/${ burstStatusName }.avif`;
+    burstStatusAvif.removeAttribute( 'data-burst-avif' );
+    const burstStatusPng = costumeCard.querySelector( '[ data-burst-png ]' );
+    burstStatusPng.src = `./public/images/${ burstStatusName }.png`;
+    burstStatusPng.alt = burstStatusName;
+    burstStatusPng.title = burstStatusName.replace( '_', ' ' );
+    burstStatusPng.removeAttribute( 'data-burst-png' );
 
     const startDate = new Date( Date.parse( rec.startDate ) );
     const endDate = new Date( Date.parse( rec.endDate ) );
