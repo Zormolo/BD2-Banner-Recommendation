@@ -169,6 +169,7 @@
       "fh": "Good",
       "ln": "Niche",
       "tos": "Niche",
+      "mw": "Meta",
       "gc": "Meta",
       "gen": "Niche"
     }
@@ -299,9 +300,9 @@
       "fh": "Meta",
       "ln": "Bad",
       "tos": "Good",
-      "mw": "Mid",
+      "mw": "Niche",
       "gc": "Bad",
-      "gen": "Mid"
+      "gen": "Niche"
     }
   },
   "beachside_angel": {
@@ -402,11 +403,11 @@
     "modes": {
       "gr": "Meta",
       "fh": "Meta",
-      "ln": "Mid",
+      "ln": "Niche",
       "tos": "Good",
-      "mw": "—",
-      "gc": "—",
-      "gen": "Decent"
+      "mw": "Niche",
+      "gc": "Niche",
+      "gen": "Good"
     }
   },
   "bittersweet_bunny": {
@@ -551,7 +552,7 @@
       "fh": "Good",
       "ln": "Bad",
       "tos": "Bad",
-      "mw": "Mid",
+      "mw": "Niche",
       "gc": "Niche",
       "gen": "Bad"
     }
@@ -656,7 +657,7 @@
       "gr": "Niche",
       "fh": "Niche",
       "ln": "Good",
-      "tos": "Mid",
+      "tos": "Niche",
       "mw": "Good",
       "gc": "Good",
       "gen": "Bad"
@@ -730,7 +731,7 @@
     "modes": {
       "gr": "Good",
       "fh": "Good",
-      "ln": "Mid",
+      "ln": "Niche",
       "tos": "Good",
       "mw": "Good",
       "gc": "Niche",
@@ -947,8 +948,8 @@
       "Rare usage outside of Last Night"
     ],
     "modes": {
-      "gr": "Decent",
-      "fh": "Decent",
+      "gr": "Niche",
+      "fh": "Niche",
       "ln": "Meta",
       "tos": "Niche",
       "mw": "Bad",
@@ -1118,12 +1119,12 @@
     ],
     "modes": {
       "gr": "Meta",
-      "fh": "Excellent / Meta",
-      "ln": "Not usable",
-      "tos": "Niche / Not usable",
-      "mw": "Should not be usable",
-      "gc": "Should not be usable",
-      "gen": "Bad / Extremely niche"
+      "fh": "Meta",
+      "ln": "Bad",
+      "tos": "Niche",
+      "mw": "Bad",
+      "gc": "Bad",
+      "gen": "Bad"
     }
   },
   "maid_bikini": {
@@ -1321,7 +1322,7 @@
     "modes": {
       "gr": "Niche",
       "fh": "Niche",
-      "ln": "Mid",
+      "ln": "Niche",
       "tos": "Niche",
       "mw": "Good",
       "gc": "Good",
@@ -1366,10 +1367,10 @@
     "modes": {
       "gr": "Good",
       "fh": "Good",
-      "ln": "Mid",
-      "tos": "Mid",
+      "ln": "Niche",
+      "tos": "Niche",
       "mw": "Niche",
-      "gc": "Mid",
+      "gc": "Niche",
       "gen": "Niche"
     }
   },
@@ -1564,11 +1565,11 @@
     "modes": {
       "gr": "Meta",
       "fh": "Meta",
-      "ln": "Mid",
+      "ln": "Niche",
       "tos": "Good",
       "mw": "Bad",
       "gc": "Bad",
-      "gen": "Mid"
+      "gen": "Niche"
     }
   },
   "onsen_manager": {
@@ -1793,7 +1794,7 @@
       "gr": "Bad",
       "fh": "Bad",
       "ln": "Bad",
-      "tos": "Mid",
+      "tos": "Niche",
       "mw": "Good",
       "gc": "Good",
       "gen": "Bad"
@@ -1857,7 +1858,7 @@
       "gr": "Niche",
       "fh": "Niche",
       "ln": "Meta",
-      "tos": "Mid",
+      "tos": "Niche",
       "mw": "Bad",
       "gc": "Niche",
       "gen": "Niche"
@@ -1889,8 +1890,8 @@
       "fh": "Meta",
       "ln": "Good",
       "tos": "Meta",
-      "mw": "-",
-      "gc": "-",
+      "mw": "Bad",
+      "gc": "Bad",
       "gen": "Meta"
     }
   },
@@ -1973,7 +1974,7 @@
       "tos": "Niche",
       "mw": "Niche",
       "gc": "Good",
-      "gen": "Mid"
+      "gen": "Niche"
     }
   },
   "robin_hood": {
@@ -2003,8 +2004,8 @@
       "fh": "Meta",
       "ln": "Good",
       "tos": "Niche",
-      "mw": "Decent",
-      "gc": "Mid",
+      "mw": "Good",
+      "gc": "Niche",
       "gen": "Niche"
     }
   },
@@ -2118,8 +2119,8 @@
       "fh": "Meta",
       "ln": "Bad",
       "tos": "Niche",
-      "mw": "—",
-      "gc": "—",
+      "mw": "Bad",
+      "gc": "Bad",
       "gen": "Niche"
     }
   },
@@ -2184,8 +2185,8 @@
       "gr": "Good",
       "fh": "Good",
       "ln": "Meta",
-      "tos": "Mid",
-      "mw": "Mid",
+      "tos": "Niche",
+      "mw": "Niche",
       "gc": "Good",
       "gen": "Good"
     }
@@ -2217,10 +2218,10 @@
     "modes": {
       "gr": "Good",
       "fh": "Good",
-      "ln": "Mid",
+      "ln": "Niche",
       "tos": "Niche",
       "mw": "Bad",
-      "gc": "Mid",
+      "gc": "Niche",
       "gen": "Niche"
     }
   },
@@ -2285,9 +2286,9 @@
     "modes": {
       "gr": "Meta",
       "fh": "Meta",
-      "ln": "",
+      "ln": "Meta",
       "tos": "Niche",
-      "mw": "",
+      "mw": "Niche",
       "gc": "Niche",
       "gen": "Niche"
     }
@@ -2382,7 +2383,9 @@
       "gr": "Bad",
       "fh": "Bad",
       "ln": "Bad",
-      "tos": "Mid",
+      "tos": "Niche",
+      "mw": "Good",
+      "gc": "Niche",
       "gen": "Niche"
     }
   },
