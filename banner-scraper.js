@@ -365,10 +365,10 @@ function checkYear( date, dateString,  publishDate ) {
 
 function checkForMissingImgFiles( bannerArray = null ) {
   if( !bannerArray ) {
-    const recFileData = fs.readFileSync( path.join( 'public', 'json', 'data.json' ) );
+    const recFileData = fs.readFileSync( path.join( 'public', 'json', 'currentBanner_data.json' ) );
     bannerArray = ( JSON.parse( recFileData ) ).banner;
     if( !bannerArray ) {
-      console.log( makeStrColored( '[Error] data.json could not be loaded properly!' ) );
+      console.log( makeStrColored( '[Error] currentBanner_data.json could not be loaded properly!' ) );
       return;
     }
   }
@@ -429,11 +429,11 @@ function copyCostumeFiles( missingPngFileNames ) {
 ///////////////////////////////////////////////////////////////////////////////////////////////////////////////////////
 
 function addBannersToDataFile( bannerArray ) {
-  const dataJSON = JSON.parse( fs.readFileSync( path.join( 'public', 'json', 'data.json' ) ) );
+  const dataJSON = JSON.parse( fs.readFileSync( path.join( 'public', 'json', 'currentBanner_data.json' ) ) );
   for( const banner of bannerArray ) {
     if( dataJSON.banner.every( dataBanner => { return banner.imgName !== dataBanner.imgName } ) ) {
       dataJSON.banner.push( banner );
-      console.log( makeStrColored( `${ banner.costumeName } ${ banner.charName } - Banner was added to data.json`, COLORS.PURPLE ) );
+      console.log( makeStrColored( `${ banner.costumeName } ${ banner.charName } - Banner was added to currentBanner_data.json`, COLORS.PURPLE ) );
     }
   }
 
@@ -454,7 +454,7 @@ function addBannersToDataFile( bannerArray ) {
   dataJSON.banner = dataJSON.banner.filter( dataBanner => {
     const isDated = new Date( dataBanner.endDate ).getTime() - new Date().getTime() < 0;
     if ( isDated ) {
-      console.log( makeStrColored( `Removing ${ dataBanner.costumeName } ${ dataBanner.charName } - Banner from data.json! Reason: Banner Ended`, COLORS.YELLOW ) );
+      console.log( makeStrColored( `Removing ${ dataBanner.costumeName } ${ dataBanner.charName } - Banner from currentBanner_data.json! Reason: Banner Ended`, COLORS.YELLOW ) );
       dataJSON.tldr = dataJSON.tldr.filter( step => step.id !== dataBanner.imgName );
       removedBanners.push( dataBanner )
     }
@@ -463,7 +463,7 @@ function addBannersToDataFile( bannerArray ) {
 
   addBannersToArchive( removedBanners );
   checkForMissingImgFiles( dataJSON.banner );
-  fs.writeFileSync( path.join( 'public', 'json', 'data.json' ), JSON.stringify( dataJSON, null, 2 ) );
+  fs.writeFileSync( path.join( 'public', 'json', 'currentBanner_data.json' ), JSON.stringify( dataJSON, null, 2 ) );
 }
 
 ///////////////////////////////////////////////////////////////////////////////////////////////////////////////////////
@@ -496,7 +496,7 @@ function addBannersToArchive( removedBanners ) {
 ///////////////////////////////////////////////////////////////////////////////////////////////////////////////////////
 
 function formatRecs() {
-  const filePath = path.join( 'public', 'json', 'data.json' );
+  const filePath = path.join( 'public', 'json', 'currentBanner_data.json' );
   const dataJSON = JSON.parse( fs.readFileSync( filePath ) );
   fs.writeFileSync( filePath, JSON.stringify( dataJSON, null, 2 ) );
 }
@@ -533,7 +533,7 @@ function showHelp() {
   helpString += 'node .\\banner-scraper.js [ARGUMENT]\n';
   helpString += 'ARGUMENT-OPTIONS:\n';
   helpString += '\t--format-archive     | --fa  : Format archive_data.json\n';
-  helpString += '\t--format-recs        | --fr  : Format data.json\n';
+  helpString += '\t--format-recs        | --fr  : Format currentBanner_data.json\n';
   helpString += '\t--copy-costume-file  | --ccf : Check missing costume image files and copy them\n';
   helpString += '\t--help               | --h   : Show help';
   console.log( helpString );

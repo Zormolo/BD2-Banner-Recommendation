@@ -502,7 +502,7 @@ function setupBannerTimerInterval() {
 
 async function init() {
   const [ jsonData, utils ] = await Promise.all( [
-    fetch( './public/json/data.json' ).then( res => res.json() ),
+    fetch( './public/json/currentBanner_data.json' ).then( res => res.json() ),
     fetch( './public/json/utils.json' ).then( res => res.json() )
   ] );
 
