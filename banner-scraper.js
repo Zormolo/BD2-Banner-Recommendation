@@ -12,13 +12,20 @@ const ONE_DAY_IN_MS = 86400000;
 const NEWS_LOOKBACK_DAYS = 30;
 const LOOKBACK_DAYS_IN_MS = NEWS_LOOKBACK_DAYS * ONE_DAY_IN_MS;
 
-const COLORS = {
-  GREEN: '\x1b[32m',
-  RED: '\x1b[31m',
-  PURPLE: '\x1b[35m',
-  YELLOW: '\x1b[33m',
-  MINT: '\x1b[38;5;6m'
-};
+const MessageType = Object.freeze ( {
+  Error: 0,
+  Warning: 1,
+  Info: 2,
+  Success: 3
+} );
+
+const COLOR = Object.freeze ( {
+  Green: '\x1b[32m',
+  Red: '\x1b[31m',
+  Purple: '\x1b[35m',
+  Yellow: '\x1b[33m',
+  Mint: '\x1b[38;5;6m'
+} );
 
 const DUPLICATED_COSTUME_NAMES = [
   'pool_party',
@@ -68,7 +75,7 @@ const MULTIPART_CHAR_NAME = [
 ///////////////////////////////////////////////////////////////////////////////////////////////////////////////////////
 
 async function init_scraper() {
-  console.log( '[INFO] Get data from browndust2.com/api' );
+   printMessage( 'Get data from browndust2.com/api', MessageType.Info );
   const res = await fetch( 'https://webapi.browndust2.com/api/notices?locale=en-us&category=inspection' );
   if( !res.ok ) {
     throw Error( makeStrColored( '[ERROR] Could not get data from browndust2.com/api!', COLORS.RED ) );
@@ -82,17 +89,16 @@ async function init_scraper() {
   }
 
   const inspectionFiltered = await filterInspection( inspections );
-  console.log( '[INFO] Got Data! Start Parsing...' );
+  printMessage( 'Recevied Data from API!', MessageType.Success );
+  printMessage( 'Start parsing recevied data...', MessageType.Info );
 
   const bannerInfoArray = extractBannerInfo( inspectionFiltered );
   cleanBannerStrings( bannerInfoArray );
   const bannerArray = buildBannerObjects( bannerInfoArray );
 
-  console.log( makeStrColored( '[INFO] Parsing complete! Write data to file...', COLORS.GREEN ) );
+  printMessage( 'Parsing of data complete!', MessageType.Success );
 
   addBannersToDataFile( bannerArray );
-
-  console.log( makeStrColored( '[INFO] DONE', COLORS.MINT ) );
 }
 
 
@@ -158,7 +164,6 @@ function extractBannerInfo( inspectionArray ) {
     } );
     bannerInfoArray.push( ...filteredSectionsWithPublishDate );
   }
-  // console.log( bannerInfoArray )
   return bannerInfoArray;
 }
 
@@ -368,7 +373,7 @@ function checkForMissingImgFiles( bannerArray = null ) {
     const recFileData = fs.readFileSync( path.join( 'public', 'json', 'currentBanner_data.json' ) );
     bannerArray = ( JSON.parse( recFileData ) ).banner;
     if( !bannerArray ) {
-      console.log( makeStrColored( '[Error] currentBanner_data.json could not be loaded properly!' ) );
+      printMessage( 'currentBanner_data.json could not be loaded properly!', MessageType.error );
       return;
     }
   }
@@ -376,15 +381,22 @@ function checkForMissingImgFiles( bannerArray = null ) {
   const avifFiles = fs.readdirSync( path.join( 'public', 'images', 'avif', 'costumes' ) );
 
   const missingPNG = [];
+  let foundMissingFile = false;
   for( const banner of bannerArray ) {
     if ( !avifFiles.includes( `${ banner.imgName }.avif` ) ) {
-      console.log( makeStrColored( `AVIF for ${ banner.costumeName } ${ banner.charName } is missing! Was looking for ${ banner.imgName }.avif`, COLORS.RED ) );
+      foundMissingFile = true;
+      printMessage( `AVIF for ${ banner.costumeName } ${ banner.charName } is missing! Was looking for ${ banner.imgName }.avif`, MessageType.Warning );
     }
     if ( !pngFiles.includes( `${ banner.imgName }.png` ) ) {
       const pngFileName = `${ banner.imgName }.png`;
+      foundMissingFile = true;
       missingPNG.push( pngFileName );
-      console.log( makeStrColored( `PNG for ${ banner.costumeName } ${ banner.charName } is missing!! Was looking for ${ pngFileName }`, COLORS.RED ) );
+      printMessage( `PNG for ${ banner.costumeName } ${ banner.charName } is missing!! Was looking for ${ pngFileName }`, MessageType.Warning );
     }
+  }
+
+  if( !foundMissingFile ) {
+    printMessage( 'All needed costume files were found!', MessageType.Info );
   }
   return missingPNG;
 }
@@ -400,7 +412,7 @@ function copyCostumeFiles( missingPngFileNames ) {
   for( const pngFileName of missingPngFileNames ) {
     const pngFilePath = path.join( pngSourcePath, pngFileName );
     if( !fs.existsSync( pngFilePath ) ) {
-      console.log( makeStrColored( `[ERROR] File "${ pngFileName }" doesnt exist in Download-Folder!`, COLORS.RED ) );
+      printMessage( `File "${ pngFileName }" doesnt exist in Download-Folder!`, MessageType.Error );
       continue;
     }
 
@@ -416,12 +428,12 @@ function copyCostumeFiles( missingPngFileNames ) {
       const pngFileTargetPath = path.join( pngTargetPath, pngFileName );
       fs.renameSync( pngFilePath, pngFileTargetPath );
 
-      console.log( makeStrColored( '[INFO] Missing Files found and copied!', COLORS.GREEN ) );
+      printMessage( 'Missing Files found and copied!', MessageType.Success );
       return;
     }
 
-    const errorMessage = `[ERROR] File "${ avifFileName }" still missing! magick exit code: ${ magickPngToAvif?.status }`;
-    console.log( makeStrColored( errorMessage, COLORS.RED ) );
+    const errorMessage = `File "${ avifFileName }" still missing! magick exit code: ${ magickPngToAvif?.status }`;
+    printMessage( errorMessage, MessageType.Error );
   }
 }
 
@@ -431,9 +443,9 @@ function copyCostumeFiles( missingPngFileNames ) {
 function addBannersToDataFile( bannerArray ) {
   const dataJSON = JSON.parse( fs.readFileSync( path.join( 'public', 'json', 'currentBanner_data.json' ) ) );
   for( const banner of bannerArray ) {
-    if( dataJSON.banner.every( dataBanner => { return banner.imgName !== dataBanner.imgName } ) ) {
+    if( dataJSON.banner.every( bannerData => { return banner.imgName !== bannerData.imgName } ) ) {
       dataJSON.banner.push( banner );
-      console.log( makeStrColored( `${ banner.costumeName } ${ banner.charName } - Banner was added to currentBanner_data.json`, COLORS.PURPLE ) );
+      printMessage( `${ banner.costumeName } ${ banner.charName } - Banner was added to currentBanner_data.json`, MessageType.Info );
     }
   }
 
@@ -454,7 +466,7 @@ function addBannersToDataFile( bannerArray ) {
   dataJSON.banner = dataJSON.banner.filter( dataBanner => {
     const isDated = new Date( dataBanner.endDate ).getTime() - new Date().getTime() < 0;
     if ( isDated ) {
-      console.log( makeStrColored( `Removing ${ dataBanner.costumeName } ${ dataBanner.charName } - Banner from currentBanner_data.json! Reason: Banner Ended`, COLORS.YELLOW ) );
+      printMessage( `Removing ${ dataBanner.costumeName } ${ dataBanner.charName } - Banner from currentBanner_data.json! Reason: Banner Ended`, MessageType.Warning );
       dataJSON.tldr = dataJSON.tldr.filter( step => step.id !== dataBanner.imgName );
       removedBanners.push( dataBanner )
     }
@@ -463,6 +475,8 @@ function addBannersToDataFile( bannerArray ) {
 
   addBannersToArchive( removedBanners );
   checkForMissingImgFiles( dataJSON.banner );
+
+  printMessage( 'Write parsed data to currentBanner_data.json...', MessageType.Info );
   fs.writeFileSync( path.join( 'public', 'json', 'currentBanner_data.json' ), JSON.stringify( dataJSON, null, 2 ) );
 }
 
@@ -476,6 +490,7 @@ function addBannersToArchive( removedBanners ) {
   const archiveJSON = JSON.parse( fs.readFileSync( path.join( 'public', 'json', 'archive_data.json' ) ) );
   for ( const bannerData of removedBanners ) {
     const key = bannerData[ 'imgName' ];
+    const hasArchiveKey = archiveJSON.hasOwnProperty( key );
     archiveJSON[ key ] = {
       "roles": bannerData[ 'roles' ],
       "burst": bannerData[ 'burst' ],
@@ -488,6 +503,8 @@ function addBannersToArchive( removedBanners ) {
       "cons": bannerData[ 'cons' ],
       "modes": bannerData[ 'modes' ]
     };
+    const message = `[${ key }] ${ bannerData.costumeName } ${ bannerData.charName } ${ hasArchiveKey? 'updated': 'added' }!`;
+    printMessage( message, MessageType.Info );
   }
   sortBannersInArchive( archiveJSON );
 }
@@ -496,8 +513,12 @@ function addBannersToArchive( removedBanners ) {
 ///////////////////////////////////////////////////////////////////////////////////////////////////////////////////////
 
 function formatRecs() {
+  printMessage( 'Loading currentBanner_data.json', MessageType.Info );
   const filePath = path.join( 'public', 'json', 'currentBanner_data.json' );
   const dataJSON = JSON.parse( fs.readFileSync( filePath ) );
+
+  printMessage( 'currentBanner_data.json formated!', MessageType.Success );
+  printMessage( 'Write currentBanner_data.json', MessageType.Info );
   fs.writeFileSync( filePath, JSON.stringify( dataJSON, null, 2 ) );
 }
 
@@ -514,13 +535,51 @@ function sortBannersInArchive( archiveJSON = null ) {
     return orderedObject;
   }, {} );
 
+  printMessage( 'Write archiveJson to archive_data.json...', MessageType.Info );
   fs.writeFileSync( path.join( 'public', 'json', 'archive_data.json' ), JSON.stringify( orderedArchiveJSON, null, 2 ) );
 }
 
 
 ///////////////////////////////////////////////////////////////////////////////////////////////////////////////////////
 
-function makeStrColored( str, color ) {
+function printMessage( message, messageType = null ) {
+  if( messageType === null ) {
+    printMessage( "No MessageType defined in function call!", MessageType.Error );
+    return;
+  }
+
+  let color = '';
+  let prefix = '';
+  switch( messageType ) {
+    case MessageType.Error:
+      color =  COLOR.Red;
+      prefix = "ERROR";
+      break;
+    case MessageType.Warning:
+      color =  COLOR.Yellow;
+      prefix = "WARNING";
+      break;
+    case MessageType.Info:
+      color =  COLOR.Mint;
+      prefix = "INFO";
+      break;
+    case MessageType.Success:
+      color =  COLOR.Green;
+      prefix = "SUCCESS";
+      break;
+    default:
+      printMessage( `Unknown MessageType "${ messageType }"!`, MessageType.Error );
+      break;
+  }
+
+  const fullMessage = `[${ prefix }] ${ message }`;
+  console.log( colorString( fullMessage, color ) );
+}
+
+
+///////////////////////////////////////////////////////////////////////////////////////////////////////////////////////
+
+function colorString( str, color ) {
   return `${ color }${ str }\x1b[0m`;
 }
 
@@ -563,7 +622,7 @@ function main() {
         showHelp();
         break;
       default:
-        console.log( makeStrColored( `[Error] Parameter "${ args[ 2 ] }" is unknown!`, COLORS.RED ) );
+        printMessage( `Parameter "${ args[ 2 ] }" is unknown!`, MessageType.Error );
         showHelp();
         return;
     }
@@ -571,7 +630,7 @@ function main() {
     init_scraper();
     return;
   } else {
-    console.log( makeStrColored( `[Error] Number of parameter is to high!`, COLORS.RED ) );
+    printMessage( `[Error] Number of parameter is to high!`, MessageType.Error );
     showHelp();
   }
 }
