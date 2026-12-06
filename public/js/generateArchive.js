@@ -1,116 +1,110 @@
-let timeLeftUpdateInterval = null;
-const timeLeftArray = [];
+function createBannerList( characterData, archiveRecommandedData, dmgAttributMapping ) {
+  const bannerList = [];
 
+  for ( const charName of Object.keys( characterData ) ) {
+    const charInfo = characterData[ charName ];
 
-///////////////////////////////////////////////////////////////////////////////////////////////////////////////////////
-
-function createCostumeList( characters, bannerRec ) {
-  const costumeList = [];
-
-  for ( const charName of Object.keys( characters ) ) {
-    const charInfo = characters[ charName ];
-
-    for ( const costumeName of charInfo.costumes ) {
+    for ( const costumeName of charInfo?.costumes ) {
       const imgNameOptions = [
         costumeName.toLowerCase(),
         `${ costumeName.toLowerCase() }_${ charName.toLowerCase() }`
       ];
-      let imgName = imgNameOptions.find( name => bannerRec[ name ] ?? '' );
-      let rec = bannerRec[ imgName ] || null;
+      const imgId = imgNameOptions.find( name => archiveRecommandedData[ name ] ?? '' );
+      const recommendationData = archiveRecommandedData[ imgId ] || null;
 
-      if ( rec ) {
-        delete bannerRec[ imgName ];
+      if ( !recommendationData ) {
+        continue;
+      }
+      delete archiveRecommandedData[ imgId ];
+
+      const dmgAttribute = dmgAttributMapping[ charInfo?.dmgAtt ] || null;
+      if( !dmgAttribute ) {
+        console.error( `${ costumeName } ${ charName } does not have a dmgAttribute!` );
       }
 
-      const costumeData = {
+      const burst = recommendationData?.burst || false;
+      delete recommendationData?.burst;
+
+      const bannerData = {
         charName: charName.replaceAll( '_', ' ' ),
         costumeName: costumeName.replaceAll( '_', ' ' ),
-        dmgAtt: charInfo.dmgAtt,
-        rec: rec || null,
-        imgName: imgName
+        element: dmgAttribute?.element || 'neutral',
+        dmgType: dmgAttribute?.dmgType || 'None',
+        burst: burst,
+        recommendationData: recommendationData || null,
+        imgId: imgId
       };
 
-      costumeList.push( costumeData );
+      bannerList.push( bannerData );
     }
 
   }
 
-  return costumeList;
+  if ( archiveRecommandedData.length > 0 ) {
+    console.error( 'Could not find matching ids for the following recommandations:' );
+    console.error( archiveRecommandedData );
+  }
+  return bannerList;
 }
 
 
 ///////////////////////////////////////////////////////////////////////////////////////////////////////////////////////
 
-function createCostumeRecCards( costumeList, utils ) {
+function createCostumeRecommandationCards( bannerList, utils ) {
   /** @type { HTMLDivElement } */
   const container = document.getElementById( 'main-container' );
 
   /** @type { HTMLTemplateElement } */
-  const template = document.getElementById( 'costumeCard' );
+  const template = document.querySelector( 'template' );
+  if ( !template ) {
+    throw Error( 'Query could not find template element!' );
+  }
+
+  const tabNames = [ 'basic', 'pac', 'mode' ];
 
   const costumeRoles = utils[ 'costumeRoles' ];
-  const damageAttributes = utils[ 'damageAttributes' ];
   const pullPriorityMap = utils[ 'pullPriority' ];
   const modeArray = [ 'gr', 'fh', 'ln', 'tos', 'mw', 'gc', 'gen' ];
   const modeRatings = utils[ 'modeRatings' ];
  
-  for ( const costume of costumeList ) {
+  for ( const bannerData of bannerList ) {
     const costumeCard = template.content.cloneNode( true );
 
-    const charId = costume.imgName;
-    const rec = costume.rec;
-    if ( !rec ) {
+    const [ charName, costumeName, element, dmgType, burst, recommendationData, imgId ] = Object.values( bannerData );
+    if ( !recommendationData ) {
+      console.error( `No recommandation for ${ costumeName } ${ charName } found!` );
       continue;
     }
 
     const section = costumeCard.querySelector( '[ data-char-banner-card ]' );
-    section.setAttribute( 'id', charId );
+    section.setAttribute( 'id', imgId );
     section.removeAttribute( 'data-char-banner-card' );
 
     //Tabs
-    const basicTab = costumeCard.querySelector( '[ data-basic-tab ]' );
-    basicTab.dataset.bsTarget = `#basic_${ charId }`;
-    basicTab.removeAttribute( 'data-basic-tab' );
-    const basicTabContent = costumeCard.querySelector( '#basic' );
-    basicTabContent.id = `basic_${ charId }`;
-
-    const pacTab = costumeCard.querySelector( '[ data-pac-tab ]' );
-    pacTab.dataset.bsTarget = `#pac_${ charId }`;
-    pacTab.removeAttribute( 'data-pac-tab' );
-    const pacTabContent = costumeCard.querySelector( '#pac' );
-    pacTabContent.id = `pac_${ charId }`;
-
-    const modeTab = costumeCard.querySelector( '[ data-mode-tab ]' );
-    modeTab.dataset.bsTarget = `#mode_${ charId }`;
-    modeTab.removeAttribute( 'data-mode-tab' );
-    const modeTabContent = costumeCard.querySelector( '#mode' );
-    modeTabContent.id = `mode_${ charId }`;
+    createTabs( costumeCard, tabNames, imgId );
 
     //Basic Info
     const costumeImgAvif = costumeCard.querySelector( '[ data-costume-image-avif ]' );
-    costumeImgAvif.srcset = `./public/images/avif/costumes/${ charId || 'nightmare_bunny' }.avif`;
+    costumeImgAvif.srcset = `./public/images/avif/costumes/${ imgId || 'nightmare_bunny' }.avif`;
     costumeImgAvif.removeAttribute( 'data-costume-image-avif' );
     /** @type { HTMLImageElement } */
     const costumeImg = costumeCard.querySelector( '[ data-costume-image ]' );
-    costumeImg.src = `./public/images/costumes/${ charId || 'nightmare_bunny' }.png`;
-    costumeImg.alt = charId;
-    costumeImg.title = costume.costumeName;
+    costumeImg.src = `./public/images/costumes/${ imgId || 'nightmare_bunny' }.png`;
+    costumeImg.alt = imgId;
+    costumeImg.title = costumeName;
     costumeImg.fetchPriority = 'high';
     costumeImg.removeAttribute( 'data-costume-image' );
 
     const cardTitle = costumeCard.querySelector( '[ data-banner-name ]' );
     const title = document.createElement( 'h1' );
-    title.textContent = `${ costume.costumeName } ${ costume.charName }`;
+    title.textContent = `${ costumeName } ${ charName }`;
     cardTitle.appendChild( title );
     cardTitle.removeAttribute( 'data-banner-name' );
 
     const roleLine = costumeCard.querySelector( '[ data-role ]' );
-    createRoleBadges( roleLine, costumeRoles, rec.roles );
+    createRoleBadges( roleLine, costumeRoles, recommendationData?.roles );
     roleLine.removeAttribute( 'data-role' );
 
-    const dmgAtt = damageAttributes[ costume.dmgAtt ];
-
-    const element = dmgAtt?.element || 'neutral';
     const elementAvif = costumeCard.querySelector( '[ data-element-avif ]' );
     elementAvif.srcset = `./public/images/avif/${ element }.avif`;
     elementAvif.removeAttribute( 'data-element-avif' );
@@ -121,13 +115,12 @@ function createCostumeRecCards( costumeList, utils ) {
     elementPng.removeAttribute( 'data-element-png' );
 
     const dmgTypeLine = costumeCard.querySelector( '[ data-dmg-type ]' );
-    const dmgType = dmgAtt?.dmgType || 'None';
     const dmgTypeText = document.createTextNode( dmgType );
     dmgTypeLine.appendChild( dmgTypeText );
     dmgTypeLine.classList.add( `text-${ dmgType.toLowerCase() }` );
     dmgTypeLine.removeAttribute( 'data-dmg-type' );
 
-    const burstStatusName = rec.burst? 'burst': 'no_burst';
+    const burstStatusName = burst? 'burst': 'no_burst';
     const burstStatusAvif = costumeCard.querySelector( '[ data-burst-png ]' );
     burstStatusAvif.srcset = `./public/images/avif/${ burstStatusName }.avif`;
     burstStatusAvif.removeAttribute( 'data-burst-avif' );
@@ -137,38 +130,51 @@ function createCostumeRecCards( costumeList, utils ) {
     burstStatusPng.title = burstStatusName.replace( '_', ' ' );
     burstStatusPng.removeAttribute( 'data-burst-png' );
 
-    const startDate = new Date( Date.parse( rec.startDate ) );
-    const endDate = new Date( Date.parse( rec.endDate ) );
+    const startDate = new Date( Date.parse( recommendationData?.startDate ) );
+    const endDate = new Date( Date.parse( recommendationData?.endDate ) );
     const periodeLine = costumeCard.querySelector( '[ data-banner-periode ]' );
-    const periodeText = document.createTextNode( getBannerPeriodeLocalTimeString( startDate, endDate ) );
+    const periodeText = document.createTextNode( getBannerPeriodeLocalDateString( startDate, endDate ) );
     periodeLine.appendChild( periodeText );
     periodeLine.removeAttribute( 'data-banner-periode' );
 
     const breakpointsContainer = costumeCard.querySelector( '[ data-breakpoints ]' );
-    createBreakpoints( breakpointsContainer, rec.breakpoints );
+    createBreakpoints( breakpointsContainer, recommendationData?.breakpoints );
     breakpointsContainer.removeAttribute( 'data-breakpoints' );
 
     const pullRec = costumeCard.querySelector( '[ data-pull-rec ]' );
-    createPullRecommendation( pullRec, pullPriorityMap, rec.pullPriority, rec.pullReason );
+    createPullRecommendation( pullRec, pullPriorityMap, recommendationData?.pullPriority, recommendationData?.pullReason );
     pullRec.removeAttribute( 'data-pull-rec' );
 
     //Pros and Cons
     const pros = costumeCard.querySelector( '[ data-pros ]' );
-    addListElements( pros, rec.pros );
+    addListElements( pros, recommendationData?.pros );
     pros.removeAttribute( 'data-pros' );
 
     const cons = costumeCard.querySelector( '[ data-cons ]' );
-    addListElements( cons, rec.cons );
+    addListElements( cons, recommendationData?.cons );
     cons.removeAttribute( 'data-cons' );
 
     //Modes
-    const costumeModeRatings = rec.modes;
-    fillModeRatingTable( costumeCard, modeArray, modeRatings, costumeModeRatings, charId );
+    const costumeModeRatings = recommendationData?.modes;
+    fillModeRatingTable( costumeCard, modeArray, modeRatings, costumeModeRatings, imgId );
 
     container.appendChild( costumeCard );
   }
 
   template.remove();
+}
+
+
+///////////////////////////////////////////////////////////////////////////////////////////////////////////////////////
+
+function createTabs( costumeCard, tabNames, imgId ) {
+  for ( const tabName of tabNames ) {
+    const tab = costumeCard.querySelector( `[ data-${ tabName }-tab ]` );
+    tab.dataset.bsTarget = `#${ tabName }_${ imgId }`;
+    tab.removeAttribute( `data-${ tabName }-tab` );
+    const tabContent = costumeCard.querySelector( `#${ tabName }` );
+    tabContent.id = `${ tabName }_${ imgId }`;
+  }
 }
 
 
@@ -189,10 +195,8 @@ function createRoleBadges( container, roleArray, roles ) {
 
 ///////////////////////////////////////////////////////////////////////////////////////////////////////////////////////
 
-function getBannerPeriodeLocalTimeString( start, end ) {
-  return `
-    ${ start.toLocaleDateString() } ${ String.fromCharCode( 8212 ) } ${ end.toLocaleDateString() }
-  `;
+function getBannerPeriodeLocalDateString( start, end ) {
+  return `${ start.toLocaleDateString() } ${ String.fromCharCode( 8212 ) } ${ end.toLocaleDateString() }`;
 }
 
 ///////////////////////////////////////////////////////////////////////////////////////////////////////////////////////
@@ -231,7 +235,7 @@ function createBreakpoints( container, breakpoints ) {
 
     const breakpointComment = document.createElement( 'div' );
     breakpointComment.classList.add( 'col', 'text-start', 'align-content-center' );
-    breakpointComment.textContent = comment.replaceAll( '&rarr;', String.fromCharCode( '10230' ) );
+    breakpointComment.textContent = comment.replaceAll( '&rarr;', String.fromCharCode( 10230 ) );
 
     row.append( pictureCol, breakpointComment );
     listContainer.append( row );
@@ -315,20 +319,18 @@ function fillModeRatingTable( costumeCard, modeArray, modeRatings, costumeRating
 ///////////////////////////////////////////////////////////////////////////////////////////////////////////////////////
 
 async function init() {
-  const [ characters, archiveData, utils ] = await Promise.all( [
+  const [ characterData, archiveRecommandedData, utils ] = await Promise.all( [
     fetch( './public/json/char_info.json' ).then( res => res.json() ),
     fetch( './public/json/archive_data.json' ).then( res => res.json() ),
     fetch( './public/json/utils.json' ).then( res => res.json() )
   ] );
 
-  const s = performance.now();
-  const costumeList = createCostumeList( characters, archiveData );
+  const bannerList = createBannerList( characterData, archiveRecommandedData, utils[ 'damageAttributes' ] );
 
-  if ( Object.keys( archiveData ).length > 0 ) {
-    console.error( archiveData );
-  }
-
-  createCostumeRecCards( costumeList, utils );
-  console.log( ( performance.now() - s ) + " ms" )
+  createCostumeRecommandationCards( bannerList, utils );
 }
+
+
+///////////////////////////////////////////////////////////////////////////////////////////////////////////////////////
+
 init();
