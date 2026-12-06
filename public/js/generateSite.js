@@ -12,7 +12,7 @@ const TEMPORAL_SUPPORTED = "Temporal" in globalThis;
 
 function createTldr( dataArray ) {
   const container = document.querySelector( '[ data-tldr ]' );
-  const arrow = String.fromCharCode( '10230' );
+  const arrow = String.fromCharCode( 10230 );
 
   for( let i = 0; i < dataArray.length; ++i ) {
     const step = dataArray[ i ];
@@ -66,12 +66,15 @@ function addNotice( notice ) {
 
 ///////////////////////////////////////////////////////////////////////////////////////////////////////////////////////
 
-async function createBannerCards( bannerData, utils ) {
+async function createBannerList( recommendationList, utils ) {
   /** @type { HTMLDivElement } */
   const container = document.getElementById( 'main-container' );
 
   /** @type { HTMLTemplateElement } */
-  const template = document.getElementById( 'charBannerCard' );
+  const template = document.querySelector( 'template' );
+  if ( !template ) {
+    throw Error( 'Query could not find template element!' );
+  }
 
   /** @type { HTMLSelectElement } */
   const shortcutContainerSmall = document.querySelector( '[ data-shortcut-container-small ]' );
@@ -87,63 +90,49 @@ async function createBannerCards( bannerData, utils ) {
   } );
   shortcutContainerBig.removeAttribute( 'data-shortcut-container-big' );
 
+  const tabNames = [ 'basic', 'pac', 'mode' ];
+
   const costumeRoles = utils[ 'costumeRoles' ];
   const damageAttributes = utils[ 'damageAttributes' ];
   const pullPriorityMap = utils[ 'pullPriority' ];
   const modeArray = [ 'gr', 'fh', 'ln', 'tos', 'mw', 'gc', 'gen' ];
   const modeRatings = utils[ 'modeRatings' ];
 
-  for( const bannerChar of bannerData ) {
+  for( const recommandation of recommendationList ) {
     const bannerCard = template.content.cloneNode( true );
-    const charId = bannerChar.imgName;
+
+    const [ charName, dmgAtt, costumeName, roles, imgId, burst, startDateString, endDateString, breakpoints, pullPriority, pullReason, pros, cons, modes ] = Object.values( recommandation );
 
     const section = bannerCard.querySelector( '[ data-char-banner-card ]' );
-    section.setAttribute( 'id', charId );
+    section.setAttribute( 'id', imgId );
     section.removeAttribute( 'data-char-banner-card' );
 
     //Tabs
-    const basicTab = bannerCard.querySelector( '[ data-basic-tab ]' );
-    basicTab.dataset.bsTarget = `#basic_${ charId }`;
-    basicTab.removeAttribute( 'data-basic-tab' );
-    const basicTabContent = bannerCard.querySelector( '#basic' );
-    basicTabContent.id = `basic_${ charId }`;
-
-    const pacTab = bannerCard.querySelector( '[ data-pac-tab ]' );
-    pacTab.dataset.bsTarget = `#pac_${ charId }`;
-    pacTab.removeAttribute( 'data-pac-tab' );
-    const pacTabContent = bannerCard.querySelector( '#pac' );
-    pacTabContent.id = `pac_${ charId }`;
-
-    const modeTab = bannerCard.querySelector( '[ data-mode-tab ]' );
-    modeTab.dataset.bsTarget = `#mode_${ charId }`;
-    modeTab.removeAttribute( 'data-mode-tab' );
-    const modeTabContent = bannerCard.querySelector( '#mode' );
-    modeTabContent.id = `mode_${ charId }`;
+    createTabs( bannerCard, tabNames, imgId );
 
     //Basic Info
     const costumeImgAvif = bannerCard.querySelector( '[ data-costume-image-avif ]' );
-    costumeImgAvif.srcset = `./public/images/avif/costumes/${ charId }.avif`;
+    costumeImgAvif.srcset = `./public/images/avif/costumes/${ imgId }.avif`;
     costumeImgAvif.removeAttribute( 'data-costume-image-avif' );
     /** @type { HTMLImageElement } */
     const costumeImg = bannerCard.querySelector( '[ data-costume-image ]' );
-    costumeImg.src = `./public/images/costumes/${ charId }.png`;
-    costumeImg.alt = charId;
-    costumeImg.title = bannerChar.costumeName;
+    costumeImg.src = `./public/images/costumes/${ imgId }.png`;
+    costumeImg.alt = imgId;
+    costumeImg.title = costumeName;
     costumeImg.removeAttribute( 'data-costume-image' );
-
-    const dmgAtt = damageAttributes[ bannerChar.dmgAtt ];
 
     const cardTitle = bannerCard.querySelector( '[ data-banner-name ]' );
     const title = document.createElement( 'h1' );
-    title.textContent = `${ bannerChar.costumeName } ${ bannerChar.charName }`;
+    title.textContent = `${ costumeName } ${ charName }`;
     cardTitle.appendChild( title );
     cardTitle.removeAttribute( 'data-banner-name' );
 
     const roleLine = bannerCard.querySelector( '[ data-role ]' );
-    createRoleBadges( roleLine, costumeRoles, bannerChar.roles );
+    createRoleBadges( roleLine, costumeRoles, roles );
     roleLine.removeAttribute( 'data-role' );
 
-    const element = dmgAtt?.element || 'neutral';
+    const dmgAttribute = damageAttributes[ dmgAtt ];
+    const element = dmgAttribute?.element || 'neutral';
     const elementAvif = bannerCard.querySelector( '[ data-element-avif ]' );
     elementAvif.srcset = `./public/images/avif/${ element }.avif`;
     elementAvif.removeAttribute( 'data-element-avif' );
@@ -154,13 +143,13 @@ async function createBannerCards( bannerData, utils ) {
     elementPng.removeAttribute( 'data-element-png' );
 
     const dmgTypeLine = bannerCard.querySelector( '[ data-dmg-type ]' );
-    const dmgType = dmgAtt?.dmgType || 'None';
+    const dmgType = dmgAttribute?.dmgType || 'None';
     const dmgTypeText = document.createTextNode( dmgType );
     dmgTypeLine.appendChild( dmgTypeText );
     dmgTypeLine.classList.add( `text-${ dmgType.toLowerCase() }` );
     dmgTypeLine.removeAttribute( 'data-dmg-type' );
 
-    const burstStatusName = bannerChar.burst? 'burst': 'no_burst';
+    const burstStatusName = burst? 'burst': 'no_burst';
     const burstStatusAvif = bannerCard.querySelector( '[ data-burst-png ]' );
     burstStatusAvif.srcset = `./public/images/avif/${ burstStatusName }.avif`;
     burstStatusAvif.removeAttribute( 'data-burst-avif' );
@@ -170,12 +159,13 @@ async function createBannerCards( bannerData, utils ) {
     burstStatusPng.title = burstStatusName.replace( '_', ' ' );
     burstStatusPng.removeAttribute( 'data-burst-png' );
 
-    const startDate = new Date( Date.parse( bannerChar.startDate ) );
+    const startDate = new Date( Date.parse( startDateString ) );
     let endDate = null;
     if( TEMPORAL_SUPPORTED ) {
-      endDate = Temporal.PlainDateTime.from( bannerChar.endDate.replace( 'Z', '' ) ).toZonedDateTime( 'UTC' );
+      console.log( charName, typeof endDateString )
+      endDate = Temporal.PlainDateTime.from( endDateString.replace( 'Z', '' ) ).toZonedDateTime( 'UTC' );
     } else {
-      endDate = new Date( Date.parse( bannerChar.endDate ) );
+      endDate = new Date( Date.parse( endDateString ) );
     }
     const periodeLine = bannerCard.querySelector( '[ data-banner-periode ]' );
     const periodeText = document.createTextNode( getBannerPeriodeLocalTimeString( startDate, endDate ) );
@@ -184,7 +174,7 @@ async function createBannerCards( bannerData, utils ) {
     const timeLeftLine = bannerCard.querySelector( '[ data-banner-time-left ]' );
     const [ days, hours, minutes, seconds ] = calcTimeLeftOnBanner( endDate );
     if ( days < 0 || hours < 0 || minutes < 0 || seconds < 0 ) {
-      removeTldrContainerElement( charId );
+      removeTldrContainerElement( imgId );
       continue;
     }
     if ( checkBannerStarted( startDate ) ) {
@@ -193,47 +183,60 @@ async function createBannerCards( bannerData, utils ) {
       const timeLeftContainer = getTimeLeftSpan( [ days, hours, minutes, seconds ] );
       timeLeftLine.append( 'Banner ends in ', timeLeftContainer, ' !' );
 
-      addBannerTimerListener( endDate, charId, timeLeftContainer );
+      addBannerTimerListener( endDate, imgId, timeLeftContainer );
     }
     timeLeftLine.removeAttribute( 'data-banner-time-left' );
 
     const breakpointsContainer = bannerCard.querySelector( '[ data-breakpoints ]' );
-    if ( bannerChar.breakpoints[ 0 ].length > 0 ) {
-      createBreakpoints( breakpointsContainer, bannerChar.breakpoints );
+    if ( breakpoints[ 0 ].length > 0 ) {
+      createBreakpoints( breakpointsContainer, breakpoints );
     }
     breakpointsContainer.removeAttribute( 'data-breakpoints' );
 
     const pullRec = bannerCard.querySelector( '[ data-pull-rec ]' );
-    createPullRecommendation( pullRec, pullPriorityMap, bannerChar.pullPriority, bannerChar.pullReason );
+    createPullRecommendation( pullRec, pullPriorityMap, pullPriority, pullReason );
     pullRec.removeAttribute( 'data-pull-rec' );
 
     //Pros and Cons
-    const pros = bannerCard.querySelector( '[ data-pros ]' );
-    addListElements( pros, bannerChar.pros );
-    pros.removeAttribute( 'data-pros' );
+    const prosContainer = bannerCard.querySelector( '[ data-pros ]' );
+    addListElements( prosContainer, pros );
+    prosContainer.removeAttribute( 'data-pros' );
 
-    const cons = bannerCard.querySelector( '[ data-cons ]' );
-    addListElements( cons, bannerChar.cons );
-    cons.removeAttribute( 'data-cons' );
+    const consContainer = bannerCard.querySelector( '[ data-cons ]' );
+    addListElements( consContainer, cons );
+    consContainer.removeAttribute( 'data-cons' );
 
     //Modes
-    const bannerCharModeSuggestions = bannerChar.modes;
-    fillModeRatingTable( bannerCard, modeArray, modeRatings, bannerCharModeSuggestions, charId );
+    const bannerCharModeSuggestions = modes;
+    fillModeRatingTable( bannerCard, modeArray, modeRatings, bannerCharModeSuggestions, imgId );
 
     container.appendChild( bannerCard );
 
     const shortcutOptionSmall = document.createElement( 'option' );
-    shortcutOptionSmall.textContent = `${ bannerChar.costumeName } ${ bannerChar.charName }`;
-    shortcutOptionSmall.value = charId;
+    shortcutOptionSmall.textContent = `${ costumeName } ${ charName }`;
+    shortcutOptionSmall.value = imgId;
     shortcutContainerSmall.append( shortcutOptionSmall );
 
     const shortcutOptionBig = document.createElement( 'option' );
-    shortcutOptionBig.textContent = `${ bannerChar.costumeName } ${ bannerChar.charName }`;
-    shortcutOptionBig.value = charId;
+    shortcutOptionBig.textContent = `${ costumeName } ${ charName }`;
+    shortcutOptionBig.value = imgId;
     shortcutContainerBig.append( shortcutOptionBig );
   }
 
   template.remove();
+}
+
+
+///////////////////////////////////////////////////////////////////////////////////////////////////////////////////////
+
+function createTabs( costumeCard, tabNames, imgId ) {
+  for ( const tabName of tabNames ) {
+    const tab = costumeCard.querySelector( `[ data-${ tabName }-tab ]` );
+    tab.dataset.bsTarget = `#${ tabName }_${ imgId }`;
+    tab.removeAttribute( `data-${ tabName }-tab` );
+    const tabContent = costumeCard.querySelector( `#${ tabName }` );
+    tabContent.id = `${ tabName }_${ imgId }`;
+  }
 }
 
 
@@ -254,15 +257,15 @@ function createRoleBadges( container, roleArray, roles ) {
 
 ///////////////////////////////////////////////////////////////////////////////////////////////////////////////////////
 
-function addBannerTimerListener( endDate, charId, timeContainer ) {
+function addBannerTimerListener( endDate, imgId, timeContainer ) {
   const controller = new AbortController();
   bannerTimerEventTarget.addEventListener( "updateBannerTimer", () => {
     const [ d, h, m, s ] = calcTimeLeftOnBanner( endDate )
 
     if( d < 0 || h < 0 || m < 0 || s < 0 ) {
-    const card = document.querySelector( `section[id=${ charId }]` );
+    const card = document.querySelector( `section[id=${ imgId }]` );
     card.remove();
-    removeTldrContainerElement( charId )
+    removeTldrContainerElement( imgId )
     controller.abort();
     return;
     }
@@ -276,10 +279,8 @@ function addBannerTimerListener( endDate, charId, timeContainer ) {
 ///////////////////////////////////////////////////////////////////////////////////////////////////////////////////////
 
 function getBannerPeriodeLocalTimeString( start, end ) {
-  if( TEMPORAL_SUPPORTED ) {
-    return `${ start.toLocaleDateString() } ${ String.fromCharCode( 8212 ) } ${ end.toPlainDate().toLocaleString() }`;
-  }
-  return `${ start.toLocaleDateString() } ${ String.fromCharCode( 8212 ) } ${ end.toLocaleDateString() }`;
+  const endDateLocalString = TEMPORAL_SUPPORTED? end.toPlainDate().toLocaleString(): end.toLocaleDateString() ;
+  return `${ start.toLocaleDateString() } ${ String.fromCharCode( 8212 ) } ${ endDateLocalString }`;
 }
 
 
@@ -353,8 +354,8 @@ function createTimeLeftString( [ days, hours, minutes, seconds ] ) {
 
 ///////////////////////////////////////////////////////////////////////////////////////////////////////////////////////
 
-function removeTldrContainerElement( charId ) {
-  const result = document.querySelectorAll( `[ data-tldr-step=${ charId } ]` );
+function removeTldrContainerElement( imgId ) {
+  const result = document.querySelectorAll( `[ data-tldr-step=${ imgId } ]` );
   for ( const container of result ) {
     container.remove();
   }
@@ -397,7 +398,7 @@ function createBreakpoints( container, breakpoints ) {
 
     const breakpointComment = document.createElement( 'div' );
     breakpointComment.classList.add( 'col', 'text-start', 'align-content-center' );
-    breakpointComment.textContent = comment.replaceAll( '&rarr;', String.fromCharCode( '10230' ) );
+    breakpointComment.textContent = comment.replaceAll( '&rarr;', String.fromCharCode( 10230 ) );
 
     row.append( pictureCol, breakpointComment );
     listContainer.append( row );
@@ -501,16 +502,16 @@ function setupBannerTimerInterval() {
 ///////////////////////////////////////////////////////////////////////////////////////////////////////////////////////
 
 async function init() {
-  const [ jsonData, utils ] = await Promise.all( [
+  const [ recommandationData, utils ] = await Promise.all( [
     fetch( './public/json/currentBanner_data.json' ).then( res => res.json() ),
     fetch( './public/json/utils.json' ).then( res => res.json() )
   ] );
 
-  createTldr( jsonData[ 'tldr' ] );
+  createTldr( recommandationData[ 'tldr' ] );
 
   addNotice( utils[ 'notice' ] );
 
-  createBannerCards( jsonData[ 'banner' ], utils );
+  createBannerList( recommandationData[ 'banner' ], utils );
 
   setupBannerTimerInterval();
 }

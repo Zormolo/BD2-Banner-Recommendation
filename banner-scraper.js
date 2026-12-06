@@ -41,7 +41,7 @@ const BANNER_JSON_BLANC = {
   "dmgAtt": "",
   "costumeName": "",
   "roles": [],
-  "imgName": "",
+  "imgId": "",
   "burst": true,
   "startDate": "",
   "endDate": "",
@@ -228,10 +228,10 @@ function buildBannerObjects( bannerInfoArray ) {
     bannerJSONStruct.startDate = startDate;
     bannerJSONStruct.endDate = endDate;
 
-    const [ charName, costumeName, imgName ] = parseName( costumeString );
+    const [ charName, costumeName, imgId ] = parseName( costumeString );
     bannerJSONStruct.charName = charName;
     bannerJSONStruct.costumeName = costumeName;
-    bannerJSONStruct.imgName = imgName;
+    bannerJSONStruct.imgId = imgId;
 
     bannerArray.push( bannerJSONStruct );
   };
@@ -266,31 +266,23 @@ function parseName( costumeString ) {
   }
 
   let costumeName = '';
-  let imgName = '';
+  let imgId = '';
 
   costumeNameArray.forEach( ( costumeNamePart, index ) => {
     costumeName += costumeNamePart;
-    imgName += costumeNamePart.toLowerCase();
+    imgId += costumeNamePart.toLowerCase();
     if ( index === costumeNameArray.length - 1 ) {
       return;
     }
     costumeName += ' ';
-    imgName += '_';
+    imgId += '_';
   } );
 
-  imgName = checkForDulicateCostumeNames( imgName, charName );
-
-  return [ charName, costumeName, imgName ];
-}
-
-
-///////////////////////////////////////////////////////////////////////////////////////////////////////////////////////
-
-function checkForDulicateCostumeNames( imgName, charName ) {
-  if( DUPLICATED_COSTUME_NAMES.includes( imgName ) ) {
-    return `${ imgName }_${ charName.toLowerCase() }`;
+  if( DUPLICATED_COSTUME_NAMES.includes( imgId ) ) {
+    imgId += `_${ charName.toLowerCase() }`;
   }
-  return imgName;
+
+  return [ charName, costumeName, imgId ];
 }
 
 
@@ -383,12 +375,12 @@ function checkForMissingImgFiles( bannerArray = null ) {
   const missingPNG = [];
   let foundMissingFile = false;
   for( const banner of bannerArray ) {
-    if ( !avifFiles.includes( `${ banner.imgName }.avif` ) ) {
+    if ( !avifFiles.includes( `${ banner.imgId }.avif` ) ) {
       foundMissingFile = true;
-      printMessage( `AVIF for ${ banner.costumeName } ${ banner.charName } is missing! Was looking for ${ banner.imgName }.avif`, MessageType.Warning );
+      printMessage( `AVIF for ${ banner.costumeName } ${ banner.charName } is missing! Was looking for ${ banner.imgId }.avif`, MessageType.Warning );
     }
-    if ( !pngFiles.includes( `${ banner.imgName }.png` ) ) {
-      const pngFileName = `${ banner.imgName }.png`;
+    if ( !pngFiles.includes( `${ banner.imgId }.png` ) ) {
+      const pngFileName = `${ banner.imgId }.png`;
       foundMissingFile = true;
       missingPNG.push( pngFileName );
       printMessage( `PNG for ${ banner.costumeName } ${ banner.charName } is missing!! Was looking for ${ pngFileName }`, MessageType.Warning );
@@ -443,7 +435,7 @@ function copyCostumeFiles( missingPngFileNames ) {
 function addBannersToDataFile( bannerArray ) {
   const dataJSON = JSON.parse( fs.readFileSync( path.join( 'public', 'json', 'currentBanner_data.json' ) ) );
   for( const banner of bannerArray ) {
-    if( dataJSON.banner.every( bannerData => { return banner.imgName !== bannerData.imgName } ) ) {
+    if( dataJSON.banner.every( bannerData => { return banner.imgId !== bannerData.imgId } ) ) {
       dataJSON.banner.push( banner );
       printMessage( `${ banner.costumeName } ${ banner.charName } - Banner was added to currentBanner_data.json`, MessageType.Info );
     }
@@ -467,7 +459,7 @@ function addBannersToDataFile( bannerArray ) {
     const isDated = new Date( dataBanner.endDate ).getTime() - new Date().getTime() < 0;
     if ( isDated ) {
       printMessage( `Removing ${ dataBanner.costumeName } ${ dataBanner.charName } - Banner from currentBanner_data.json! Reason: Banner Ended`, MessageType.Warning );
-      dataJSON.tldr = dataJSON.tldr.filter( step => step.id !== dataBanner.imgName );
+      dataJSON.tldr = dataJSON.tldr.filter( step => step.id !== dataBanner.imgId );
       removedBanners.push( dataBanner )
     }
     return !isDated;
@@ -489,7 +481,7 @@ function addBannersToArchive( removedBanners ) {
 
   const archiveJSON = JSON.parse( fs.readFileSync( path.join( 'public', 'json', 'archive_data.json' ) ) );
   for ( const bannerData of removedBanners ) {
-    const key = bannerData[ 'imgName' ];
+    const key = bannerData[ 'imgId' ];
     const hasArchiveKey = archiveJSON.hasOwnProperty( key );
     archiveJSON[ key ] = {
       "roles": bannerData[ 'roles' ],

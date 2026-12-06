@@ -5,11 +5,11 @@ function createBannerList( characterData, archiveRecommandedData, dmgAttributMap
     const charInfo = characterData[ charName ];
 
     for ( const costumeName of charInfo?.costumes ) {
-      const imgNameOptions = [
+      const imgIdOptions = [
         costumeName.toLowerCase(),
         `${ costumeName.toLowerCase() }_${ charName.toLowerCase() }`
       ];
-      const imgId = imgNameOptions.find( name => archiveRecommandedData[ name ] ?? '' );
+      const imgId = imgIdOptions.find( name => archiveRecommandedData[ name ] ?? '' );
       const recommendationData = archiveRecommandedData[ imgId ] || null;
 
       if ( !recommendationData ) {

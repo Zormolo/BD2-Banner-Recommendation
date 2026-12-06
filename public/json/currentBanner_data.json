@@ -124,7 +124,7 @@
       "roles": [
         "DPS"
       ],
-      "imgName": "bittersweet_bunny",
+      "imgId": "bittersweet_bunny",
       "burst": true,
       "startDate": "2026-11-19T04:30:00.000Z",
       "endDate": "2026-12-16T23:50:00.000Z",
@@ -167,7 +167,8 @@
       "roles": [
         "Support"
       ],
-      "imgName": "shadow_bunny",
+      "imgId": "shadow_bunny",
+      "burst": false,
       "startDate": "2026-11-19T04:30:00.000Z",
       "endDate": "2026-12-16T23:50:00.000Z",
       "breakpoints": [
@@ -209,7 +210,7 @@
         "Self-Buffer",
         "Sub-DPS"
       ],
-      "imgName": "pure_santa",
+      "imgId": "pure_santa",
       "burst": true,
       "startDate": "2026-12-03T04:30:00.000Z",
       "endDate": "2026-12-30T23:50:00.000Z",
@@ -250,7 +251,7 @@
         "Chainer",
         "Sub-DPS"
       ],
-      "imgName": "miracle_santa",
+      "imgId": "miracle_santa",
       "burst": true,
       "startDate": "2026-12-03T04:30:00.000Z",
       "endDate": "2026-12-16T23:50:00.000Z",
@@ -286,7 +287,7 @@
       "roles": [
         "DPS"
       ],
-      "imgName": "reclaimed_destiny",
+      "imgId": "reclaimed_destiny",
       "burst": true,
       "startDate": "2026-12-03T04:30:00.000Z",
       "endDate": "2026-12-16T23:50:00.000Z",
@@ -329,7 +330,7 @@
         "Chainer",
         "Support"
       ],
-      "imgName": "robin_hood",
+      "imgId": "robin_hood",
       "burst": true,
       "startDate": "2026-12-03T04:30:00.000Z",
       "endDate": "2026-12-30T23:50:00.000Z",
@@ -367,7 +368,7 @@
         "Support",
         "Chainer"
       ],
-      "imgName": "retired_legend",
+      "imgId": "retired_legend",
       "burst": false,
       "startDate": "2026-12-03T04:30:00.000Z",
       "endDate": "2026-12-30T23:50:00.000Z",
@@ -413,7 +414,7 @@
         "DPS",
         "Chainer"
       ],
-      "imgName": "deal_snatcher",
+      "imgId": "deal_snatcher",
       "burst": false,
       "startDate": "2026-12-03T04:30:00.000Z",
       "endDate": "2026-12-30T23:50:00.000Z",
@@ -450,7 +451,7 @@
         "DPS",
         "Self-Buffer"
       ],
-      "imgName": "comeback_idol_yuri",
+      "imgId": "comeback_idol_yuri",
       "burst": true,
       "startDate": "2026-12-03T04:30:00.000Z",
       "endDate": "2026-12-30T23:50:00.000Z",
@@ -484,7 +485,7 @@
         "Sub-DPS",
         "Support"
       ],
-      "imgName": "nightmare_bunny",
+      "imgId": "nightmare_bunny",
       "burst": false,
       "startDate": "2026-12-03T04:30:00.000Z",
       "endDate": "2026-12-09T23:59:59.000Z",
