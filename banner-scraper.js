@@ -467,6 +467,8 @@ function addBannersToDataFile( bannerArray ) {
 
   addBannersToArchive( removedBanners );
   checkForMissingImgFiles( dataJSON.banner );
+  checkForArchiveRecommandations( dataJSON.banner );
+  checkForDmgAttribute( dataJSON.banner );
 
   printMessage( 'Write parsed data to currentBanner_data.json...', MessageType.Info );
   fs.writeFileSync( path.join( 'public', 'json', 'currentBanner_data.json' ), JSON.stringify( dataJSON, null, 2 ) );
@@ -499,6 +501,54 @@ function addBannersToArchive( removedBanners ) {
     printMessage( message, MessageType.Info );
   }
   sortBannersInArchive( archiveJSON );
+}
+
+
+///////////////////////////////////////////////////////////////////////////////////////////////////////////////////////
+
+function checkForArchiveRecommandations( bannerList ) {
+  const archiveJSON = JSON.parse( fs.readFileSync( path.join( 'public', 'json', 'archive_data.json' ) ) );
+  for( const banner of bannerList ) {
+    const key = banner[ 'imgId' ];
+    const hasEntry = archiveJSON.hasOwnProperty( key );
+
+    if( hasEntry && !banner[ 'pullReason' ] ) {
+      banner[ 'roles' ] = archiveJSON[ key ][ 'roles' ] || [];
+      banner[ 'burst' ] = archiveJSON[ key ][ 'burst' ] || false;
+      banner[ 'breakpoints' ] = archiveJSON[ key ][ 'breakpoints' ] || [ [] ];
+      banner[ 'pullPriority' ] = archiveJSON[ key ][ 'pullPriority' ] || '';
+      banner[ 'pullReason' ] = archiveJSON[ key ][ 'pullReason' ] || '';
+      banner[ 'pros' ] = archiveJSON[ key ][ 'pros' ] || [];
+      banner[ 'cons' ] = archiveJSON[ key ][ 'cons' ] || [];
+      const archiveMode = archiveJSON[ key ][ 'modes' ];
+      if( archiveMode ) {
+        banner[ 'modes' ] = archiveMode;
+      }
+      printMessage( `Added archive data to ${ banner[ 'costumeName' ] } ${ banner[ 'charName' ] }`, MessageType.Info );
+    }
+  }
+}
+
+
+///////////////////////////////////////////////////////////////////////////////////////////////////////////////////////
+
+function checkForDmgAttribute( bannerList ) {
+  const charInfoJSON = JSON.parse( fs.readFileSync( path.join( 'public', 'json', 'char_info.json' ) ) );
+
+  for( const banner of bannerList ) {
+    const id = banner[ 'charName' ];
+    const costumeId = banner[ 'costumeName' ].replaceAll( ' ', '_' );
+    const hasEntry = charInfoJSON.hasOwnProperty( id );
+    if( !hasEntry || banner[ 'dmgAtt' ] ) {
+      continue;
+    } else if( hasEntry && !charInfoJSON[ id ][ 'costumes' ].includes( costumeId ) ) {
+      printMessage( `Found ${ id } in char_info.json but character does not have "${ banner[ 'costumeName' ] }" costume!`, MessageType.Warning );
+      continue;
+    }
+    const foundDmgAttribute = charInfoJSON[ id ][ 'dmgAtt' ];
+    banner[ 'dmgAtt' ] = foundDmgAttribute;
+    printMessage( `Updated dmgAtt of "${ banner[ 'costumeName' ] } ${ banner[ 'charName' ] }" to "${ foundDmgAttribute }"`, MessageType.Info );
+  }
 }
 
 

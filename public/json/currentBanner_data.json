@@ -514,6 +514,41 @@
         "gc": "Niche",
         "gen": "Niche"
       }
+    },
+    {
+      "charName": "Celia",
+      "dmgAtt": "dm",
+      "costumeName": "Masquerade Bunny",
+      "roles": [
+        "Chainer"
+      ],
+      "imgId": "masquerade_bunny",
+      "burst": false,
+      "startDate": "2026-12-10T00:00:00.000Z",
+      "endDate": "2026-12-16T23:50:00.000Z",
+      "breakpoints": [
+        [
+          "1",
+          "-1 SP"
+        ],
+        [
+          "4",
+          "Buff Duration +2 turns"
+        ]
+      ],
+      "pullPriority": "ur",
+      "pullReason": "She is important <u><b>limited</b></u> support-chainer, used in almost every Fiend Hunter and Guild Raid season. Essential for her rest costumes to perform well.",
+      "pros": [],
+      "cons": [],
+      "modes": {
+        "gr": "",
+        "fh": "",
+        "ln": "",
+        "tos": "",
+        "mw": "",
+        "gc": "",
+        "gen": ""
+      }
     }
   ]
 }
