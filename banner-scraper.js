@@ -16,15 +16,18 @@ const MessageType = Object.freeze ( {
   Error: 0,
   Warning: 1,
   Info: 2,
-  Success: 3
+  Success: 3,
+  Add: 4,
+  Remove: 5
 } );
 
 const COLOR = Object.freeze ( {
-  Green: '\x1b[32m',
-  Red: '\x1b[31m',
-  Purple: '\x1b[35m',
-  Yellow: '\x1b[33m',
-  Mint: '\x1b[38;5;6m'
+  Green: '\x1b[38;2;42;168;137m',
+  Red: '\x1b[38;2;194;49;39m',
+  Blue: '\x1b[38;2;25;84;102m',
+  Purple: '\x1b[38;2;78;81;102m',
+  Yellow: '\x1b[38;2;237;180;67m',
+  White: '\x1b[38;2;153;209;206m'
 } );
 
 const DUPLICATED_COSTUME_NAMES = [
@@ -420,8 +423,8 @@ function copyCostumeFiles( missingPngFileNames ) {
       const pngFileTargetPath = path.join( pngTargetPath, pngFileName );
       fs.renameSync( pngFilePath, pngFileTargetPath );
 
-      printMessage( 'Missing Files found and copied!', MessageType.Success );
-      return;
+      printMessage( `Found and copied files for ${ pngFileName }!`, MessageType.Add );
+      continue;
     }
 
     const errorMessage = `File "${ avifFileName }" still missing! magick exit code: ${ magickPngToAvif?.status }`;
@@ -437,7 +440,7 @@ function addBannersToDataFile( bannerArray ) {
   for( const banner of bannerArray ) {
     if( dataJSON.banner.every( bannerData => { return banner.imgId !== bannerData.imgId } ) ) {
       dataJSON.banner.push( banner );
-      printMessage( `${ banner.costumeName } ${ banner.charName } - Banner was added to currentBanner_data.json`, MessageType.Info );
+      printMessage( `${ banner.costumeName } ${ banner.charName } - Banner was added to currentBanner_data.json`, MessageType.Add );
     }
   }
 
@@ -458,7 +461,7 @@ function addBannersToDataFile( bannerArray ) {
   dataJSON.banner = dataJSON.banner.filter( dataBanner => {
     const isDated = new Date( dataBanner.endDate ).getTime() - new Date().getTime() < 0;
     if ( isDated ) {
-      printMessage( `Removing ${ dataBanner.costumeName } ${ dataBanner.charName } - Banner from currentBanner_data.json! Reason: Banner Ended`, MessageType.Warning );
+      printMessage( `Removing ${ dataBanner.costumeName } ${ dataBanner.charName } - Banner from currentBanner_data.json! Reason: Banner Ended`, MessageType.Remove );
       dataJSON.tldr = dataJSON.tldr.filter( step => step.id !== dataBanner.imgId );
       removedBanners.push( dataBanner )
     }
@@ -498,7 +501,7 @@ function addBannersToArchive( removedBanners ) {
       "modes": bannerData[ 'modes' ]
     };
     const message = `[${ key }] ${ bannerData.costumeName } ${ bannerData.charName } ${ hasArchiveKey? 'updated': 'added' }!`;
-    printMessage( message, MessageType.Info );
+    printMessage( message, MessageType.Add );
   }
   sortBannersInArchive( archiveJSON );
 }
@@ -602,12 +605,20 @@ function printMessage( message, messageType = null ) {
       prefix = "WARNING";
       break;
     case MessageType.Info:
-      color =  COLOR.Mint;
+      color =  COLOR.White;
       prefix = "INFO";
       break;
     case MessageType.Success:
       color =  COLOR.Green;
       prefix = "SUCCESS";
+      break;
+    case MessageType.Add:
+      color =  COLOR.Blue;
+      prefix = "ADD";
+      break;
+    case MessageType.Remove:
+      color =  COLOR.Purple;
+      prefix = "REMOVE";
       break;
     default:
       printMessage( `Unknown MessageType "${ messageType }"!`, MessageType.Error );
