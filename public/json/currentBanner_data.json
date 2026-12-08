@@ -1,6 +1,11 @@
 {
   "tldr": [
     {
+      "id": "masquerade_bunny",
+      "displayName": "Masquerade Bunny Celia",
+      "costumeUpgrade": 1
+    },
+    {
       "id": "shadow_bunny",
       "displayName": "Shadow Bunny Eleaneer",
       "costumeUpgrade": 1
@@ -14,6 +19,11 @@
       "id": "shadow_bunny",
       "displayName": "Shadow Bunny Eleaneer",
       "costumeUpgrade": 2
+    },
+    {
+      "id": "masquerade_bunny",
+      "displayName": "Masquerade Bunny Celia",
+      "costumeUpgrade": 4
     },
     {
       "id": "shadow_bunny",
@@ -537,17 +547,22 @@
         ]
       ],
       "pullPriority": "ur",
-      "pullReason": "She is important <u><b>limited</b></u> support-chainer, used in almost every Fiend Hunter and Guild Raid season. Essential for her rest costumes to perform well.",
-      "pros": [],
-      "cons": [],
+      "pullReason": "She is important <u><b>limited</b></u> support-chainer, used in a lot of Fiend Hunter and Guild Raid season. This Costume is essential for her rest costumes to perform well.",
+      "pros": [
+        "Chainer",
+        "Self-Buffer"
+      ],
+      "cons": [
+        "Requires high investment"
+      ],
       "modes": {
-        "gr": "",
-        "fh": "",
-        "ln": "",
-        "tos": "",
-        "mw": "",
-        "gc": "",
-        "gen": ""
+        "gr": "meta",
+        "fh": "meta",
+        "ln": "niche",
+        "tos": "niche",
+        "mw": "bad",
+        "gc": "bad",
+        "gen": "niche"
       }
     }
   ]
