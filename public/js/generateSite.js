@@ -162,7 +162,6 @@ async function createBannerList( recommendationList, utils ) {
     const startDate = new Date( Date.parse( startDateString ) );
     let endDate = null;
     if( TEMPORAL_SUPPORTED ) {
-      console.log( charName, typeof endDateString )
       endDate = Temporal.PlainDateTime.from( endDateString.replace( 'Z', '' ) ).toZonedDateTime( 'UTC' );
     } else {
       endDate = new Date( Date.parse( endDateString ) );

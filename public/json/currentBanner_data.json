@@ -556,13 +556,13 @@
         "Requires high investment"
       ],
       "modes": {
-        "gr": "meta",
-        "fh": "meta",
-        "ln": "niche",
-        "tos": "niche",
-        "mw": "bad",
-        "gc": "bad",
-        "gen": "niche"
+        "gr": "Meta",
+        "fh": "Meta",
+        "ln": "Niche",
+        "tos": "Niche",
+        "mw": "Bad",
+        "gc": "Bad",
+        "gen": "Niche"
       }
     }
   ]
