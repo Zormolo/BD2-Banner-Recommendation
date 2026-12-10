@@ -2,6 +2,7 @@ const fs = require( 'fs' );
 const os = require( 'os' );
 const { spawnSync } = require( 'child_process' );
 const path = require( 'path' );
+const readline = require( 'readline/promises' );
 
 const WANTED_SUBJECT_TITLES = [
   'notice of live update',
@@ -78,7 +79,7 @@ const MULTIPART_CHAR_NAME = [
 ///////////////////////////////////////////////////////////////////////////////////////////////////////////////////////
 
 async function init_scraper() {
-   printMessage( 'Get data from browndust2.com/api', MessageType.Info );
+  printMessage( 'Get data from browndust2.com/api', MessageType.Info );
   const res = await fetch( 'https://webapi.browndust2.com/api/notices?locale=en-us&category=inspection' );
   if( !res.ok ) {
     throw Error( makeStrColored( '[ERROR] Could not get data from browndust2.com/api!', COLORS.RED ) );
@@ -104,6 +105,78 @@ async function init_scraper() {
   addBannersToDataFile( bannerArray );
 }
 
+
+///////////////////////////////////////////////////////////////////////////////////////////////////////////////////////
+
+async function selectSingleNews() {
+  printMessage( 'Get latest 10 news from browndust2.com/api', MessageType.Info );
+  const res = await fetch( 'https://webapi.browndust2.com/api/notices?locale=en-us&page=0&limit=10' );
+  if( !res.ok ) {
+    throw Error( makeStrColored( '[ERROR] Could not get data from browndust2.com/api!', COLORS.RED ) );
+  }
+  const jsonData = await res.json();
+  const newsData = jsonData[ 'items' ].map( item => {
+    return {
+      id: item.id,
+      title: item.subject,
+      category: item.category,
+      date: new Date( item.publishedAt ).toLocaleString()
+    };
+  } );
+  console.table(newsData);
+  const index = await askForIndex( newsData.length );
+  if ( index < 0 ) {
+    return;
+  }
+
+  const response = await fetch( `https://webapi.browndust2.com/api/notices/${ newsData[ index ].id }?locale=en-us` );
+  if ( !response.ok ) {
+    printMessage( 'HTML-Reponse-Code was not okay!', MessageType.Error );
+    return;
+  }
+
+  const newsContent = await response.json();
+  printMessage( 'Recevied Data from API!', MessageType.Success );
+  printMessage( 'Start parsing recevied data...', MessageType.Info );
+
+  const bannerInfoArray = extractBannerInfo( [ newsContent ] );
+  if( bannerInfoArray.length === 0 ) {
+    printMessage( 'Selected news didnt contain any banner info!', MessageType.Error );
+    return;
+  }
+
+  cleanBannerStrings( bannerInfoArray );
+  const bannerArray = buildBannerObjects( bannerInfoArray );
+
+  printMessage( 'Parsing of data complete!', MessageType.Success );
+
+  addBannersToDataFile( bannerArray );
+}
+
+
+///////////////////////////////////////////////////////////////////////////////////////////////////////////////////////
+
+async function askForIndex( newsCount ) {
+  const rl = readline.createInterface( {
+    input: process.stdin,
+    output: process.stdout,
+  } );
+
+  const answer = Number.parseInt( await rl.question( 'Select Index: ' ) );
+  rl.close();
+
+  if ( Number.isNaN(  answer ) ) {
+    printMessage( 'Input was not a number!', MessageType.Error );
+    return -1;
+  }
+
+  if ( answer < 0 || answer >= newsCount ) {
+    printMessage( 'Input was not a valid index!', MessageType.Error );
+    return -1;
+  }
+
+  return answer;
+}
 
 ///////////////////////////////////////////////////////////////////////////////////////////////////////////////////////
 
@@ -474,7 +547,7 @@ function addBannersToDataFile( bannerArray ) {
   checkForDmgAttribute( dataJSON.banner );
 
   printMessage( 'Write parsed data to currentBanner_data.json...', MessageType.Info );
-  fs.writeFileSync( path.join( 'public', 'json', 'currentBanner_data.json' ), JSON.stringify( dataJSON, null, 2 ) );
+  fs.writeFileSync( path.join( 'public', 'json', 'currentBanner_data.json' ), JSON.stringify( dataJSON, null, 2 ), { encoding: 'utf-8' } );
 }
 
 ///////////////////////////////////////////////////////////////////////////////////////////////////////////////////////
@@ -562,11 +635,47 @@ function formatRecs() {
   const filePath = path.join( 'public', 'json', 'currentBanner_data.json' );
   const dataJSON = JSON.parse( fs.readFileSync( filePath ) );
 
+  checkModeValues( dataJSON );
+
   printMessage( 'currentBanner_data.json formated!', MessageType.Success );
   printMessage( 'Write currentBanner_data.json', MessageType.Info );
-  fs.writeFileSync( filePath, JSON.stringify( dataJSON, null, 2 ) );
+  fs.writeFileSync( filePath, JSON.stringify( dataJSON, null, 2 ), { encoding: 'utf-8' } );
 }
 
+
+///////////////////////////////////////////////////////////////////////////////////////////////////////////////////////
+
+function checkModeValues( dataJSON ) {
+  const utils = JSON.parse( fs.readFileSync( path.join( 'public', 'json', 'utils.json' ) ) );
+  const modeRatings = Object.keys( utils[ 'modeRatings' ] );
+
+  for( const banner of dataJSON[ 'banner' ] ) {
+    for( const mode of Object.keys( banner[ 'modes' ] ) ) {
+      let currentModeValue = banner[ 'modes' ][ mode ];
+      if( modeRatings.includes( currentModeValue ) ) {
+        continue;
+      }
+
+      currentModeValue = capitalize( currentModeValue );
+      if( modeRatings.includes( currentModeValue ) ) {
+        banner[ 'modes' ][ mode ] = currentModeValue;
+        printMessage( `Changed mode rating "${ mode }" of ${ banner[ 'costumeName' ] } ${ banner[ 'charName' ] } to value: ${ currentModeValue }!`, MessageType.Info );
+        continue;
+      }
+
+      printMessage( `Unknwon mode rating in mode "${ mode }" of ${ banner[ 'costumeName' ] } ${ banner[ 'charName' ] }: "${ currentModeValue }"!`, MessageType.Error );
+    }
+  }
+}
+
+
+///////////////////////////////////////////////////////////////////////////////////////////////////////////////////////
+
+function capitalize( mode ) {
+  const firstLetter = mode.charAt( 0 ).toUpperCase();
+  const rest = mode.slice( 1 );
+  return `${ firstLetter }${ rest }`;
+}
 
 ///////////////////////////////////////////////////////////////////////////////////////////////////////////////////////
 
@@ -581,7 +690,7 @@ function sortBannersInArchive( archiveJSON = null ) {
   }, {} );
 
   printMessage( 'Write archiveJson to archive_data.json...', MessageType.Info );
-  fs.writeFileSync( path.join( 'public', 'json', 'archive_data.json' ), JSON.stringify( orderedArchiveJSON, null, 2 ) );
+  fs.writeFileSync( path.join( 'public', 'json', 'archive_data.json' ), JSON.stringify( orderedArchiveJSON, null, 2 ), { encoding: 'utf-8' } );
 }
 
 
@@ -644,10 +753,11 @@ function showHelp() {
   helpString += 'init the banner-scraper\n\n';
   helpString += 'node .\\banner-scraper.js [ARGUMENT]\n';
   helpString += 'ARGUMENT-OPTIONS:\n';
-  helpString += '\t--format-archive     | --fa  : Format archive_data.json\n';
-  helpString += '\t--format-recs        | --fr  : Format currentBanner_data.json\n';
-  helpString += '\t--copy-costume-file  | --ccf : Check missing costume image files and copy them\n';
-  helpString += '\t--help               | --h   : Show help';
+  helpString += '\t--format-archive       | --fa   : Format archive_data.json\n';
+  helpString += '\t--format-recs          | --fr   : Format currentBanner_data.json and checks if mode ratings have valid values\n';
+  helpString += '\t--copy-costume-file    | --ccf  : Check missing costume image files and copy them\n';
+  helpString += '\t--lydia-made-an-oopsi  | --lmao : Get the latest 10 news for selection and tries to get banner info from selected news\n';
+  helpString += '\t--help                 | --h    : Show help';
   console.log( helpString );
 }
 
@@ -669,6 +779,10 @@ function main() {
       case '--copy-costume-file':
       case '--ccf':
         copyCostumeFiles( checkForMissingImgFiles() );
+        break;
+      case '--lydia-made-an-oopsi':
+      case '--lmao':
+        selectSingleNews();
         break;
       case '--help':
       case '--h':
