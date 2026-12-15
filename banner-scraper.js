@@ -600,7 +600,7 @@ function checkForArchiveRecommandations( bannerList ) {
       if( archiveMode ) {
         banner[ 'modes' ] = archiveMode;
       }
-      printMessage( `Added archive data to ${ banner[ 'costumeName' ] } ${ banner[ 'charName' ] }`, MessageType.Info );
+      printMessage( `Added archive data to ${ banner[ 'costumeName' ] } ${ banner[ 'charName' ] } in currentBanner_data`, MessageType.Info );
     }
   }
 }
