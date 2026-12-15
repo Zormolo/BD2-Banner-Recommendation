@@ -551,18 +551,30 @@
       "charName": "Valze",
       "dmgAtt": "dm",
       "costumeName": "Dominant Santa",
-      "roles": ["DPS", "Self-Buffer"],
+      "roles": [
+        "DPS",
+        "Self-Buffer"
+      ],
       "imgId": "dominant_santa",
       "burst": true,
       "startDate": "2026-12-17T04:30:00.000Z",
       "endDate": "2027-01-13T23:50:00.000Z",
       "breakpoints": [
-        ["1", "-1 SP"]
+        [
+          "1",
+          "-1 SP"
+        ]
       ],
       "pullPriority": "r",
-      "pullReason": "It is necessary Costume for Valze, and that's about it. Her skill is good, although it only enhances herself, therefore making it optional.",
-      "pros": ["Self-Buffer", "Filling missing Valze rotation"],
-      "cons": ["Quirky AoE","Second Costume requirenment"],
+      "pullReason": "<b>Dominant Santa Valze</b> completes the rotation of Valze. This costume increases the stacks of bloodfever she can gather pretty drastically. Still, her attack pattern is not that great. The overall damage is designed for longer fights which makes her more endgame oriented.",
+      "pros": [
+        "Self-Buffer",
+        "More bloodfever stacks"
+      ],
+      "cons": [
+        "Quirky AoE",
+        "Back-loaded damage"
+      ],
       "modes": {
         "gr": "Good",
         "fh": "Good",
@@ -592,22 +604,14 @@
         ]
       ],
       "pullPriority": "r",
-      "pullReason": "It is the costume that pairs very well with existing Darkness Magic team, however her output damage heavily depends on the very same team she's helping. Necessary for Palette rotation overall and offers fair amount of hits / chains.",
+      "pullReason": "The costume pairs very well with existing dark magic teams. However, the output damage heavily depends on the composition and available debuffs. <b>Miracle Violet Palette</b> is for the overall rotation necessary and gives a good amount of chains.",
       "pros": [
-        [
-          "Covers Palette rotation"
-        ],
-        [
-          "Good Damage if condition is triggered"
-        ],
-        [
-          "Decent Chain / Hit count"
-        ]
+        "Covers Palette rotation",
+        "Good Damage if condition is triggered",
+        "Decent Chain"
       ],
       "cons": [
-        [
-          "Tough condition to have impact outside of speficic teams"
-        ]
+        "Tough condition to have impact outside of specific teams"
       ],
       "modes": {
         "gr": "Good",
@@ -637,14 +641,19 @@
         ]
       ],
       "pullPriority": "sr",
-      "pullReason": "It is good Costume for Loen, and on top of it she is limited, but, without burst, her damage is not the highest anymore unless very niche situations. Still, getting her is a good idea.",
-      "pros": ["Good AoE",
-    "Good Damage"
-  ],
-      "cons": ["No Burst"],
+      "pullReason": "<b>Celebrit Bunny Loen</b> is a good damage costume. The missing burst reduces the overall value a bit in the current meta, but it is still excellent in aoe situations. Some copies of it are worth getting because of the limited nature of this costume!",
+      "pros": [
+        "Good AoE",
+        "Good Damage"
+      ],
+      "cons": [
+        "High SP cost",
+        "High Skill-Cooldown",
+        "No Burst"
+      ],
       "modes": {
-        "gr": "Meta",
-        "fh": "Meta",
+        "gr": "Good",
+        "fh": "Good",
         "ln": "Bad",
         "tos": "Good",
         "mw": "Bad",

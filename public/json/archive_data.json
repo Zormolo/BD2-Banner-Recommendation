@@ -1346,23 +1346,13 @@
     "pullPriority": "r",
     "pullReason": "It is the costume that pairs very well with existing Darkness Magic team, however her output damage heavily depends on the very same team she's helping. Necessary for Palette rotation overall and offers fair amount of hits / chains.",
     "pros": [
-      [
-        "Covers missing Palette rotation"
-      ],
-      [
-        "Good Damage if condition is triggered"
-      ],
-      [
-        "Decent Chain / Hit count"
-      ],
-      [
-        "Strenghtening own position as Sonya support"
-      ]
+      "Covers missing Palette rotation",
+      "Good Damage if condition is triggered",
+      "Decent Chain / Hit count",
+      "Strenghtening own position as Sonya support"
     ],
     "cons": [
-      [
-        "Tough condition to have impact outside of speficic teams"
-      ]
+      "Tough condition to have impact outside of speficic teams"
     ],
     "modes": {
       "gr": "Good",
