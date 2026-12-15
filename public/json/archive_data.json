@@ -1491,6 +1491,40 @@
       "gen": "Good"
     }
   },
+  "nightmare_bunny": {
+    "roles": [
+      "Sub-DPS",
+      "Support"
+    ],
+    "burst": false,
+    "startDate": "2026-12-03T04:30:00.000Z",
+    "endDate": "2026-12-09T23:59:59.000Z",
+    "breakpoints": [
+      [
+        "0",
+        "As baseline for futher upgrades"
+      ]
+    ],
+    "pullPriority": "r",
+    "pullReason": "<b>Nightmare Bunny Eclipse</b> is a relatively Sub-DPS, which is used only as rotation filler if needed in PVE. This costume is, despite the weaker skill damage, still pretty good in PVP. It is safe to get her to +0 just to be able to do certain rotations or her Fated Guest, but anything higher is just for some damage increase.",
+    "pros": [
+      "MRES Shredder",
+      "SP Battery"
+    ],
+    "cons": [
+      "Limited Costume",
+      "Weak AOE Pattern"
+    ],
+    "modes": {
+      "gr": "Niche",
+      "fh": "Niche",
+      "ln": "Bad",
+      "tos": "Niche",
+      "mw": "Good",
+      "gc": "Niche",
+      "gen": "Niche"
+    }
+  },
   "noble_flame": {
     "roles": [
       "DPS"

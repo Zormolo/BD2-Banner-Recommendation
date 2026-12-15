@@ -76,11 +76,6 @@
       "costumeUpgrade": 1
     },
     {
-      "id": "nightmare_bunny",
-      "displayName": "Nightmare Bunny Eclipse",
-      "costumeUpgrade": 0
-    },
-    {
       "id": "retired_legend",
       "displayName": "Retired Legend Olivier",
       "costumeUpgrade": 2
@@ -118,11 +113,6 @@
     {
       "id": "bittersweet_bunny",
       "displayName": "Bittersweet Bunny Darian",
-      "costumeUpgrade": 5
-    },
-    {
-      "id": "nightmare_bunny",
-      "displayName": "Nightmare Bunny Eclipse",
       "costumeUpgrade": 5
     }
   ],
@@ -488,44 +478,6 @@
       }
     },
     {
-      "charName": "Eclipse",
-      "dmgAtt": "dm",
-      "costumeName": "Nightmare Bunny",
-      "roles": [
-        "Sub-DPS",
-        "Support"
-      ],
-      "imgId": "nightmare_bunny",
-      "burst": false,
-      "startDate": "2026-12-03T04:30:00.000Z",
-      "endDate": "2026-12-09T23:59:59.000Z",
-      "breakpoints": [
-        [
-          "0",
-          "As baseline for futher upgrades"
-        ]
-      ],
-      "pullPriority": "r",
-      "pullReason": "<b>Nightmare Bunny Eclipse</b> is a relatively Sub-DPS, which is used only as rotation filler if needed in PVE. This costume is, despite the weaker skill damage, still pretty good in PVP. It is safe to get her to +0 just to be able to do certain rotations or her Fated Guest, but anything higher is just for some damage increase.",
-      "pros": [
-        "MRES Shredder",
-        "SP Battery"
-      ],
-      "cons": [
-        "Limited Costume",
-        "Weak AOE Pattern"
-      ],
-      "modes": {
-        "gr": "Niche",
-        "fh": "Niche",
-        "ln": "Bad",
-        "tos": "Niche",
-        "mw": "Good",
-        "gc": "Niche",
-        "gen": "Niche"
-      }
-    },
-    {
       "charName": "Celia",
       "dmgAtt": "dm",
       "costumeName": "Masquerade Bunny",
@@ -563,6 +515,112 @@
         "mw": "Bad",
         "gc": "Bad",
         "gen": "Niche"
+      }
+    },
+    {
+      "charName": "Valze",
+      "dmgAtt": "dm",
+      "costumeName": "Dominant Santa",
+      "roles": [],
+      "imgId": "dominant_santa",
+      "burst": true,
+      "startDate": "2026-12-17T04:30:00.000Z",
+      "endDate": "2027-01-13T23:50:00.000Z",
+      "breakpoints": [
+        []
+      ],
+      "pullPriority": "",
+      "pullReason": "",
+      "pros": [],
+      "cons": [],
+      "modes": {
+        "gr": "",
+        "fh": "",
+        "ln": "",
+        "tos": "",
+        "mw": "",
+        "gc": "",
+        "gen": ""
+      }
+    },
+    {
+      "charName": "Palette",
+      "dmgAtt": "dm",
+      "costumeName": "Miracle Violet",
+      "roles": [
+        "DPS",
+        "Chainer"
+      ],
+      "imgId": "miracle_violet",
+      "burst": true,
+      "startDate": "2026-12-17T04:30:00.000Z",
+      "endDate": "2027-01-13T23:50:00.000Z",
+      "breakpoints": [
+        [
+          "1",
+          "-1 SP"
+        ]
+      ],
+      "pullPriority": "r",
+      "pullReason": "It is the costume that pairs very well with existing Darkness Magic team, however her output damage heavily depends on the very same team she's helping. Necessary for Palette rotation overall and offers fair amount of hits / chains.",
+      "pros": [
+        [
+          "Covers missing Palette rotation"
+        ],
+        [
+          "Good Damage if condition is triggered"
+        ],
+        [
+          "Decent Chain / Hit count"
+        ],
+        [
+          "Strenghtening own position as Sonya support"
+        ]
+      ],
+      "cons": [
+        [
+          "Tough condition to have impact outside of speficic teams"
+        ]
+      ],
+      "modes": {
+        "gr": "Good",
+        "fh": "Good",
+        "ln": "Niche",
+        "tos": "Niche",
+        "mw": "Niche",
+        "gc": "Niche",
+        "gen": "Niche"
+      }
+    },
+    {
+      "charName": "Loen",
+      "dmgAtt": "fm",
+      "costumeName": "Celebrity Bunny",
+      "roles": [
+        "DPS"
+      ],
+      "imgId": "celebrity_bunny",
+      "burst": false,
+      "startDate": "2026-12-17T04:30:00.000Z",
+      "endDate": "2026-12-23T23:59:59.000Z",
+      "breakpoints": [
+        [
+          "1",
+          "-1 SP"
+        ]
+      ],
+      "pullPriority": "sr",
+      "pullReason": "She is undeniably one of the strongest DPS for a general content, has good scaling versus a lot of enemies and is limited.",
+      "pros": [],
+      "cons": [],
+      "modes": {
+        "gr": "",
+        "fh": "",
+        "ln": "",
+        "tos": "",
+        "mw": "",
+        "gc": "",
+        "gen": ""
       }
     }
   ]

@@ -573,7 +573,7 @@ function addBannersToArchive( removedBanners ) {
       "cons": bannerData[ 'cons' ],
       "modes": bannerData[ 'modes' ]
     };
-    const message = `[${ key }] ${ bannerData.costumeName } ${ bannerData.charName } ${ hasArchiveKey? 'updated': 'added' }!`;
+    const message = `[${ key }] ${ bannerData.costumeName } ${ bannerData.charName } ${ hasArchiveKey? 'updated in': 'added to' } archive!`;
     printMessage( message, MessageType.Add );
   }
   sortBannersInArchive( archiveJSON );
