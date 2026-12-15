@@ -36,6 +36,11 @@
       "costumeUpgrade": 1
     },
     {
+      "id": "celebrity_bunny",
+      "displayName": "Celebrity Bunny Loen",
+      "costumeUpgrade": 1
+    },
+    {
       "id": "robin_hood",
       "displayName": "Robin Hood Zenith",
       "costumeUpgrade": 3
@@ -61,6 +66,11 @@
       "costumeUpgrade": 1
     },
     {
+      "id": "miracle_violet",
+      "displayName": "Miracle Violet Palette",
+      "costumeUpgrade": 1
+    },
+    {
       "id": "deal_snatcher",
       "displayName": "Deal Snatcher Luvencia",
       "costumeUpgrade": 1
@@ -76,6 +86,11 @@
       "costumeUpgrade": 1
     },
     {
+      "id": "dominant_santa",
+      "displayName": "Dominant Santa Valze",
+      "costumeUpgrade": 1
+    },
+    {
       "id": "retired_legend",
       "displayName": "Retired Legend Olivier",
       "costumeUpgrade": 2
@@ -88,6 +103,11 @@
     {
       "id": "pure_santa",
       "displayName": "Pure Santa Sacred Justia",
+      "costumeUpgrade": 5
+    },
+    {
+      "id": "celebrity_bunny",
+      "displayName": "Celebrity Bunny Loen",
       "costumeUpgrade": 5
     },
     {
@@ -113,6 +133,16 @@
     {
       "id": "bittersweet_bunny",
       "displayName": "Bittersweet Bunny Darian",
+      "costumeUpgrade": 5
+    },
+    {
+      "id": "miracle_violet",
+      "displayName": "Miracle Violet Palette",
+      "costumeUpgrade": 5
+    },
+    {
+      "id": "dominant_santa",
+      "displayName": "Dominant Santa Valze",
       "costumeUpgrade": 5
     }
   ],
@@ -521,26 +551,26 @@
       "charName": "Valze",
       "dmgAtt": "dm",
       "costumeName": "Dominant Santa",
-      "roles": [],
+      "roles": ["DPS", "Self-Buffer"],
       "imgId": "dominant_santa",
       "burst": true,
       "startDate": "2026-12-17T04:30:00.000Z",
       "endDate": "2027-01-13T23:50:00.000Z",
       "breakpoints": [
-        []
+        ["1", "-1 SP"]
       ],
-      "pullPriority": "",
-      "pullReason": "",
-      "pros": [],
-      "cons": [],
+      "pullPriority": "r",
+      "pullReason": "It is necessary Costume for Valze, and that's about it. Her skill is good, although it only enhances herself, therefore making it optional.",
+      "pros": ["Self-Buffer", "Filling missing Valze rotation"],
+      "cons": ["Quirky AoE","Second Costume requirenment"],
       "modes": {
-        "gr": "",
-        "fh": "",
-        "ln": "",
-        "tos": "",
-        "mw": "",
-        "gc": "",
-        "gen": ""
+        "gr": "Good",
+        "fh": "Good",
+        "ln": "Bad",
+        "tos": "Niche",
+        "mw": "Bad",
+        "gc": "Niche",
+        "gen": "Niche"
       }
     },
     {
@@ -565,16 +595,13 @@
       "pullReason": "It is the costume that pairs very well with existing Darkness Magic team, however her output damage heavily depends on the very same team she's helping. Necessary for Palette rotation overall and offers fair amount of hits / chains.",
       "pros": [
         [
-          "Covers missing Palette rotation"
+          "Covers Palette rotation"
         ],
         [
           "Good Damage if condition is triggered"
         ],
         [
           "Decent Chain / Hit count"
-        ],
-        [
-          "Strenghtening own position as Sonya support"
         ]
       ],
       "cons": [
@@ -610,17 +637,19 @@
         ]
       ],
       "pullPriority": "sr",
-      "pullReason": "She is undeniably one of the strongest DPS for a general content, has good scaling versus a lot of enemies and is limited.",
-      "pros": [],
-      "cons": [],
+      "pullReason": "It is good Costume for Loen, and on top of it she is limited, but, without burst, her damage is not the highest anymore unless very niche situations. Still, getting her is a good idea.",
+      "pros": ["Good AoE",
+    "Good Damage"
+  ],
+      "cons": ["No Burst"],
       "modes": {
-        "gr": "",
-        "fh": "",
-        "ln": "",
-        "tos": "",
-        "mw": "",
-        "gc": "",
-        "gen": ""
+        "gr": "Meta",
+        "fh": "Meta",
+        "ln": "Bad",
+        "tos": "Good",
+        "mw": "Bad",
+        "gc": "Niche",
+        "gen": "Meta"
       }
     }
   ]
