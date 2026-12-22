@@ -415,8 +415,8 @@
       "DPS"
     ],
     "burst": true,
-    "startDate": "2025-12-31",
-    "endDate": "2026-01-14T23:50:00",
+    "startDate": "2026-11-19T04:30:00.000Z",
+    "endDate": "2026-12-16T23:50:00.000Z",
     "breakpoints": [
       [
         "1",
@@ -425,10 +425,29 @@
       [
         "2",
         "-2 CD"
+      ],
+      [
+        "4",
+        "DoT Damage Increase [ 110% &rarr; 150% ]"
       ]
     ],
-    "pullPriority": "sr",
-    "pullReason": "Although her priority is lower than, for example, Celia and Loen. Her conditional skill greatly limits her usage."
+    "pullPriority": "r",
+    "pullReason": "Darian barely sees usage, especially given that her AoE is not the best and she requires bosses with large tiles coverage, which is a big ask. Introduced Burst eases things, but at a cost of very expensive cast, which is, once more, questionable trade-off.<br>Even though she is limited, you will not miss much, if not anything, if you do not spend on her.",
+    "pros": [
+      "Limited"
+    ],
+    "cons": [
+      "High enemy coverage requirenment"
+    ],
+    "modes": {
+      "gr": "Niche",
+      "fh": "Niche",
+      "ln": "Bad",
+      "tos": "Niche",
+      "mw": "Bad",
+      "gc": "Bad",
+      "gen": "Bad"
+    }
   },
   "bright_moon": {
     "roles": [
@@ -1210,8 +1229,8 @@
       "Chainer"
     ],
     "burst": false,
-    "startDate": "2025-12-31",
-    "endDate": "2026-01-07T23:59:59",
+    "startDate": "2026-12-10T00:00:00.000Z",
+    "endDate": "2026-12-16T23:50:00.000Z",
     "breakpoints": [
       [
         "1",
@@ -1223,7 +1242,23 @@
       ]
     ],
     "pullPriority": "ur",
-    "pullReason": "She is important <u><b>limited</b></u> support-chainer, used in almost every Fiend Hunter and Guild Raid season. Essential for her rest costumes to perform well."
+    "pullReason": "She is important <u><b>limited</b></u> support-chainer, used in a lot of Fiend Hunter and Guild Raid season. This Costume is essential for her rest costumes to perform well.",
+    "pros": [
+      "Chainer",
+      "Self-Buffer"
+    ],
+    "cons": [
+      "Requires high investment"
+    ],
+    "modes": {
+      "gr": "Meta",
+      "fh": "Meta",
+      "ln": "Niche",
+      "tos": "Niche",
+      "mw": "Bad",
+      "gc": "Bad",
+      "gen": "Niche"
+    }
   },
   "medical_club": {
     "roles": [
@@ -1327,6 +1362,39 @@
       "mw": "Good",
       "gc": "Good",
       "gen": "Niche"
+    }
+  },
+  "miracle_santa": {
+    "roles": [
+      "Chainer",
+      "Sub-DPS"
+    ],
+    "burst": true,
+    "startDate": "2026-12-03T04:30:00.000Z",
+    "endDate": "2026-12-16T23:50:00.000Z",
+    "breakpoints": [
+      [
+        "1",
+        "-1 SP"
+      ]
+    ],
+    "pullPriority": "sr",
+    "pullReason": "Miracle Santa is a mostly PVP-oriented costume, considering the <b>Revive</b>. However, already at +2, this costume is on par with <b>Night of Despair Mamonir</b> in terms of damage and considering the higher hit count from the Burst, it can potentially be used during nuke turns. She is recommended to get to +1, with further upgrades being optional.",
+    "pros": [
+      "Good AoE",
+      "Chainer"
+    ],
+    "cons": [
+      "More PvP-oriented"
+    ],
+    "modes": {
+      "gr": "Good",
+      "fh": "Good",
+      "ln": "Good",
+      "tos": "Good",
+      "mw": "Good",
+      "gc": "Meta",
+      "gen": "Good"
     }
   },
   "miracle_violet": {
@@ -1924,8 +1992,8 @@
       "DPS"
     ],
     "burst": true,
-    "startDate": "2026-03-19T00:00:00.000Z",
-    "endDate": "2026-04-01T23:59:59.000Z",
+    "startDate": "2026-12-03T04:30:00.000Z",
+    "endDate": "2026-12-16T23:50:00.000Z",
     "breakpoints": [
       [
         "1",
@@ -1937,12 +2005,13 @@
       ]
     ],
     "pullPriority": "r",
-    "pullReason": "She is great DPS with damage scaling based on enemy count, meaning she's good for almost any AoE fight. Her +4 is important breakpoint to be able to use skill each turn.",
+    "pullReason": "She is a great DPS with damage scaling based on enemy count, meaning she's good for almost any AoE fight. Her +4 is a important breakpoint, otherwise she cannot use her skill each turn.",
     "pros": [
-      "Great AoE DPS"
+      "Great AoE",
+      "Great Damage"
     ],
     "cons": [
-      "Requires high investment for constant damage",
+      "Expensive Costume to use SP-wise (without second Costume)",
       "Bad for single target fights",
       "Slightly loses priority to other banners"
     ],
@@ -1950,10 +2019,10 @@
       "gr": "Good",
       "fh": "Good",
       "ln": "Bad",
-      "tos": "Niche",
+      "tos": "Good",
       "mw": "Bad",
       "gc": "Niche",
-      "gen": "Good"
+      "gen": "Meta"
     }
   },
   "retired_legend": {
@@ -2102,6 +2171,44 @@
       "gr": "Good",
       "fh": "Good",
       "ln": "Niche",
+      "tos": "Niche",
+      "mw": "Bad",
+      "gc": "Niche",
+      "gen": "Niche"
+    }
+  },
+  "shadow_bunny": {
+    "roles": [
+      "Support"
+    ],
+    "burst": false,
+    "startDate": "2026-11-19T04:30:00.000Z",
+    "endDate": "2026-12-16T23:50:00.000Z",
+    "breakpoints": [
+      [
+        "1",
+        "-1 SP"
+      ],
+      [
+        "2",
+        "Buff & Vulnerability Increase"
+      ],
+      [
+        "4",
+        "Buff & Vulnerability Increase"
+      ]
+    ],
+    "pullPriority": "ur",
+    "pullReason": "Bunny Eleaneer is a buffer that is used almost in every Fiend Hunter thanks to her almost-unique Domain mechanic. While it's not much of a buff, it still stacks, which provides more damage at the end.",
+    "pros": [
+      "Buffer",
+      "Amplifier"
+    ],
+    "cons": [],
+    "modes": {
+      "gr": "Niche",
+      "fh": "Meta",
+      "ln": "Good",
       "tos": "Niche",
       "mw": "Bad",
       "gc": "Niche",
