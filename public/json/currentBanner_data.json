@@ -94,6 +94,11 @@
       "id": "dominant_santa",
       "displayName": "Dominant Santa Valze",
       "costumeUpgrade": 5
+    },
+    {
+      "id": "sage_of_blue_clouds",
+      "displayName": "Sage of Blue Clouds Olstein",
+      "costumeUpgrade": 3
     }
   ],
   "banner": [
@@ -413,6 +418,7 @@
       "dmgAtt": "wim",
       "costumeName": "Sage of Blue Clouds",
       "roles": [
+        "Chainer",
         "Support"
       ],
       "imgId": "sage_of_blue_clouds",
@@ -426,10 +432,14 @@
         ]
       ],
       "pullPriority": "n",
-      "pullReason": "Even though Olstein is support, he is quite rare guest in any team composition. He just lacks offensive capabilities.",
-      "pros": [],
+      "pullReason": "<b>Sage of Blue Clouds Olstein</b> is a niche cheap chainer. He is only really used for better survivability in endgame PVE or PVP content. This costume is nice to have but not really worth going for.",
+      "pros": [
+        "Higher Survivability",
+        "Chainer"
+      ],
       "cons": [
-        "Rarely used"
+        "No Damage",
+        "Niche use cases"
       ],
       "modes": {
         "gr": "Niche",
