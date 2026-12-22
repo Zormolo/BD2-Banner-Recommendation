@@ -412,26 +412,33 @@
       "charName": "Olstein",
       "dmgAtt": "wim",
       "costumeName": "Sage of Blue Clouds",
-      "roles": [],
+      "roles": [
+        "Support"
+      ],
       "imgId": "sage_of_blue_clouds",
       "burst": false,
       "startDate": "2026-12-24T00:00:00.000Z",
       "endDate": "2026-12-30T23:50:00.000Z",
       "breakpoints": [
-        []
+        [
+          "3",
+          "-1 SP"
+        ]
       ],
-      "pullPriority": "",
-      "pullReason": "",
+      "pullPriority": "n",
+      "pullReason": "Even though Olstein is support, he is quite rare guest in any team composition. He just lacks offensive capabilities.",
       "pros": [],
-      "cons": [],
+      "cons": [
+        "Rarely used"
+      ],
       "modes": {
-        "gr": "",
-        "fh": "",
-        "ln": "",
-        "tos": "",
-        "mw": "",
-        "gc": "",
-        "gen": ""
+        "gr": "Niche",
+        "fh": "Niche",
+        "ln": "Niche",
+        "tos": "Good",
+        "mw": "Niche",
+        "gc": "Niche",
+        "gen": "Niche"
       }
     }
   ]
