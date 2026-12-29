@@ -11,11 +11,6 @@
       "costumeUpgrade": 1
     },
     {
-      "id": "celebrity_bunny",
-      "displayName": "Celebrity Bunny Loen",
-      "costumeUpgrade": 1
-    },
-    {
       "id": "robin_hood",
       "displayName": "Robin Hood Zenith",
       "costumeUpgrade": 3
@@ -58,11 +53,6 @@
     {
       "id": "pure_santa",
       "displayName": "Pure Santa Sacred Justia",
-      "costumeUpgrade": 5
-    },
-    {
-      "id": "celebrity_bunny",
-      "displayName": "Celebrity Bunny Loen",
       "costumeUpgrade": 5
     },
     {
@@ -375,45 +365,6 @@
       }
     },
     {
-      "charName": "Loen",
-      "dmgAtt": "fm",
-      "costumeName": "Celebrity Bunny",
-      "roles": [
-        "DPS"
-      ],
-      "imgId": "celebrity_bunny",
-      "burst": false,
-      "startDate": "2026-12-17T04:30:00.000Z",
-      "endDate": "2026-12-23T23:59:59.000Z",
-      "breakpoints": [
-        [
-          "1",
-          "-1 SP"
-        ]
-      ],
-      "pullPriority": "sr",
-      "pullReason": "<b>Celebrit Bunny Loen</b> is a good damage costume. The missing burst reduces the overall value a bit in the current meta, but it is still excellent in aoe situations. Some copies of it are worth getting because of the limited nature of this costume!",
-      "pros": [
-        "Good AoE",
-        "Good Damage"
-      ],
-      "cons": [
-        "Limited Costume",
-        "High SP cost",
-        "High Skill-Cooldown",
-        "No Burst"
-      ],
-      "modes": {
-        "gr": "Good",
-        "fh": "Good",
-        "ln": "Bad",
-        "tos": "Good",
-        "mw": "Bad",
-        "gc": "Niche",
-        "gen": "Meta"
-      }
-    },
-    {
       "charName": "Olstein",
       "dmgAtt": "wim",
       "costumeName": "Sage of Blue Clouds",
@@ -449,6 +400,193 @@
         "mw": "Niche",
         "gc": "Niche",
         "gen": "Niche"
+      }
+    },
+    {
+      "charName": "Rafina",
+      "dmgAtt": "wam",
+      "costumeName": "Geared Patroller",
+      "roles": [],
+      "imgId": "geared_patroller",
+      "burst": true,
+      "startDate": "2026-12-31T04:30:00.000Z",
+      "endDate": "2027-01-13T23:50:00.000Z",
+      "breakpoints": [
+        []
+      ],
+      "pullPriority": "",
+      "pullReason": "",
+      "pros": [],
+      "cons": [],
+      "modes": {
+        "gr": "",
+        "fh": "",
+        "ln": "",
+        "tos": "",
+        "mw": "",
+        "gc": "",
+        "gen": ""
+      }
+    },
+    {
+      "charName": "Granadair",
+      "dmgAtt": "wam",
+      "costumeName": "Shrine Maiden of Purification",
+      "roles": [
+        "Buffer",
+        "Support"
+      ],
+      "imgId": "shrine_maiden_of_purification",
+      "burst": true,
+      "startDate": "2026-12-31T04:30:00.000Z",
+      "endDate": "2027-01-13T23:50:00.000Z",
+      "breakpoints": [
+        [
+          "1",
+          "-1 SP"
+        ]
+      ],
+      "pullPriority": "ur",
+      "pullReason": "This costume is quite hard to utilize at its maximum, but sheer damage boost even without conditional increase worth a lot to not skip her. She offers same value of buff as Onsen Manager Liberta, without chain requirenment, making her very powerful magic buffer in almost every mode.",
+      "pros": [
+        "Buffer / Support",
+        "Unique support mechanics",
+        "First full debuff cleanse costume"
+      ],
+      "cons": [
+        "Hard to fully utilize"
+      ],
+      "modes": {
+        "gr": "Good",
+        "fh": "Good",
+        "ln": "Meta",
+        "tos": "Niche",
+        "mw": "Niche",
+        "gc": "Good",
+        "gen": "Good"
+      }
+    },
+    {
+      "charName": "Liberta",
+      "dmgAtt": "fp",
+      "costumeName": "Onsen Manager",
+      "roles": [
+        "Buffer",
+        "Support"
+      ],
+      "imgId": "onsen_manager",
+      "burst": true,
+      "startDate": "2026-12-31T04:30:00.000Z",
+      "endDate": "2027-01-27T23:50:00.000Z",
+      "breakpoints": [
+        [
+          "1",
+          "-1 SP"
+        ]
+      ],
+      "pullPriority": "ur",
+      "pullReason": "This costume is rotational costume to Dark Saintess Liberta, providing bonus for high-chain teams. Necessary for Guild Raid, Fiend Hunter, Last Night.",
+      "pros": [
+        "Buffer",
+        "Essential for high-chain teams"
+      ],
+      "cons": [
+        "Not suitable for general content"
+      ],
+      "modes": {
+        "gr": "Meta",
+        "fh": "Meta",
+        "ln": "Meta",
+        "tos": "Niche",
+        "mw": "Bad",
+        "gc": "Bad",
+        "gen": "Niche"
+      }
+    },
+    {
+      "charName": "Helena",
+      "dmgAtt": "lm",
+      "costumeName": "B-Rank Idol",
+      "roles": [
+        "Buffer",
+        "Support"
+      ],
+      "imgId": "b-rank_idol_helena",
+      "burst": true,
+      "startDate": "2026-12-31T04:30:00.000Z",
+      "endDate": "2027-01-27T23:50:00.000Z",
+      "breakpoints": [
+        [
+          "3",
+          "-1 SP"
+        ]
+      ],
+      "pullPriority": "ur",
+      "pullReason": "Although she's not as OP as Liberta, she is still undeniably the core for almost every Magic team.<br><br>Don't forget that she is available in Recommended ★5 Costume Selective Tickets, where taking +1 Helena is recommended from the start.",
+      "pros": [
+        "Meta Support"
+      ],
+      "cons": [],
+      "modes": {
+        "gr": "Meta",
+        "fh": "Meta",
+        "ln": "Good",
+        "tos": "Meta",
+        "mw": "Good",
+        "gc": "Good",
+        "gen": "Meta"
+      }
+    },
+    {
+      "charName": "Nebris",
+      "dmgAtt": "wip",
+      "costumeName": "New Hire",
+      "roles": [],
+      "imgId": "new_hire_nebris",
+      "burst": true,
+      "startDate": "2026-12-31T04:30:00.000Z",
+      "endDate": "2027-02-10T23:50:00.000Z",
+      "breakpoints": [
+        []
+      ],
+      "pullPriority": "",
+      "pullReason": "",
+      "pros": [],
+      "cons": [],
+      "modes": {
+        "gr": "",
+        "fh": "",
+        "ln": "",
+        "tos": "",
+        "mw": "",
+        "gc": "",
+        "gen": ""
+      }
+    },
+    {
+      "charName": "Lecliss",
+      "dmgAtt": "wip",
+      "costumeName": "Android Queen",
+      "roles": [],
+      "imgId": "android_queen",
+      "burst": false,
+      "startDate": "2026-12-31T04:30:00.000Z",
+      "endDate": "2027-01-06T23:59:59.000Z",
+      "breakpoints": [
+        []
+      ],
+      "pullPriority": "",
+      "pullReason": "",
+      "pros": [],
+      "cons": [],
+      "modes": {
+        "gr": "",
+        "fh": "",
+        "ln": "",
+        "tos": "",
+        "mw": "",
+        "gc": "",
+        "gen": ""
       }
     }
   ]

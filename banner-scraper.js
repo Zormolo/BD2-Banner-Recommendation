@@ -420,7 +420,7 @@ function checkYear( date, dateString,  publishDate ) {
   const publishYear = publishDate.getFullYear();
   //banner starts in jan but no year was included in the dateString
   //so fixing default behaivour from just inserting publishYear
-  if( dateMonth === 0 & publishMonth === 11 && dateYear - 1 !== publishYear ) {
+  if( ( dateMonth === 0 & publishMonth === 11 || dateMonth === 1 & publishMonth === 11 ) && dateYear - 1 !== publishYear ) {
     year = publishYear + 1;
   //if no year was in the dateString the default year in those string will be then 2001
   //check if thats the case and correct to publishYear

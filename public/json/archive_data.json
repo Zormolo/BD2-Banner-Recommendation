@@ -485,8 +485,8 @@
       "DPS"
     ],
     "burst": false,
-    "startDate": "2025-12-31",
-    "endDate": "2026-01-14T23:50:00",
+    "startDate": "2026-12-17T04:30:00.000Z",
+    "endDate": "2026-12-23T23:59:59.000Z",
     "breakpoints": [
       [
         "1",
@@ -494,7 +494,26 @@
       ]
     ],
     "pullPriority": "sr",
-    "pullReason": "She is undeniably one of the strongest DPS for a general content, has good scaling versus a lot of enemies and is limited."
+    "pullReason": "<b>Celebrit Bunny Loen</b> is a good damage costume. The missing burst reduces the overall value a bit in the current meta, but it is still excellent in aoe situations. Some copies of it are worth getting because of the limited nature of this costume!",
+    "pros": [
+      "Good AoE",
+      "Good Damage"
+    ],
+    "cons": [
+      "Limited Costume",
+      "High SP cost",
+      "High Skill-Cooldown",
+      "No Burst"
+    ],
+    "modes": {
+      "gr": "Good",
+      "fh": "Good",
+      "ln": "Bad",
+      "tos": "Good",
+      "mw": "Bad",
+      "gc": "Niche",
+      "gen": "Meta"
+    }
   },
   "cheers_to_victory": {
     "roles": [
