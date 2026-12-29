@@ -11,6 +11,31 @@
       "costumeUpgrade": 1
     },
     {
+      "id": "b-rank_idol_helena",
+      "displayName": "B-Rank Idol Helena",
+      "costumeUpgrade": 3
+    },
+    {
+      "id": "onsen_manager",
+      "displayName": "Onsen Manager Liberta",
+      "costumeUpgrade": 1
+    },
+    {
+      "id": "shrine_maiden_of_purification",
+      "displayName": "Shrine Maiden of Purification Granadair",
+      "costumeUpgrade": 1
+    },
+    {
+      "id": "geared_patroller",
+      "displayName": "Geared Patroller Rafina",
+      "costumeUpgrade": 1
+    },
+    {
+      "id": "new_hire_nebris",
+      "displayName": "New Hire Nebris",
+      "costumeUpgrade": 1
+    },
+    {
       "id": "robin_hood",
       "displayName": "Robin Hood Zenith",
       "costumeUpgrade": 3
@@ -24,6 +49,21 @@
       "id": "pure_santa",
       "displayName": "Pure Santa Sacred Justia",
       "costumeUpgrade": 3
+    },
+    {
+      "id": "b-rank_idol_helena",
+      "displayName": "B-Rank Idol Helena",
+      "costumeUpgrade": 5
+    },
+    {
+      "id": "onsen_manager",
+      "displayName": "Onsen Manager Liberta",
+      "costumeUpgrade": 5
+    },
+    {
+      "id": "shrine_maiden_of_purification",
+      "displayName": "Shrine Maiden of Purification Granadair",
+      "costumeUpgrade": 5
     },
     {
       "id": "miracle_violet",
@@ -63,6 +103,11 @@
     {
       "id": "robin_hood",
       "displayName": "Robin Hood Zenith",
+      "costumeUpgrade": 5
+    },
+    {
+      "id": "new_hire_nebris",
+      "displayName": "New Hire Nebris",
       "costumeUpgrade": 5
     },
     {
@@ -406,26 +451,26 @@
       "charName": "Rafina",
       "dmgAtt": "wam",
       "costumeName": "Geared Patroller",
-      "roles": [],
+      "roles": ["Sub-DPS", "Support"],
       "imgId": "geared_patroller",
       "burst": true,
       "startDate": "2026-12-31T04:30:00.000Z",
       "endDate": "2027-01-13T23:50:00.000Z",
       "breakpoints": [
-        []
+        ["1", "-1 SP"]
       ],
-      "pullPriority": "",
-      "pullReason": "",
-      "pros": [],
-      "cons": [],
+      "pullPriority": "r", 
+      "pullReason": "This Costume can provide some damage, but Rafina is stuck in purgatory of neither being proper support nor being proper DPS. It adds value for Rafina, potentially making her more flexible pick for Fiend Hunter, but aside of that, the value is whatever.",
+      "pros": ["Good Range", "Decent Damage"],
+      "cons": ["Low Character usage"],
       "modes": {
-        "gr": "",
-        "fh": "",
-        "ln": "",
-        "tos": "",
-        "mw": "",
-        "gc": "",
-        "gen": ""
+        "gr": "Good",
+        "fh": "Good",
+        "ln": "Niche",
+        "tos": "Niche",
+        "mw": "Niche",
+        "gc": "Niche",
+        "gen": "Good"
       }
     },
     {
@@ -460,9 +505,9 @@
         "gr": "Good",
         "fh": "Good",
         "ln": "Meta",
-        "tos": "Niche",
+        "tos": "Good",
         "mw": "Niche",
-        "gc": "Good",
+        "gc": "Niche",
         "gen": "Good"
       }
     },
@@ -522,7 +567,7 @@
         ]
       ],
       "pullPriority": "ur",
-      "pullReason": "Although she's not as OP as Liberta, she is still undeniably the core for almost every Magic team.<br><br>Don't forget that she is available in Recommended ★5 Costume Selective Tickets, where taking +1 Helena is recommended from the start.",
+      "pullReason": "Helena is undeniably the core support for almost every Magic team.<br><br>Don't forget that she is available in Recommended ★5 Costume Selective Tickets, where taking +3 Helena is recommended from the start.",
       "pros": [
         "Meta Support"
       ],
@@ -530,9 +575,9 @@
       "modes": {
         "gr": "Meta",
         "fh": "Meta",
-        "ln": "Good",
+        "ln": "Meta",
         "tos": "Meta",
-        "mw": "Good",
+        "mw": "Meta",
         "gc": "Good",
         "gen": "Meta"
       }
@@ -541,52 +586,52 @@
       "charName": "Nebris",
       "dmgAtt": "wip",
       "costumeName": "New Hire",
-      "roles": [],
+      "roles": ["DPS"],
       "imgId": "new_hire_nebris",
       "burst": true,
       "startDate": "2026-12-31T04:30:00.000Z",
       "endDate": "2027-02-10T23:50:00.000Z",
       "breakpoints": [
-        []
+        ["1", "-1 SP"]
       ],
-      "pullPriority": "",
-      "pullReason": "",
-      "pros": [],
-      "cons": [],
+      "pullPriority": "sr",
+      "pullReason": "Nebris is the powerhouse of Wind property, usually being the best DPS whenever there is a choice. Damage scaling based on buffs is very potent in any PvE mode.",
+      "pros": ["Very High Damage"],
+      "cons": ["Requires other Costumes"],
       "modes": {
-        "gr": "",
-        "fh": "",
-        "ln": "",
-        "tos": "",
-        "mw": "",
-        "gc": "",
-        "gen": ""
+        "gr": "meta",
+        "fh": "meta",
+        "ln": "meta",
+        "tos": "good",
+        "mw": "niche",
+        "gc": "bad",
+        "gen": "good"
       }
     },
     {
       "charName": "Lecliss",
       "dmgAtt": "wip",
       "costumeName": "Android Queen",
-      "roles": [],
+      "roles": ["DPS"],
       "imgId": "android_queen",
       "burst": false,
       "startDate": "2026-12-31T04:30:00.000Z",
       "endDate": "2027-01-06T23:59:59.000Z",
       "breakpoints": [
-        []
+        ["1", "-1 SP"]
       ],
-      "pullPriority": "",
-      "pullReason": "",
+      "pullPriority": "n",
+      "pullReason": "This Costume is mainly PvP-oriented, therefore yields from little to none value in any other PvE activities. Commit only if you are planning to rank in PvP, otherwise skip.",
       "pros": [],
-      "cons": [],
+      "cons": ["PvP Costume"],
       "modes": {
-        "gr": "",
-        "fh": "",
-        "ln": "",
-        "tos": "",
-        "mw": "",
-        "gc": "",
-        "gen": ""
+        "gr": "bad",
+        "fh": "bad",
+        "ln": "bad",
+        "tos": "bad",
+        "mw": "meta",
+        "gc": "meta",
+        "gen": "bad"
       }
     }
   ]
