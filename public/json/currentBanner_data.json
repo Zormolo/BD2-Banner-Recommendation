@@ -449,24 +449,37 @@
     },
     {
       "charName": "Rafina",
-      "dmgAtt": "wam",
+      "dmgAtt": "wap",
       "costumeName": "Geared Patroller",
-      "roles": ["Sub-DPS", "Support"],
+      "roles": [
+        "Sub-DPS",
+        "Support"
+      ],
       "imgId": "geared_patroller",
       "burst": true,
       "startDate": "2026-12-31T04:30:00.000Z",
       "endDate": "2027-01-13T23:50:00.000Z",
       "breakpoints": [
-        ["1", "-1 SP"]
+        [
+          "1",
+          "-1 SP"
+        ]
       ],
-      "pullPriority": "r", 
-      "pullReason": "This Costume can provide some damage, but Rafina is stuck in purgatory of neither being proper support nor being proper DPS. It adds value for Rafina, potentially making her more flexible pick for Fiend Hunter, but aside of that, the value is whatever.",
-      "pros": ["Good Range", "Decent Damage"],
-      "cons": ["Low Character usage"],
+      "pullPriority": "r",
+      "pullReason": "<b>Geared Patroller Rafina</b> can provide some damage and increase the survivability of the team. It adds value for Rafina, potentially making her a more flexible pick for Fiend Hunter. <b>Gamer Club Rafina</b> and <b>Code Name A Rafina</b> add each one more debuff in a similar skill range to increase the damage of this costume.",
+      "pros": [
+        "Good Range",
+        "Decent Damage",
+        "Increased Survivability"
+      ],
+      "cons": [
+        "Niche use cases",
+        "Enemies can be immun to debuffs"
+      ],
       "modes": {
-        "gr": "Good",
-        "fh": "Good",
-        "ln": "Niche",
+        "gr": "Niche",
+        "fh": "Niche",
+        "ln": "Bad",
         "tos": "Niche",
         "mw": "Niche",
         "gc": "Niche",
@@ -492,7 +505,7 @@
         ]
       ],
       "pullPriority": "ur",
-      "pullReason": "This costume is quite hard to utilize at its maximum, but sheer damage boost even without conditional increase worth a lot to not skip her. She offers same value of buff as Onsen Manager Liberta, without chain requirenment, making her very powerful magic buffer in almost every mode.",
+      "pullReason": "<b>Shrine Maiden of Purification Granadair</b> is similar to <b>Onsen Manager Liberta</b>, but is more flexible because there is no chain requirement to activate the buff. She uses more SP and can cleanse debuffs to further increase her buff, but the cleansing is hard to utilize due to a lack of debuffs in most fights.",
       "pros": [
         "Buffer / Support",
         "Unique support mechanics",
@@ -586,52 +599,68 @@
       "charName": "Nebris",
       "dmgAtt": "wip",
       "costumeName": "New Hire",
-      "roles": ["DPS"],
+      "roles": [
+        "DPS"
+      ],
       "imgId": "new_hire_nebris",
       "burst": true,
       "startDate": "2026-12-31T04:30:00.000Z",
       "endDate": "2027-02-10T23:50:00.000Z",
       "breakpoints": [
-        ["1", "-1 SP"]
+        [
+          "1",
+          "-1 SP"
+        ]
       ],
       "pullPriority": "sr",
-      "pullReason": "Nebris is the powerhouse of Wind property, usually being the best DPS whenever there is a choice. Damage scaling based on buffs is very potent in any PvE mode.",
-      "pros": ["Very High Damage"],
-      "cons": ["Requires other Costumes"],
+      "pullReason": "<b>New Hire Nebris</b> is one of the best dpses for wind and elementless guild raids and fient hunter if she is useable. Damage scaling based on buffs is very potent in any PvE mode.",
+      "pros": [
+        "Very High Damage"
+      ],
+      "cons": [
+        "Requires other Costumes"
+      ],
       "modes": {
-        "gr": "meta",
-        "fh": "meta",
-        "ln": "meta",
-        "tos": "good",
-        "mw": "niche",
-        "gc": "bad",
-        "gen": "good"
+        "gr": "Meta",
+        "fh": "Meta",
+        "ln": "Meta",
+        "tos": "Good",
+        "mw": "Niche",
+        "gc": "Bad",
+        "gen": "Good"
       }
     },
     {
       "charName": "Lecliss",
       "dmgAtt": "wip",
       "costumeName": "Android Queen",
-      "roles": ["DPS"],
+      "roles": [
+        "DPS"
+      ],
       "imgId": "android_queen",
       "burst": false,
       "startDate": "2026-12-31T04:30:00.000Z",
       "endDate": "2027-01-06T23:59:59.000Z",
       "breakpoints": [
-        ["1", "-1 SP"]
+        [
+          "1",
+          "-1 SP"
+        ]
       ],
       "pullPriority": "n",
-      "pullReason": "This Costume is mainly PvP-oriented, therefore yields from little to none value in any other PvE activities. Commit only if you are planning to rank in PvP, otherwise skip.",
+      "pullReason": "<b>Android Queen Lecliss</b> is a mainly PvP-oriented, therefore yields from little to no value in any other PvE activities. Commit only if you are planning to rank in PvP, otherwise skip.",
       "pros": [],
-      "cons": ["PvP Costume"],
+      "cons": [
+        "PvP Costume"
+      ],
       "modes": {
-        "gr": "bad",
-        "fh": "bad",
-        "ln": "bad",
-        "tos": "bad",
-        "mw": "meta",
-        "gc": "meta",
-        "gen": "bad"
+        "gr": "Bad",
+        "fh": "Bad",
+        "ln": "Bad",
+        "tos": "Bad",
+        "mw": "Meta",
+        "gc": "Meta",
+        "gen": "Bad"
       }
     }
   ]
