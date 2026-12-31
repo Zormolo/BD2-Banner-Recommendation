@@ -618,7 +618,7 @@
       "startDate": "2026-12-31T04:30:00.000Z",
       "endDate": "2027-01-06T23:59:59.000Z",
       "breakpoints": [
-        ["1", "-1 SP"]
+        ["3", "-1 SP"]
       ],
       "pullPriority": "n",
       "pullReason": "This Costume is mainly PvP-oriented, therefore yields from little to none value in any other PvE activities. Commit only if you are planning to rank in PvP, otherwise skip.",
