@@ -195,7 +195,8 @@
     "dmgAtt": "wip",
     "costumes": [
       "Killer_Doll",
-      "Android_Queen"
+      "Android_Queen",
+      "Armored_Soul"
     ]
   },
   "Levia": {
@@ -317,7 +318,8 @@
     "costumes": [
       "Steel_Engine",
       "Code_Name_A",
-      "Game_Club"
+      "Game_Club",
+      "Geared_Patroller"
     ]
   },
   "Refithea": {
